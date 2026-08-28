@@ -33,6 +33,8 @@ brasileiro, comparando modelos locais e comerciais.
 
 ## Decisions so far
 
+- [Investigar desenhos experimentais sem vazamento entre base e teste](issues/WF-002-avaliacao-sem-vazamento.md) — distinguiu quatro formas de vazamento e indicou que a decisão de protocolo deve combinar corte temporal, controle por narrativa ou paráfrase e mascaramento da fonte de referência.
+
 ## Not yet specified
 
 - Tarefas concretas de implementação do coletor, preparação dos dados,

@@ -3,11 +3,12 @@ id: WF-002
 title: Investigar desenhos experimentais sem vazamento entre base e teste
 label: wayfinder:research
 parent: MAP-001
-status: open
+status: closed
 assignee: research-agent
 blocked_by: []
 research_branch: research/avaliacao-sem-vazamento
 research_asset: docs/research/avaliacao-sem-vazamento.md
+resolution_comment: ../comments/WF-002-resolution.md
 ---
 
 ## Question
