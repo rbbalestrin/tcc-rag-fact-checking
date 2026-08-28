@@ -5,7 +5,7 @@ label: wayfinder:grilling
 parent: MAP-001
 status: open
 assignee: null
-blocked_by: [WF-003, WF-005]
+blocked_by: [WF-003, WF-005, WF-019]
 ---
 
 ## Question

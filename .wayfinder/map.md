@@ -35,6 +35,7 @@ brasileiro, comparando modelos locais e comerciais.
 
 - [Investigar acesso e condições de uso das fontes brasileiras](issues/WF-001-acesso-fontes.md) — confirmou que as três fontes restringem coleta automatizada; autorização escrita, teste da API de checagens do Google e alternativas licenciadas passam a anteceder a escolha do corpus.
 - [Investigar desenhos experimentais sem vazamento entre base e teste](issues/WF-002-avaliacao-sem-vazamento.md) — distinguiu quatro formas de vazamento e indicou que a decisão de protocolo deve combinar corte temporal, controle por narrativa ou paráfrase e mascaramento da fonte de referência.
+- [Investigar modelos atuais e opções de execução local](issues/WF-003-modelos-atuais.md) — encontrou candidatos locais compatíveis com o M5 de 16 GB, APIs de baixo custo e embeddings compactos, mas condicionou a seleção a um piloto com qualidade em português, memória, latência e custo medidos.
 
 ## Not yet specified
 

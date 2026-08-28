@@ -3,11 +3,12 @@ id: WF-003
 title: Investigar modelos atuais e opções de execução local
 label: wayfinder:research
 parent: MAP-001
-status: open
+status: closed
 assignee: research-agent
 blocked_by: []
 research_branch: research/modelos-atuais
 research_asset: docs/research/modelos-atuais.md
+resolution_comment: ../comments/WF-003-resolution.md
 ---
 
 ## Question
