@@ -3,11 +3,12 @@ id: WF-018
 title: Investigar corpora alternativos com licença compatível
 label: wayfinder:research
 parent: MAP-001
-status: open
+status: closed
 assignee: research-agent
 blocked_by: []
 research_branch: research/corpora-alternativos
 research_asset: docs/research/corpora-alternativos.md
+resolution_comment: ../comments/WF-018-resolution.md
 ---
 
 ## Question
