@@ -33,6 +33,7 @@ brasileiro, comparando modelos locais e comerciais.
 
 ## Decisions so far
 
+- [Investigar acesso e condições de uso das fontes brasileiras](issues/WF-001-acesso-fontes.md) — confirmou que as três fontes restringem coleta automatizada; autorização escrita, teste da API de checagens do Google e alternativas licenciadas passam a anteceder a escolha do corpus.
 - [Investigar desenhos experimentais sem vazamento entre base e teste](issues/WF-002-avaliacao-sem-vazamento.md) — distinguiu quatro formas de vazamento e indicou que a decisão de protocolo deve combinar corte temporal, controle por narrativa ou paráfrase e mascaramento da fonte de referência.
 
 ## Not yet specified
