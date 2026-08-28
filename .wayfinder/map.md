@@ -1,0 +1,52 @@
+---
+id: MAP-001
+title: Concluir o TCC sobre checagem de fatos com RAG
+label: wayfinder:map
+status: open
+---
+
+## Destination
+
+Entregar, demonstrar e defender um TCC integral que avalie de forma
+reprodutível o efeito do RAG na checagem automatizada de fatos em português
+brasileiro, comparando modelos locais e comerciais.
+
+## Notes
+
+- Domínio: pesquisa experimental aplicada em checagem automatizada de fatos.
+- Consultar em cada sessão: Wayfinder, grilling e domain-modeling. Usar research
+  para fatos externos e prototype quando uma decisão exigir um artefato para
+  avaliação humana.
+- Este esforço permite que a execução ingresse no mapa quando as decisões
+  anteriores tornarem as tarefas precisas. O mapa acompanha o trabalho até a
+  defesa e as correções finais.
+- O PCC é ponto de partida. Modelos, ferramentas, tamanho da amostra e demais
+  escolhas técnicas são revisáveis.
+- Priorizar execução local. Cloud exige justificativa técnica, estimativa de
+  custo e limite aprovado antes do gasto.
+- Restrições institucionais conhecidas: artigo SBC de 20 a 25 páginas; entrega
+  para a banca em 23/11/2026; defesa prevista entre 30/11/2026 e 11/12/2026;
+  correção final até 16/12/2026; código e andamento no ForgeURI; demonstração
+  executável na banca; pelo menos três contatos com o orientador.
+- Fontes brutas de professores e orientadores ficam em `../input/`.
+- O rastreador local será migrado para o ForgeURI e espelhado no GitHub.
+
+## Decisions so far
+
+## Not yet specified
+
+- Tarefas concretas de implementação do coletor, preparação dos dados,
+  recuperação, inferência e avaliação. Elas dependem das decisões de método e
+  arquitetura.
+- Conteúdo final de cada seção do artigo e ciclos de revisão com o orientador.
+- Implementação da demonstração e roteiro da defesa.
+- Procedimento de entrega, congelamento de artefatos e correções pós-banca.
+
+## Out of scope
+
+- Plataforma pública de checagem em tempo real.
+- Monitoramento contínuo de redes sociais ou aplicativos de mensagem.
+- Verificação de imagens, áudio ou vídeo.
+- Substituição do trabalho jornalístico profissional.
+- Fine-tuning, salvo se uma decisão futura demonstrar que ele é necessário para
+  responder à pergunta de pesquisa e o destino for revisto.
