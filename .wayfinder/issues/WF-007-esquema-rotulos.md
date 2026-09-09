@@ -12,3 +12,6 @@ blocked_by: [WF-004, WF-006]
 
 Qual esquema preserva a proveniência, as evidências e os rótulos originais, e
 qual regra auditável deve convertê-los nos rótulos usados pelo experimento?
+
+O esquema guarda a alegação literal, autor, data e agência em campos
+separados, e um campo binário de alegação composta anotado manualmente.

@@ -13,3 +13,6 @@ blocked_by: [WF-004, WF-005, WF-007]
 Qual combinação local e comercial oferece qualidade suficiente em português
 brasileiro dentro dos limites observados de memória, latência, falhas e custo,
 quando executada sobre uma pequena amostra representativa e sem vazamento?
+
+A amostra é composta de itens de avaliação. O piloto não mede extração de
+alegações.

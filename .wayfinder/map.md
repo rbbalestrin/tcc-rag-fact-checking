@@ -37,6 +37,7 @@ brasileiro, comparando modelos locais e comerciais.
 - [Investigar desenhos experimentais sem vazamento entre base e teste](issues/WF-002-avaliacao-sem-vazamento.md) — distinguiu quatro formas de vazamento e indicou que a decisão de protocolo deve combinar corte temporal, controle por narrativa ou paráfrase e mascaramento da fonte de referência.
 - [Investigar modelos atuais e opções de execução local](issues/WF-003-modelos-atuais.md) — encontrou candidatos locais compatíveis com o M5 de 16 GB, APIs de baixo custo e embeddings compactos, mas condicionou a seleção a um piloto com qualidade em português, memória, latência e custo medidos.
 - [Investigar corpora alternativos com licença compatível](issues/WF-018-corpora-alternativos.md) — separou corpora de verificação baseada em alegações dos conjuntos de classificação textual e identificou FACTCK.BR, X-Fact e MultiClaim como candidatos, todos com limitações diferentes de evidência, acesso ou proveniência.
+- [Definir a unidade de avaliação e o papel da extração de alegações](issues/WF-004-unidade-avaliacao.md) — a unidade é a alegação isolada e literal, com metadados separados e marca manual de alegação composta; a extração fica só na demonstração, e as duas condições recebem o mesmo prompt exceto o bloco de evidências.
 
 ## Not yet specified
 

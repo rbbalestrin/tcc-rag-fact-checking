@@ -3,9 +3,10 @@ id: WF-004
 title: Definir a unidade de avaliação e o papel da extração de alegações
 label: wayfinder:grilling
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: []
+resolution_comment: ../comments/WF-004-resolution.md
 ---
 
 ## Question
