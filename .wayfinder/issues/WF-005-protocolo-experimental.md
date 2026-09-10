@@ -3,9 +3,10 @@ id: WF-005
 title: Definir o protocolo experimental e a prevenção de vazamento
 label: wayfinder:grilling
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: [WF-002, WF-004]
+resolution_comment: ../comments/WF-005-resolution.md
 ---
 
 ## Question

@@ -10,5 +10,8 @@ blocked_by: [WF-003, WF-005, WF-019]
 
 ## Question
 
+Cada modelo escolhido precisa ter a data de corte de conhecimento declarada e
+registrada, porque o teste é estratificado por ela.
+
 Quais modelos, embeddings, armazenamento vetorial e ambiente de execução devem
 ser fixados para responder à pergunta de pesquisa com custo e hardware viáveis?

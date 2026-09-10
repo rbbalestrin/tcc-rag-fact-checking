@@ -47,11 +47,42 @@ evidências e registra um veredito editorial.
 Condição experimental em que o modelo recebe evidências recuperadas de uma
 base externa antes de produzir o veredito.
 
+## Base de recuperação
+
+Conjunto de checagens jornalísticas anteriores à data de corte, inteiras,
+que a condição com RAG consulta.
+
+## Corte temporal
+
+Data que separa a base de recuperação dos itens de avaliação. Itens
+anteriores compõem a base; itens posteriores compõem calibração e teste.
+
+## Conjunto de calibração
+
+Itens de avaliação usados para ajustar prompt, número de evidências e formato
+de saída. Nada ajustado nele é alterado depois.
+
+## Conjunto de teste
+
+Itens de avaliação sobre os quais os resultados são reportados. Nenhum ajuste
+é feito com base neles.
+
+## Checagem anterior relacionada
+
+Checagem da base que trata da mesma narrativa de um item de teste, com outra
+redação. Não é vazamento; é marcada e reportada como estrato.
+
 ## Condição sem RAG
 
 Condição de comparação em que o modelo produz o veredito sem evidências
 recuperadas pela base externa. Recebe o mesmo prompt da condição com RAG,
 exceto pelo bloco de evidências.
+
+## Condição com evidência irrelevante
+
+Condição de controle em que o modelo recebe checagens sorteadas da base, sem
+relação com a alegação. Mede quanto do efeito vem da evidência e quanto vem
+de apenas ter contexto.
 
 ## Extração de alegações
 

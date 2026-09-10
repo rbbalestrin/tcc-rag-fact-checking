@@ -10,6 +10,10 @@ blocked_by: []
 
 ## Question
 
+Metodologia e resultados esperados passam a declarar duas hipóteses: a do
+PCC, de que a base de checagens melhora o veredito, e a concorrente, de que os
+modelos atuais dispensam recuperação.
+
 Como preservar o texto aproveitável do PCC, adotar o template TCC de 2026 e
 transformar proposta, metodologia futura e resultados esperados em relato do
 trabalho executado dentro do limite de 20 a 25 páginas?
