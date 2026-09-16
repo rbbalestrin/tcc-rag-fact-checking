@@ -39,13 +39,15 @@ brasileiro, comparando modelos locais e comerciais.
 - [Investigar corpora alternativos com licença compatível](issues/WF-018-corpora-alternativos.md) — separou corpora de verificação baseada em alegações dos conjuntos de classificação textual e identificou FACTCK.BR, X-Fact e MultiClaim como candidatos, todos com limitações diferentes de evidência, acesso ou proveniência.
 - [Definir a unidade de avaliação e o papel da extração de alegações](issues/WF-004-unidade-avaliacao.md) — a unidade é a alegação isolada e literal, com metadados separados e marca manual de alegação composta; a extração fica só na demonstração, e as duas condições recebem o mesmo prompt exceto o bloco de evidências.
 - [Definir o protocolo experimental e a prevenção de vazamento](issues/WF-005-protocolo-experimental.md) — base de checagens anteriores inteiras, split temporal, três condições por modelo (com RAG, sem RAG, evidência irrelevante), estratos por checagem relacionada e por data de corte do modelo, fallback externo e limiar descartados; o artigo declara a hipótese concorrente de que os modelos atuais dispensam RAG.
+- [Definir a migração do PCC para o artigo final do TCC](issues/WF-012-migracao-artigo.md) — artigo em `artigo/` no repositório, estrutura SBC em sete seções com orçamento de páginas, escrita incremental a partir da metodologia, UTF-8, título mantido, duas hipóteses na introdução, orientador Neilor Tonin como segundo autor e reuniões registradas no repositório.
 
 ## Not yet specified
 
 - Tarefas concretas de implementação do coletor, preparação dos dados,
   recuperação, inferência e avaliação. Elas dependem das decisões de método e
   arquitetura.
-- Conteúdo final de cada seção do artigo e ciclos de revisão com o orientador.
+- Conteúdo de trabalhos relacionados, implementação, resultados e conclusão,
+  e ciclos de revisão com o orientador.
 - Implementação da demonstração e roteiro da defesa.
 - Procedimento de entrega, congelamento de artefatos e correções pós-banca.
 

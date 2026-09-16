@@ -3,9 +3,10 @@ id: WF-012
 title: Definir a migração do PCC para o artigo final do TCC
 label: wayfinder:grilling
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: []
+resolution_comment: ../comments/WF-012-resolution.md
 ---
 
 ## Question
