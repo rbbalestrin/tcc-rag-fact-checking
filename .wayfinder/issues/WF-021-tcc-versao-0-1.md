@@ -3,10 +3,11 @@ id: WF-021
 title: Produzir a versão 0.1 do TCC com resumo, introdução e metodologia reescritos
 label: wayfinder:task
 parent: MAP-001
-status: open
+status: closed
 assignee: claude
 blocked_by: [WF-012]
 mode: AFK
+resolution_comment: ../comments/WF-021-resolution.md
 ---
 
 ## Question

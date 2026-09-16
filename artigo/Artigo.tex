@@ -1,0 +1,261 @@
+% Artigo do TCC. Versão 0.1: resumo, introdução, fundamentação, trabalhos
+% relacionados (rascunho), metodologia e implementação (provisória).
+% Seções 6 e 7 ficam marcadas para depois do experimento.
+
+\documentclass[12pt]{article}
+
+\usepackage{article-config/sbc-template}
+\usepackage{graphicx,url}
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{textcomp}
+\usepackage{enumerate}
+\usepackage{soul}
+\usepackage{verbatim}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage[shortlabels]{enumitem}
+\usepackage{scalefnt}
+\usepackage{comment}
+\usepackage{lscape}
+\usepackage{fancyhdr}
+\usepackage{article-config/pages-style}
+\usepackage[super]{nth}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+
+% previne hifenização
+\tolerance=1
+\emergencystretch=\maxdimen
+\hyphenpenalty=10000
+\hbadness=10000
+\sloppy
+
+% marcador de trecho pendente, visível no PDF de rascunho
+\newcommand{\pendente}[1]{\textcolor{red!70!black}{[#1]}}
+
+\input{article-config/event-info}
+
+\title{Avaliação de Modelos de Linguagem com Geração Aumentada por Recuperação para Checagem Automatizada de Fatos em Português Brasileiro \\
+\medskip
+\small{
+    \textit{Evaluation of Large Language Models with Retrieval-Augmented Generation for Automated Fact-Checking in Brazilian Portuguese}
+}
+}
+
+\author{Renan Luis Balestrin Bez\inst{1}, Neilor Tonin\inst{1}}
+
+\address{
+    Universidade Regional Integrada do Alto Uruguai e das Missões \\
+    Departamento de Engenharias e Ciência da Computação\\
+  Caixa Postal 743 -- 99.709-910 -- Erechim -- RS -- Brasil
+\email{103440@aluno.uricer.edu.br, neilor@uricer.edu.br}
+}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+\pagestyle{plain2}
+
+\begin{abstract}
+\textbf{Introduction:} Automated fact-checking research is concentrated in English, and no controlled evaluation of large language models (LLMs) with retrieval-augmented generation (RAG) on Brazilian Portuguese claims could be found in the literature.
+\textbf{Objective:} To measure to what extent a retrieval base built from published Brazilian fact-checks changes the verdict accuracy of LLMs, and how that effect differs between a locally executed open-source model and a commercial model accessed through an API.
+\textbf{Methodology:} Claims already isolated by fact-checking agencies are classified as true, misleading or false under three conditions per model: with RAG, without RAG, and with irrelevant evidence as a negative control. A temporal split keeps every reference fact-check out of the retrieval base. Results are reported by class, overall, and by strata that separate claims with a related earlier fact-check and claims published after each model's knowledge cutoff.
+\textbf{Expected results:} Empirical evidence on whether retrieval still helps current models, a comparison between local and commercial models, and reusable artifacts: an evaluation dataset, a retrieval base and the pipeline source code.
+\end{abstract}
+
+\keywords{Checagem automatizada de fatos, Modelos de linguagem, Geração aumentada por recuperação, Português brasileiro, Desinformação.}
+
+\begin{resumo}
+\textbf{Introdução:} A pesquisa em checagem automatizada de fatos concentra-se no inglês, e não foi encontrada na literatura uma avaliação controlada de Modelos de Linguagem de Grande Escala (LLMs) com Geração Aumentada por Recuperação (RAG) sobre alegações em português brasileiro.
+\textbf{Objetivo:} Medir em que medida uma base de recuperação construída a partir de checagens publicadas por agências brasileiras altera a acurácia dos vereditos de LLMs, e como esse efeito difere entre um modelo \textit{open-source} executado localmente e um modelo comercial acessado por API.
+\textbf{Metodologia:} Alegações já isoladas pelas agências são classificadas como verdadeiras, enganosas ou falsas em três condições por modelo: com RAG, sem RAG e com evidência irrelevante, esta última como controle negativo. Um corte temporal mantém toda checagem de referência fora da base de recuperação. Os resultados são reportados por classe, no total e por estratos que separam alegações com checagem anterior relacionada e alegações posteriores à data de corte de conhecimento de cada modelo.
+\textbf{Resultados esperados:} Evidência empírica sobre se a recuperação ainda ajuda os modelos atuais, uma comparação entre modelos locais e comerciais, e artefatos reutilizáveis: um \textit{dataset} de avaliação, uma base de recuperação e o código-fonte do \textit{pipeline}.
+\end{resumo}
+
+\palavraschave{Checagem automatizada de fatos, Modelos de linguagem, Geração aumentada por recuperação, Português brasileiro, Desinformação.}
+
+\section{Introdução}
+\label{sec:introducao}
+
+A checagem de fatos (\textit{fact-checking}) foi formalizada como tarefa computacional por \cite{vlachos:14}, que definiram o problema como a atribuição automática de um valor de veracidade a uma alegação a partir de evidências textuais. Desde então, o campo avançou com a criação de \textit{benchmarks} como o FEVER \cite{thorne:18}, que forneceu 185 mil alegações rotuladas, e com a sistematização de \textit{pipelines} automatizados envolvendo detecção de alegações verificáveis, recuperação de evidências e predição de veracidade \cite{guo:22}. A grande maioria desses avanços, porém, concentra-se na língua inglesa. No Brasil, onde a desinformação digital representa uma ameaça concreta à estabilidade democrática, particularmente em períodos eleitorais \cite{morais:22}, a infraestrutura computacional para checagem automatizada permanece incipiente. O \textit{corpus} Fake.Br \cite{silva:20}, com cerca de 7.200 notícias rotuladas, é o principal recurso disponível em português, porém foi construído com dados anteriores a 2018 e trata da classificação de notícias inteiras, não da verificação de alegações contra evidências. Trabalhos recentes investigaram a detecção de desinformação sobre Covid-19 no contexto brasileiro \cite{monteiro:22}, mas utilizaram métodos clássicos de classificação supervisionada. Até onde se pode verificar na literatura, não há avaliação experimental controlada de sistemas de checagem baseados em LLMs e RAG aplicados a alegações em português brasileiro.
+
+Essa lacuna é relevante porque os Modelos de Linguagem de Grande Escala (LLMs) reconfiguraram o cenário da desinformação em duas direções opostas. \cite{chen:24b} mapeiam duas frentes de pesquisa: o uso de LLMs como detectores, seja por classificação direta via \textit{prompt}, por agentes investigativos ou por análise semântica aprimorada; e o desenvolvimento de contramedidas à desinformação gerada por máquina. Essa segunda frente ganhou urgência após \cite{chen:24a} demonstrarem que conteúdo falso produzido por LLMs é mais difícil de detectar do que o escrito por humanos, tanto por avaliadores humanos quanto por classificadores automáticos. Esse resultado indica que abordagens baseadas em análise estilística estão se tornando insuficientes: é preciso verificar alegações contra evidências factuais, não apenas avaliar a plausibilidade do texto.
+
+A técnica de Geração Aumentada por Recuperação (RAG), proposta por \cite{lewis:20}, endereça essa necessidade ao combinar a memória paramétrica do modelo com uma memória não paramétrica consultada em tempo de inferência, tipicamente um índice vetorial denso de documentos. No contexto de checagem de fatos, o sistema RAGAR \cite{khaliq:24} exemplifica essa abordagem: dado um conjunto de alegações, gera perguntas investigativas, recupera evidências de fontes externas e aplica raciocínio iterativo para produzir um veredito fundamentado. Em sua avaliação, a variante com recuperação alcançou \textit{F1-score} ponderado de 0,85, frente a 0,71 do \textit{baseline} sem recuperação. O \textit{survey} de \cite{vykopal:24} sistematiza essas e outras estratégias, documentando como diferentes técnicas de \textit{prompting} afetam o desempenho de LLMs generativos em cada etapa do \textit{pipeline} de checagem. Apesar desses resultados, \cite{yi:25} identificam a necessidade de \textit{frameworks} multilíngues, e nenhum dos sistemas avaliados na literatura opera em português.
+
+Há, no entanto, um segundo motivo para investigar a questão agora. Os resultados que sustentam o ganho do RAG foram obtidos com modelos de uma geração anterior. Os modelos disponíveis em 2026 têm mais conhecimento paramétrico e melhor capacidade de raciocínio, e é plausível que já respondam corretamente a boa parte das alegações sem qualquer evidência externa. Se isso for verdade, o ganho do RAG pode ter diminuído ou desaparecido, ou pode ter se deslocado para alegações recentes, que o modelo não viu durante o treinamento. Distinguir essas situações exige um desenho experimental que controle o vazamento da resposta pela base de recuperação e a memorização do fato pelo modelo.
+
+Diante disso, este trabalho investiga a seguinte questão de pesquisa: \textbf{em que medida a incorporação de RAG altera a acurácia de LLMs na checagem automatizada de fatos em português brasileiro, e como esse efeito varia entre modelos \textit{open-source} e comerciais?} Duas hipóteses concorrentes são postas à prova. A primeira, herdada da proposta original deste trabalho, é que uma base de recuperação construída a partir de checagens de agências brasileiras melhora a precisão do veredito em relação ao modelo sem recuperação, porque substitui conhecimento paramétrico incompleto ou desatualizado por evidências verificadas por jornalistas. A segunda é que os modelos atuais já dispensam a recuperação para a maior parte das alegações, e o ganho, se existir, concentra-se em alegações posteriores ao corte de conhecimento do modelo ou em narrativas que já receberam uma checagem anterior. O experimento foi desenhado para que qualquer um dos dois resultados seja informativo.
+
+O objetivo geral é avaliar empiricamente o efeito da recuperação de checagens jornalísticas sobre os vereditos de LLMs em português brasileiro, comparando um modelo \textit{open-source} executado localmente e um modelo comercial acessado por API. Os objetivos específicos são: (i) construir um \textit{dataset} de avaliação a partir de checagens publicadas por agências brasileiras, com rótulos harmonizados em três categorias, verdadeiro, enganoso e falso; (ii) construir uma base de recuperação a partir de checagens anteriores a uma data de corte; (iii) implementar um \textit{pipeline} reprodutível que produza vereditos com RAG, sem RAG e com evidência irrelevante; (iv) comparar as condições com métricas de \textit{precision}, \textit{recall} e \textit{F1-score}, no total e por estrato; (v) analisar qualitativamente os erros; e (vi) disponibilizar \textit{dataset}, base e código como artefatos reutilizáveis.
+
+O escopo é o de um protótipo experimental. A unidade de avaliação é a alegação já isolada pela agência, não o texto completo de uma notícia. A extração de alegações a partir de texto livre faz parte da demonstração do protótipo, mas não é avaliada. Não fazem parte do trabalho uma plataforma pública de checagem em tempo real, o monitoramento de redes sociais ou aplicativos de mensagem, a verificação de imagens, áudio ou vídeo, o \textit{fine-tuning} de modelos ou a substituição do trabalho jornalístico.
+
+As contribuições são: (i) evidência empírica, sob controle de vazamento, sobre o efeito do RAG na checagem de alegações em português brasileiro com modelos atuais; (ii) uma comparação entre um modelo local e um comercial nessa tarefa, com custo e latência medidos; e (iii) um \textit{dataset}, uma base de recuperação e um \textit{pipeline} reutilizáveis. O restante do artigo está organizado assim: a Seção~\ref{sec:fundamentacao} apresenta os conceitos que sustentam o trabalho; a Seção~\ref{sec:relacionados} posiciona o trabalho frente a \textit{benchmarks} e sistemas existentes; a Seção~\ref{sec:metodologia} descreve o desenho experimental; a Seção~\ref{sec:implementacao} descreve o protótipo; a Seção~\ref{sec:resultados} apresenta e discute os resultados; e a Seção~\ref{sec:conclusao} conclui.
+
+\section{Fundamentação Teórica}
+\label{sec:fundamentacao}
+
+\subsection{Checagem automatizada de fatos}
+
+A checagem automatizada de fatos pode ser compreendida como a tarefa de atribuir automaticamente um valor de veracidade a uma alegação, tomando como base evidências textuais verificáveis. Essa definição foi consolidada por \cite{vlachos:14}, que destacam que a tarefa deve se concentrar em afirmações passíveis de verificação objetiva, evitando opiniões, juízos de valor ou enunciados vagos. Essa delimitação orienta este trabalho: a unidade de avaliação é a alegação verificável, tal como uma agência de checagem a isolou e publicou.
+
+O avanço da área foi impulsionado pela criação de conjuntos de dados em larga escala, como o FEVER, proposto por \cite{thorne:18}. O FEVER estruturou a tarefa em três etapas: recuperação de documentos, seleção de evidências e classificação da alegação. Essa organização influenciou diversos \textit{pipelines} posteriores, que passaram a tratar a verificação de fatos como um processo composto, e não apenas como uma tarefa de classificação textual isolada. O FEVER também expôs um risco de avaliação: \cite{schuster:21} mostraram que um classificador que ignora a evidência e lê apenas a alegação já acerta acima do acaso, porque padrões da própria redação vazam o rótulo. Esse achado motiva os controles negativos adotados neste trabalho.
+
+Segundo a revisão de \cite{guo:22}, os sistemas de checagem automatizada costumam combinar módulos de detecção de alegações, recuperação de evidências, avaliação da relação entre evidência e alegação e predição de veracidade. Esta pesquisa isola os dois últimos módulos: recebe alegações já detectadas, recupera evidências em uma base de checagens e pede ao modelo o veredito.
+
+\subsection{Desinformação e recursos em português}
+
+Embora a checagem automatizada tenha avançado em inglês, os recursos disponíveis em português ainda são limitados. Um dos principais marcos nacionais é o \textit{corpus} Fake.Br, apresentado por \cite{silva:20}, que reúne notícias verdadeiras e falsas em português e avalia diferentes estratégias de classificação automática. Apesar de sua relevância, esse recurso foi construído antes da popularização dos LLMs e prioriza a distinção entre notícias verdadeiras e falsas, sem decompor textos em alegações verificáveis acompanhadas de evidências.
+
+No contexto brasileiro, trabalhos como \cite{morais:22} investigam a detecção de desinformação em cenários eleitorais, enquanto \cite{monteiro:22} analisam a detecção de desinformação relacionada à Covid-19. Esses estudos evidenciam a importância social do problema e demonstram que atributos textuais e modelos supervisionados produzem resultados relevantes. Contudo, eles também apontam para uma lacuna: a maior parte das abordagens nacionais concentra-se em classificação de textos ou notícias, sem explorar de forma sistemática a recuperação de evidências factuais em bases jornalísticas.
+
+Essa distinção entre detecção de notícias falsas e verificação de alegações é central para o trabalho. A primeira classifica um documento inteiro pelo seu estilo ou conteúdo; a segunda isola uma afirmação pontual e a confronta com evidências. Corpora de detecção, por mais volumosos, não servem para avaliar a segunda tarefa. Por isso, este trabalho utiliza checagens publicadas por agências brasileiras, que já trazem alegação, evidência e veredito, como fonte tanto do \textit{dataset} de avaliação quanto da base de recuperação.
+
+\subsection{LLMs, RAG e verificação baseada em evidências}
+
+Modelos de Linguagem de Grande Escala ampliaram as possibilidades de processamento de linguagem natural, mas também trouxeram desafios para o combate à desinformação. Por um lado, LLMs auxiliam tarefas de classificação, extração de informações e geração de justificativas. Por outro, podem produzir conteúdos falsos com linguagem persuasiva e difícil de detectar. \cite{chen:24a} mostram que a desinformação gerada por LLMs pode ser mais difícil de identificar do que a produzida por humanos, enquanto \cite{chen:24b} discutem oportunidades e riscos do uso desses modelos no combate à desinformação.
+
+A Geração Aumentada por Recuperação, proposta por \cite{lewis:20}, reduz limitações dos modelos puramente paramétricos ao combinar geração textual com consulta a uma memória externa. Em tarefas intensivas em conhecimento, essa abordagem permite recuperar documentos relevantes em tempo de inferência e condicionar a resposta do modelo às evidências encontradas. Neste trabalho, o RAG aproxima a resposta do LLM das checagens jornalísticas anteriores, com a expectativa, a ser testada, de reduzir a dependência de conhecimento interno incompleto, desatualizado ou inadequado ao contexto brasileiro.
+
+Trabalhos recentes aplicam LLMs e RAG à checagem de fatos. O RAGAR, apresentado por \cite{khaliq:24}, utiliza recuperação de evidências e raciocínio iterativo para verificar alegações políticas, obtendo desempenho superior ao de uma abordagem sem recuperação. A revisão de \cite{vykopal:24} aponta que diferentes estratégias de \textit{prompting}, decomposição de tarefas e uso de evidências influenciam o desempenho de sistemas de checagem baseados em LLMs. \cite{yi:25} observam que há necessidade de avanços em abordagens multilíngues e adaptadas a diferentes contextos culturais, o que reforça a pertinência de investigar a tarefa em português brasileiro.
+
+Avaliar RAG exige, ainda, controlar o que a literatura chama de vazamento. \cite{schlichtkrull:23} construíram o AVeriTeC restringindo a evidência a documentos publicados antes da alegação, porque evidência posterior costuma ser a própria checagem. \cite{pikuliak:23} formalizam a recuperação de checagens anteriores como tarefa própria, mostrando que a mesma narrativa reaparece com outra redação e que \textit{embeddings} multilíngues a recuperam com eficácia. Esses dois trabalhos fundamentam, respectivamente, o corte temporal e o estrato de checagem anterior relacionada adotados na metodologia.
+
+\section{Trabalhos Relacionados}
+\label{sec:relacionados}
+
+% Rascunho. Precisa de revisão e de mais dois ou três sistemas comparáveis.
+
+Os trabalhos mais próximos deste dividem-se em três grupos: \textit{benchmarks} de verificação de alegações, sistemas de checagem com LLMs e recursos em português. A Tabela~\ref{tab:relacionados} resume as diferenças que importam para o desenho adotado aqui.
+
+\begin{table}[ht]
+\centering
+\caption{Comparação entre recursos e sistemas relacionados e este trabalho.}
+\label{tab:relacionados}
+\small
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{tabular}{L{3.7cm}L{1.4cm}L{2.2cm}L{2.5cm}L{2.8cm}}
+\toprule
+\textbf{Trabalho} & \textbf{Idioma} & \textbf{Unidade} & \textbf{Evidência} & \textbf{Controle de vazamento} \\
+\midrule
+FEVER \cite{thorne:18} & inglês & alegação sintética & Wikipédia & nenhum; viés de alegação documentado \\
+AVeriTeC \cite{schlichtkrull:23} & inglês & alegação real & web anterior à alegação & corte temporal por item \\
+MultiClaim \cite{pikuliak:23} & 39 idiomas & post e checagem & checagem anterior & tarefa de recuperação, não de veredito \\
+RAGAR \cite{khaliq:24} & inglês & alegação política & busca na web & nenhum explícito \\
+FACTCK.BR \cite{moreno:19} & pt-BR & alegação real & corpo da checagem & nenhum; 2018 a 2019 \\
+X-Fact \cite{gupta:21} & 25 idiomas & alegação real & só metadados & nenhum \\
+Fake.Br \cite{silva:20} & pt-BR & notícia inteira & nenhuma & não se aplica \\
+\midrule
+Este trabalho & pt-BR & alegação real & checagens anteriores ao corte & corte temporal, controle negativo e estratos \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O FEVER \cite{thorne:18} estabeleceu o formato de três etapas e o vocabulário de rótulos, mas suas alegações são sintéticas, derivadas de sentenças da Wikipédia, e o viés que \cite{schuster:21} identificaram mostra que a evidência pode ser dispensável para acertar. O AVeriTeC \cite{schlichtkrull:23} corrige os dois problemas com alegações reais de agências e evidência restrita ao que existia antes da alegação. Este trabalho adota o mesmo princípio de corte temporal, aplicado à base de recuperação inteira em vez de item a item, e acrescenta um controle negativo com evidência irrelevante.
+
+O MultiClaim \cite{pikuliak:23} trata a recuperação de checagens anteriores como tarefa em si e mostra que narrativas recicladas são a regra, não a exceção, na desinformação real. Aqui esse fenômeno não é tratado como ruído: alegações de teste com checagem anterior relacionada na base formam um estrato reportado à parte, porque é justamente nele que a recuperação tem mais a oferecer.
+
+Entre os sistemas, o RAGAR \cite{khaliq:24} é o mais próximo em arquitetura, mas verifica alegações políticas em inglês com busca na web aberta, sem controle sobre o que a busca pode devolver. Este trabalho usa uma base fechada e versionada, o que permite auditar cada evidência apresentada ao modelo e repetir o experimento.
+
+Em português, o FACTCK.BR \cite{moreno:19} é o recurso mais alinhado, com alegações, corpo da checagem e veredito de agências brasileiras, mas cobre apenas 2018 e 2019, o que o coloca inteiramente dentro do conhecimento de treinamento de qualquer modelo atual. O X-Fact \cite{gupta:21} inclui subconjuntos em português com alegação e veredito, sem o corpo da checagem, e por isso serve à avaliação, não à recuperação. O Fake.Br \cite{silva:20} classifica notícias inteiras e não tem alegação isolada nem evidência. Nenhum desses recursos foi usado para avaliar LLMs com RAG sob controle de vazamento, que é a lacuna que este trabalho ocupa.
+
+\section{Metodologia}
+\label{sec:metodologia}
+
+A pesquisa é experimental e comparativa. O experimento manipula duas variáveis independentes, o modelo e a condição de evidência, e mede o acerto do veredito sobre um conjunto fixo de alegações. Esta seção descreve, nesta ordem, a unidade de avaliação, o \textit{dataset}, a base de recuperação e o corte temporal, as condições experimentais, os controles de vazamento, a calibração e as métricas.
+
+\subsection{Unidade de avaliação}
+
+A unidade de avaliação é o \textbf{item de avaliação}: uma alegação, seus metadados e o veredito de referência da agência que a checou. A alegação é o texto publicado pela agência, sem reescrita manual nem automática. Autor da alegação, data e agência ficam em campos separados. Essa escolha garante que qualquer pesquisador com acesso ao mesmo material reproduza exatamente o mesmo conjunto, e mantém as alegações com as lacunas de contexto com que elas circulam de fato.
+
+Algumas alegações são compostas: afirmam mais de um fato sob um único veredito editorial. Elas permanecem no conjunto e recebem uma marca binária, anotada manualmente durante a montagem do \textit{dataset}, segundo o critério: a alegação afirma mais de um fato que poderia receber veredito diferente. A marca não altera o experimento; serve à análise de erros.
+
+A extração de alegações a partir de textos completos não faz parte do experimento. Ela existe apenas na demonstração do protótipo (Seção~\ref{sec:implementacao}) e o artigo não a avalia.
+
+\subsection{\textit{Dataset} de avaliação}
+
+O \textit{dataset} é formado por checagens publicadas por agências brasileiras de verificação. \pendente{A fonte definitiva depende de autorização escrita das agências ou da cobertura da API de checagens do Google, ambas em andamento. O FACTCK.BR, de 2019, serve apenas à base histórica.} Cada item guarda: alegação literal, autor, data da alegação, data de publicação da checagem, agência, veredito original na escala da agência, rótulo harmonizado, marca de alegação composta, URL de origem e um identificador da checagem.
+
+Como cada agência usa uma escala própria, os vereditos são harmonizados em três categorias: verdadeiro, enganoso e falso. A regra de mapeamento de cada escala original para as três categorias é documentada de forma explícita e publicada com o \textit{dataset}. \pendente{Tabela de mapeamento a ser definida quando as fontes estiverem confirmadas.} A meta é reunir entre 200 e 300 itens posteriores ao corte temporal, com checagens de 2026 em quantidade suficiente para o estrato posterior ao corte de conhecimento dos modelos.
+
+\subsection{Base de recuperação e corte temporal}
+
+A base de recuperação contém checagens jornalísticas inteiras, com alegação, corpo e veredito, publicadas antes de uma \textbf{data de corte}. Os itens de avaliação são todos posteriores a essa data. Assim, por construção, a checagem de referência de nenhum item está na base, e o sistema só pode recuperar o que existia quando a alegação circulou, replicando o princípio do AVeriTeC \cite{schlichtkrull:23}. A data de corte e a proporção entre base e itens de avaliação são fixadas quando o corpus estiver montado e registradas com ele.
+
+Não há fontes externas de evidência. A proposta original previa consultar a Wikipédia e portais governamentais quando a base não tivesse correspondência acima de um limiar de similaridade. Esse mecanismo foi removido porque introduz um segundo sistema de recuperação, dependente da web em tempo de execução e não reprodutível, e porque confunde a atribuição do efeito. Sem ele, não há limiar: o recuperador devolve sempre as $k$ checagens mais próximas, e o modelo decide se elas servem. Quando não servem, o veredito reflete isso, e esse é um resultado, não uma falha do protocolo.
+
+\subsection{Condições experimentais}
+
+Cada modelo é avaliado em três condições sobre o mesmo conjunto de teste:
+
+\begin{itemize}
+    \item \textbf{Com RAG:} o modelo recebe a alegação, seus metadados e as $k$ checagens mais próximas recuperadas da base.
+    \item \textbf{Sem RAG:} o modelo recebe a alegação e seus metadados, sem bloco de evidências, e responde com o conhecimento paramétrico.
+    \item \textbf{Com evidência irrelevante:} o modelo recebe a alegação, seus metadados e $k$ checagens sorteadas ao acaso da base, sem relação com a alegação.
+\end{itemize}
+
+O \textit{prompt} é idêntico nas três condições, exceto pelo bloco de evidências, que está presente na primeira e na terceira e ausente na segunda. Ele inclui a data e o autor da alegação, porque essas informações chegam junto com a alegação no uso real e resolvem parte das lacunas do texto literal. Não inclui a agência nem a URL, porque essas informações só existem depois da checagem e revelariam que uma checagem existe. A saída é um veredito em uma das três categorias, com uma justificativa curta, em formato estruturado.
+
+São avaliados dois modelos: um \textit{open-source} executado localmente e um comercial acessado por API. \pendente{A seleção dos modelos depende de um piloto que mede qualidade em português, memória, latência, falhas e custo (Seção~\ref{sec:implementacao}).} Para cada modelo, a data de corte de conhecimento declarada pelo fornecedor é registrada. O total é de seis condições.
+
+A terceira condição responde a uma hipótese levantada durante o projeto: a de que os modelos atuais já dispensam recuperação. Se o desempenho com evidência irrelevante igualar o desempenho com RAG, o ganho atribuído à recuperação vem de outra coisa, como o próprio ato de receber contexto ou a memorização da alegação. Se igualar o desempenho sem RAG, a evidência relevante é o que faz diferença.
+
+\subsection{Controles de vazamento}
+
+A literatura distingue pelo menos quatro mecanismos pelos quais a resposta pode chegar ao modelo por um caminho que não é o raciocínio sobre evidência: a checagem de referência dentro da base, a mesma narrativa com outra redação, evidência publicada depois da alegação, e memorização do fato pelo modelo durante o treinamento. O protocolo trata cada um deles.
+
+O \textbf{corte temporal} elimina os dois primeiros caminhos na forma literal e o terceiro por construção. A checagem de referência não existe na base, e nenhuma evidência posterior à data de corte é recuperável.
+
+A \textbf{checagem anterior relacionada} é o caso de uma narrativa que reaparece com outros números ou outro suposto autor. Ela não é tratada como vazamento, porque é precisamente o que um checador humano procura primeiro. Cada item de teste é comparado à base por similaridade de \textit{embeddings}; os pares acima de um limiar são revisados manualmente e o item recebe uma marca. Os resultados são reportados no total e em dois estratos, com e sem checagem anterior relacionada. Se a recuperação só ajudar no primeiro estrato, isso é um achado sobre onde o RAG tem valor.
+
+A \textbf{memorização paramétrica} não pode ser eliminada, porque o pré-treinamento dos modelos não é auditável. Ela é medida de duas formas. A condição com evidência irrelevante, descrita acima, indica quanto do desempenho independe da evidência. E o conjunto de teste é estratificado pela data de corte de conhecimento de cada modelo: alegações anteriores a ela podem ter sido vistas no treinamento; alegações posteriores não. Um desempenho sem RAG alto nos dois estratos sustenta a hipótese de que o modelo dispensa recuperação. Um desempenho alto só no estrato anterior indica memorização.
+
+\subsection{Calibração e congelamento}
+
+Cerca de 50 itens posteriores ao corte temporal, sorteados, formam o conjunto de calibração. Nele são ajustados o texto do \textit{prompt}, o número $k$ de checagens recuperadas e o formato de saída, para os dois modelos. Depois disso, \textit{prompt}, $k$, versões dos modelos, versão do índice e sementes são congelados e registrados, e nenhum ajuste é feito com base no conjunto de teste. Os itens de calibração não entram nas métricas reportadas.
+
+O número de execuções por condição é decidido após o piloto, que mede latência e custo por chamada. A preferência é por três execuções por condição, com média e desvio reportados, porque modelos acessados por API não são determinísticos mesmo com temperatura zero. Com 250 itens, seis condições e três execuções, o total é de cerca de 4.500 chamadas.
+
+\subsection{Métricas e análise}
+
+Para cada condição, são calculados \textit{precision}, \textit{recall} e \textit{F1-score} por categoria, o \textit{F1-score} macro e a matriz de confusão. As métricas são reportadas no total e nos dois pares de estratos: com e sem checagem anterior relacionada, e anterior e posterior ao corte de conhecimento do modelo. Saídas inválidas, como recusa ou texto sem veredito reconhecível, contam como erro na métrica e são contabilizadas à parte. \pendente{O teste estatístico para comparar condições sobre os mesmos itens será definido na análise; o candidato é o teste de McNemar por par de condições.}
+
+A análise qualitativa classifica os erros da condição com RAG em quatro tipos: nenhuma checagem relevante na base, checagem relevante recuperada mas ignorada, checagem relevante recuperada e mal interpretada, e veredito de referência discutível. Essa classificação é feita manualmente sobre uma amostra dos erros e serve para indicar em qual módulo o \textit{pipeline} falha.
+
+\section{Implementação}
+\label{sec:implementacao}
+
+% Provisória. Será reescrita depois do piloto e da arquitetura definida.
+
+O protótipo é implementado em Python. A escolha da pilha segue um princípio: execução local sempre que possível, com serviços em nuvem apenas onde houver justificativa técnica e custo estimado e aprovado. O hardware disponível é um computador portátil com processador Apple M5 e 16 GB de memória unificada, o que limita os modelos locais a versões quantizadas de até cerca de 9 bilhões de parâmetros.
+
+\pendente{Candidatos, a confirmar no piloto:} para o modelo local, versões quantizadas de modelos abertos recentes na faixa de 4 a 9 bilhões de parâmetros, executadas por um \textit{runtime} local; para o modelo comercial, um modelo de baixo custo por token de um dos grandes provedores, com nome, versão e preço congelados na data do experimento; para os \textit{embeddings}, um modelo multilíngue compacto com bom desempenho em português. Com uma base de algumas centenas de checagens, a busca exata por similaridade de cosseno em memória é suficiente, e um banco vetorial dedicado só se justifica se a base crescer.
+
+O \textit{pipeline} tem quatro módulos: preparação do \textit{dataset} e da base, com validação de esquema e registro de proveniência; indexação, que gera e armazena os \textit{embeddings} das checagens da base; inferência, que monta o \textit{prompt} de cada condição, chama o modelo e grava a resposta bruta e o veredito extraído; e avaliação, que calcula as métricas e os estratos. Cada execução registra as versões de modelos, índice, \textit{prompt} e código, de modo que qualquer resultado do artigo possa ser regenerado a partir do repositório.
+
+A demonstração para a banca aceita dois modos de entrada. No modo de alegação direta, o usuário fornece uma alegação e vê as checagens recuperadas, o \textit{prompt} montado e o veredito, o que reproduz o experimento item a item. No modo de texto de entrada, o usuário fornece um texto livre, o mesmo modelo extrai as alegações verificáveis e cada uma segue o fluxo anterior. A interface informa que a extração não foi avaliada pelo experimento.
+
+O código-fonte, o \textit{dataset}, a base e os registros de execução ficam no repositório institucional ForgeURI, espelhado no GitHub. \pendente{Endereços a incluir.}
+
+\section{Resultados e Discussão}
+\label{sec:resultados}
+
+\pendente{Seção a escrever após o experimento. Conteúdo previsto: tabela de métricas por condição e modelo; resultados por estrato; matriz de confusão; comparação com as duas hipóteses; custo e latência; análise qualitativa dos erros; limitações.}
+
+\section{Conclusão e Trabalhos Futuros}
+\label{sec:conclusao}
+
+\pendente{Seção a escrever após os resultados. Conteúdo previsto: retomada dos objetivos; principais achados; contribuições realizadas; limitações; trabalhos futuros, incluindo avaliação da extração de alegações e ampliação do corpus.}
+
+\bibliographystyle{article-config/sbc}
+\bibliography{Referencias/referencias}
+
+\end{document}

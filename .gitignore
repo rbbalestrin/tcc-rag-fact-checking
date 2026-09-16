@@ -1,0 +1,6 @@
+artigo/*.aux
+artigo/*.log
+artigo/*.bbl
+artigo/*.blg
+artigo/*.out
+artigo/*.toc

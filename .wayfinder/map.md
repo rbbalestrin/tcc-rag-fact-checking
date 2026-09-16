@@ -40,6 +40,7 @@ brasileiro, comparando modelos locais e comerciais.
 - [Definir a unidade de avaliação e o papel da extração de alegações](issues/WF-004-unidade-avaliacao.md) — a unidade é a alegação isolada e literal, com metadados separados e marca manual de alegação composta; a extração fica só na demonstração, e as duas condições recebem o mesmo prompt exceto o bloco de evidências.
 - [Definir o protocolo experimental e a prevenção de vazamento](issues/WF-005-protocolo-experimental.md) — base de checagens anteriores inteiras, split temporal, três condições por modelo (com RAG, sem RAG, evidência irrelevante), estratos por checagem relacionada e por data de corte do modelo, fallback externo e limiar descartados; o artigo declara a hipótese concorrente de que os modelos atuais dispensam RAG.
 - [Definir a migração do PCC para o artigo final do TCC](issues/WF-012-migracao-artigo.md) — artigo em `artigo/` no repositório, estrutura SBC em sete seções com orçamento de páginas, escrita incremental a partir da metodologia, UTF-8, título mantido, duas hipóteses na introdução, orientador Neilor Tonin como segundo autor e reuniões registradas no repositório.
+- [Produzir a versão 0.1 do TCC](issues/WF-021-tcc-versao-0-1.md) — `artigo/Artigo.tex` compila em 10 páginas com resumo, introdução, fundamentação, trabalhos relacionados em rascunho, metodologia e implementação provisória; resultados e conclusão marcados como pendentes.
 
 ## Not yet specified
 
