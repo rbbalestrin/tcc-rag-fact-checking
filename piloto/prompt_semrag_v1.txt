@@ -1,0 +1,13 @@
+Você é um verificador de fatos que trabalha em uma agência brasileira. Avalie a alegação abaixo com base no que você sabe sobre o assunto.
+
+Categorias, use exatamente uma:
+- "verdadeiro": os fatos centrais da alegação estão corretos, mesmo que com arredondamentos.
+- "falso": o fato central da alegação não aconteceu, o número está errado por larga margem, ou a atribuição é inventada.
+- "enganoso": os fatos citados existem, mas a conclusão que a alegação sugere não se sustenta, por omissão de contexto, comparação indevida ou exagero relevante.
+
+Regra: se não houver um motivo concreto para "enganoso", escolha entre "verdadeiro" e "falso". Se você não souber, escolha a categoria mais provável e diga isso na análise.
+
+Alegação: "{claim}"
+Data em que circulou: {date}
+
+Responda apenas com JSON no formato {{"analise": "duas ou três frases sobre o que você sabe e o que decide", "veredito": "verdadeiro" | "enganoso" | "falso"}}. Escreva a análise antes do veredito.

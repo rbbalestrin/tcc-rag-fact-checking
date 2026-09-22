@@ -12,8 +12,9 @@ blocked_by: [WF-004, WF-005, WF-007]
 
 Andamento em 21/09/2026: Ollama instalado; Qwen3.5 4B e 9B Q4 testados sem
 RAG em 12 itens. Ambos colapsam em uma classe sem raciocínio; o 4B com
-raciocínio não converge. Ver `piloto/README.md`. Faltam Ministral 3 8B, o
-modelo comercial e o embedding.
+raciocínio não converge. Ver `piloto/README.md`. GPT-5.6 Luna via OpenRouter
+distingue classes com o prompt v1 (6/12); o 9B local não. Faltam Ministral 3
+8B, um segundo fornecedor comercial e o embedding.
 
 O piloto mede latência e custo por chamada para decidir se o experimento usa
 uma ou três execuções por condição.

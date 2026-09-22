@@ -26,7 +26,33 @@ Verdadeiro → verdadeiro; Falso → falso; Exagerado, Distorcido, Impreciso,
 | Qwen3.5 9B Q4_K_M | sem RAG, sem raciocínio, JSON | 2/12 | 8,7 s | 5,4 GB | respondeu "falso" em 10 de 12 |
 | Qwen3.5 9B Q4_K_M | com `reviewBody` do FACTCK.BR, rótulos mascarados | 3/12 | 7,9 s | 5,4 GB | teste inválido: o campo não contém evidência (ver abaixo) |
 
-Resultados brutos em `resultado_*.json`. Script: `smoke_sem_rag.py`.
+| GPT-5.6 Luna (OpenRouter) | sem RAG, prompt v0, sem raciocínio | 4/12 | 1,8 s | API | respondeu "enganoso" nos 12 itens |
+| Qwen3.5 9B hospedado (OpenRouter) | sem RAG, prompt v0 | 4/12 | 2,9 s | API | 6 "falso", 4 "verdadeiro", 1 inválido |
+| GPT-5.6 Luna | sem RAG, prompt v1, sem raciocínio | 6/12 | 2,1 s | API | distribuição 4/5/3; análises coerentes |
+| GPT-5.6 Luna | sem RAG, prompt v1, raciocínio baixo | 3/12 | 4,8 s | API | 4 saídas truncadas em 400 tokens |
+| Qwen3.5 9B Q4_K_M local | sem RAG, prompt v1 | 4/12 | 16,7 s | 5,4 GB | respondeu "verdadeiro" em 11 de 12 |
+
+Custo total das chamadas de API neste dia: menos de US$ 0,02.
+
+Resultados brutos em `resultado_*.json`. Scripts: `smoke_sem_rag.py` (Ollama) e
+`smoke_api.py` (OpenRouter). Prompts em `prompt_semrag_v*.txt`; a variável
+`PROMPT_FILE` escolhe qual usar.
+
+## Prompt v0 versus v1
+
+O prompt v0 definia "enganoso" como qualquer alegação "exagerada, distorcida,
+sem contexto ou imprecisa" e pedia o veredito direto em JSON. Até o modelo
+comercial colapsou nessa categoria. O prompt v1 define as três classes por
+critério de decisão, manda escolher entre verdadeiro e falso quando não há
+motivo concreto para enganoso, e pede duas ou três frases de análise antes do
+veredito. Com v1 o Luna passou a distribuir as respostas e acertou metade; o
+9B local continuou colapsando, agora em "verdadeiro". Raciocínio interno
+baixo no Luna piorou o resultado porque estourou o orçamento de saída.
+
+Dos seis erros do Luna com v1, dois são itens que dependem de imagem (a foto
+"de Frei Betto" e o "golaço" em vídeo). O corpus real deve excluir alegações
+cujo veredito depende de conteúdo não textual.
+
 
 ## FACTCK.BR não tem o corpo da checagem
 
@@ -51,12 +77,15 @@ Consequências para o desenho:
   a distribuição das respostas reportada, não só o acerto.
 - Um orçamento de raciocínio limitado, ou saída em duas etapas (análise curta
   e depois veredito), deve entrar na calibração.
-- A comparação com um modelo comercial ainda não foi feita: não há chave de
-  API disponível na máquina.
+- O modelo comercial distingue classes com o prompt v1 e o local não. É
+  exatamente a diferença que a condição com RAG deve tentar reduzir.
+- O orçamento de saída precisa acomodar análise e veredito; raciocínio interno
+  só com limite de tokens maior e custo medido.
+- Alegações cujo veredito depende de imagem ou vídeo saem do corpus.
 
 ## Pendências do piloto
 
 - Ministral 3 8B Q4 como alternativa de outra família.
-- Modelo comercial (GPT-5.6 Luna ou equivalente) na mesma amostra.
+- Modelo comercial: feito com GPT-5.6 Luna; falta um segundo fornecedor.
 - EmbeddingGemma e busca exata para a recuperação.
 - Repetir com a amostra do corpus real, quando existir.

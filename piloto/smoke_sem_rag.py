@@ -7,21 +7,14 @@ amostra pequena. Não é o experimento; serve para escolher modelos.
 import json, sys, time, subprocess, urllib.request
 
 MODEL, SAMPLE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
-PROMPT = """Você é um verificador de fatos. Classifique a alegação abaixo em exatamente uma das categorias: "verdadeiro", "enganoso" ou "falso".
-- verdadeiro: a alegação é correta.
-- enganoso: a alegação tem base real, mas está exagerada, distorcida, sem contexto ou imprecisa.
-- falso: a alegação é incorreta ou inventada.
+import os
+PROMPT = open(os.environ.get("PROMPT_FILE", os.path.join(os.path.dirname(__file__), "prompt_semrag_v0.txt"))).read()
 
-Alegação: "{claim}"
-Data em que circulou: {date}
-
-Responda apenas com JSON no formato {{"veredito": "...", "justificativa": "uma frase"}}."""
-
-SCHEMA = {"type": "object", "properties": {"veredito": {"type": "string", "enum": ["verdadeiro", "enganoso", "falso"]}, "justificativa": {"type": "string"}}, "required": ["veredito", "justificativa"]}
+SCHEMA = {"type": "object", "properties": {"analise": {"type": "string"}, "veredito": {"type": "string", "enum": ["verdadeiro", "enganoso", "falso"]}, "justificativa": {"type": "string"}}, "required": ["veredito", "justificativa"]}
 
 def call(claim, date):
     body = json.dumps({"model": MODEL, "prompt": PROMPT.format(claim=claim, date=date), "stream": False,
-                       "think": False, "format": SCHEMA, "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 200}}).encode()
+                       "think": False, "format": SCHEMA, "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 400}}).encode()
     req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
     t = time.time(); r = json.loads(urllib.request.urlopen(req, timeout=600).read()); wall = time.time() - t
     return r, wall

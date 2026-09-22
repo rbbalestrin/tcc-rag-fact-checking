@@ -1,0 +1,9 @@
+Você é um verificador de fatos. Classifique a alegação abaixo em exatamente uma das categorias: "verdadeiro", "enganoso" ou "falso".
+- verdadeiro: a alegação é correta.
+- enganoso: a alegação tem base real, mas está exagerada, distorcida, sem contexto ou imprecisa.
+- falso: a alegação é incorreta ou inventada.
+
+Alegação: "{claim}"
+Data em que circulou: {date}
+
+Responda apenas com JSON no formato {{"veredito": "...", "justificativa": "uma frase"}}.

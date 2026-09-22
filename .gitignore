@@ -4,3 +4,4 @@ artigo/*.bbl
 artigo/*.blg
 artigo/*.out
 artigo/*.toc
+piloto/.env
