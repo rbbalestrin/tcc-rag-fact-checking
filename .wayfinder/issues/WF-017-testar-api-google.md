@@ -3,10 +3,11 @@ id: WF-017
 title: Testar a cobertura da Google Fact Check Tools API
 label: wayfinder:task
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: []
 mode: HITL
+resolution_comment: ../comments/WF-017-resolution.md
 ---
 
 ## Question

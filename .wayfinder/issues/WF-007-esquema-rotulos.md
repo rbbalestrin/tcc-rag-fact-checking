@@ -10,6 +10,10 @@ blocked_by: [WF-004, WF-006]
 
 ## Question
 
+Desequilíbrio medido em 21/09/2026: "verdadeiro" é 24 em 4.048 checagens da
+API do Google, e menos de 1% nas agências brasileiras em 2025 e 2026. O esquema
+de três classes precisa decidir como lidar com isso.
+
 Qual esquema preserva a proveniência, as evidências e os rótulos originais, e
 qual regra auditável deve convertê-los nos rótulos usados pelo experimento?
 
