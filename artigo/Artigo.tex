@@ -150,7 +150,7 @@ FEVER \cite{thorne:18} & inglês & alegação sintética & Wikipédia & nenhum; 
 AVeriTeC \cite{schlichtkrull:23} & inglês & alegação real & web anterior à alegação & corte temporal por item \\
 MultiClaim \cite{pikuliak:23} & 39 idiomas & post e checagem & checagem anterior & tarefa de recuperação, não de veredito \\
 RAGAR \cite{khaliq:24} & inglês & alegação política & busca na web & nenhum explícito \\
-FACTCK.BR \cite{moreno:19} & pt-BR & alegação real & corpo da checagem & nenhum; 2018 a 2019 \\
+FACTCK.BR \cite{moreno:19} & pt-BR & alegação real & só a frase de abertura; um terço vazio & nenhum; 2016 a 2019 \\
 X-Fact \cite{gupta:21} & 25 idiomas & alegação real & só metadados & nenhum \\
 Fake.Br \cite{silva:20} & pt-BR & notícia inteira & nenhuma & não se aplica \\
 \midrule
@@ -165,7 +165,7 @@ O MultiClaim \cite{pikuliak:23} trata a recuperação de checagens anteriores co
 
 Entre os sistemas, o RAGAR \cite{khaliq:24} é o mais próximo em arquitetura, mas verifica alegações políticas em inglês com busca na web aberta, sem controle sobre o que a busca pode devolver. Este trabalho usa uma base fechada e versionada, o que permite auditar cada evidência apresentada ao modelo e repetir o experimento.
 
-Em português, o FACTCK.BR \cite{moreno:19} é o recurso mais alinhado, com alegações, corpo da checagem e veredito de agências brasileiras, mas cobre apenas 2018 e 2019, o que o coloca inteiramente dentro do conhecimento de treinamento de qualquer modelo atual. O X-Fact \cite{gupta:21} inclui subconjuntos em português com alegação e veredito, sem o corpo da checagem, e por isso serve à avaliação, não à recuperação. O Fake.Br \cite{silva:20} classifica notícias inteiras e não tem alegação isolada nem evidência. Nenhum desses recursos foi usado para avaliar LLMs com RAG sob controle de vazamento, que é a lacuna que este trabalho ocupa.
+Em português, o FACTCK.BR \cite{moreno:19} é o recurso mais alinhado em formato, com alegação, veredito, agência e data de checagens brasileiras, mas o campo destinado ao corpo da checagem guarda apenas a frase de abertura e está vazio em um terço dos itens. Além disso, cobre 2016 a 2019, o que o coloca inteiramente dentro do conhecimento de treinamento de qualquer modelo atual. Serve à avaliação, não à recuperação. O X-Fact \cite{gupta:21} inclui subconjuntos em português com alegação e veredito, sem o corpo da checagem, e por isso serve à avaliação, não à recuperação. O Fake.Br \cite{silva:20} classifica notícias inteiras e não tem alegação isolada nem evidência. Nenhum desses recursos foi usado para avaliar LLMs com RAG sob controle de vazamento, que é a lacuna que este trabalho ocupa.
 
 \section{Metodologia}
 \label{sec:metodologia}
@@ -182,7 +182,7 @@ A extração de alegações a partir de textos completos não faz parte do exper
 
 \subsection{\textit{Dataset} de avaliação}
 
-O \textit{dataset} é formado por checagens publicadas por agências brasileiras de verificação. \pendente{A fonte definitiva depende de autorização escrita das agências ou da cobertura da API de checagens do Google, ambas em andamento. O FACTCK.BR, de 2019, serve apenas à base histórica.} Cada item guarda: alegação literal, autor, data da alegação, data de publicação da checagem, agência, veredito original na escala da agência, rótulo harmonizado, marca de alegação composta, URL de origem e um identificador da checagem.
+O \textit{dataset} é formado por checagens publicadas por agências brasileiras de verificação. \pendente{A fonte definitiva depende de autorização escrita das agências ou da cobertura da API de checagens do Google, ambas em andamento. O FACTCK.BR não tem o corpo das checagens e não serve à base de recuperação.} Cada item guarda: alegação literal, autor, data da alegação, data de publicação da checagem, agência, veredito original na escala da agência, rótulo harmonizado, marca de alegação composta, URL de origem e um identificador da checagem.
 
 Como cada agência usa uma escala própria, os vereditos são harmonizados em três categorias: verdadeiro, enganoso e falso. A regra de mapeamento de cada escala original para as três categorias é documentada de forma explícita e publicada com o \textit{dataset}. \pendente{Tabela de mapeamento a ser definida quando as fontes estiverem confirmadas.} A meta é reunir entre 200 e 300 itens posteriores ao corte temporal, com checagens de 2026 em quantidade suficiente para o estrato posterior ao corte de conhecimento dos modelos.
 
