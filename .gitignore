@@ -6,3 +6,4 @@ artigo/*.out
 artigo/*.toc
 piloto/.env
 piloto/dados/
+.venv/

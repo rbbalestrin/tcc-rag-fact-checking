@@ -3,10 +3,11 @@ id: WF-016
 title: Solicitar autorização acadêmica às agências de checagem
 label: wayfinder:task
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: renan
 blocked_by: []
 mode: HITL
+resolution_comment: ../comments/WF-016-resolution.md
 ---
 
 ## Question

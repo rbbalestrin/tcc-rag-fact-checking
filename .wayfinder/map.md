@@ -43,6 +43,8 @@ brasileiro, comparando modelos locais e comerciais.
 - [Produzir a versão 0.1 do TCC](issues/WF-021-tcc-versao-0-1.md) — `artigo/Artigo.tex` compila em 10 páginas com resumo, introdução, fundamentação, trabalhos relacionados em rascunho, metodologia e implementação provisória; resultados e conclusão marcados como pendentes.
 - [Testar a cobertura da Google Fact Check Tools API](issues/WF-017-testar-api-google.md) — 4.048 checagens em pt-BR, 338 de 2026, com Aos Fatos, Estadão, UOL, AFP e Comprova, sem Lupa e sem corpo da checagem; rótulos quase só "falso", o que força o ticket de rótulos a tratar o desequilíbrio.
 - [Definir o esquema do dataset e a harmonização dos rótulos](issues/WF-007-esquema-rotulos.md) — duas classes, falso e enganoso, com tabela de mapeamento publicada e exclusão de vereditos não textuais; teste estratificado meio a meio com baseline "sempre falso"; data da checagem com a da alegação como substituta; esquema JSONL de 16 campos com partição fixada.
+- [Solicitar autorização acadêmica às agências de checagem](issues/WF-016-autorizacao-agencias.md) — decisão do aluno: coleta direta das páginas públicas em pequena escala para uso acadêmico, sem pedido prévio e sem redistribuição dos textos; ressalvas sobre termos de uso registradas para a orientação.
+- [Confirmar a proveniência e a autorização de uso do FACTCK.BR](issues/WF-020-proveniencia-factckbr.md) — perdeu o objeto: o dataset não contém o corpo das checagens.
 
 ## Not yet specified
 

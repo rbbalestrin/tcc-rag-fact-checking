@@ -3,10 +3,11 @@ id: WF-020
 title: Confirmar a proveniência e a autorização de uso do FACTCK.BR
 label: wayfinder:task
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: []
 mode: HITL
+resolution_comment: ../comments/WF-020-resolution.md
 ---
 
 ## Question
