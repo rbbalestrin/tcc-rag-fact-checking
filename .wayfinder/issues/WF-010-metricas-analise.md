@@ -10,6 +10,9 @@ blocked_by: [WF-005, WF-007]
 
 ## Question
 
+As classes são duas: falso e enganoso. Métricas binárias por classe, F1
+macro e baseline de classe majoritária sobre a distribuição natural.
+
 A análise reporta estratos por checagem anterior relacionada e por data de
 corte de conhecimento do modelo. Saída inválida (recusa, texto sem veredito)
 conta como erro e é reportada à parte. Se houver repetições, reportar média e

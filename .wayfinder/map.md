@@ -42,6 +42,7 @@ brasileiro, comparando modelos locais e comerciais.
 - [Definir a migração do PCC para o artigo final do TCC](issues/WF-012-migracao-artigo.md) — artigo em `artigo/` no repositório, estrutura SBC em sete seções com orçamento de páginas, escrita incremental a partir da metodologia, UTF-8, título mantido, duas hipóteses na introdução, orientador Neilor Tonin como segundo autor e reuniões registradas no repositório.
 - [Produzir a versão 0.1 do TCC](issues/WF-021-tcc-versao-0-1.md) — `artigo/Artigo.tex` compila em 10 páginas com resumo, introdução, fundamentação, trabalhos relacionados em rascunho, metodologia e implementação provisória; resultados e conclusão marcados como pendentes.
 - [Testar a cobertura da Google Fact Check Tools API](issues/WF-017-testar-api-google.md) — 4.048 checagens em pt-BR, 338 de 2026, com Aos Fatos, Estadão, UOL, AFP e Comprova, sem Lupa e sem corpo da checagem; rótulos quase só "falso", o que força o ticket de rótulos a tratar o desequilíbrio.
+- [Definir o esquema do dataset e a harmonização dos rótulos](issues/WF-007-esquema-rotulos.md) — duas classes, falso e enganoso, com tabela de mapeamento publicada e exclusão de vereditos não textuais; teste estratificado meio a meio com baseline "sempre falso"; data da checagem com a da alegação como substituta; esquema JSONL de 16 campos com partição fixada.
 
 ## Not yet specified
 

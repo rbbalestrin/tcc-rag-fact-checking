@@ -10,6 +10,9 @@ blocked_by: [WF-001, WF-004, WF-016, WF-017, WF-018, WF-020]
 
 ## Question
 
+O teste é estratificado meio a meio; o corpus precisa de itens "enganoso" em
+quantidade, e Estadão, AFP Checamos e UOL Confere são as fontes mais ricas.
+
 A API do Google fornece itens de avaliação de 2026 com alegação, autor, data
 e rótulo para Aos Fatos, Estadão, UOL Confere, AFP Checamos e Comprova, mas
 não a Lupa nem o corpo das checagens. A base de recuperação depende de

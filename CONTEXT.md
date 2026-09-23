@@ -21,7 +21,8 @@ não corrigido.
 ## Item de avaliação
 
 Uma alegação, seus metadados e o veredito de referência da agência. É a
-unidade sobre a qual as métricas do experimento são calculadas.
+unidade sobre a qual as métricas do experimento são calculadas. Sua data é a
+da checagem ou, na falta dela, a da alegação.
 
 ## Texto de entrada
 
@@ -36,6 +37,10 @@ contradiz uma alegação.
 ## Veredito
 
 Classificação atribuída a uma alegação com base nas evidências consideradas.
+No experimento, uma de duas classes: falso, quando a alegação não tem base
+real, ou enganoso, quando tem base real distorcida, exagerada ou fora de
+contexto. "Verdadeiro" não é classe do experimento porque as agências quase
+não publicam checagens com esse veredito.
 
 ## Checagem jornalística
 

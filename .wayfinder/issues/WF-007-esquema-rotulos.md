@@ -3,9 +3,10 @@ id: WF-007
 title: Definir o esquema do dataset e a harmonização dos rótulos
 label: wayfinder:grilling
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: [WF-004, WF-006]
+resolution_comment: ../comments/WF-007-resolution.md
 ---
 
 ## Question
