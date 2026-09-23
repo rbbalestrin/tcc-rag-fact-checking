@@ -10,6 +10,10 @@ blocked_by: [WF-004, WF-005, WF-007]
 
 ## Question
 
+23/09/2026: com duas classes e itens de 2026, Luna e Qwen3.5 9B ficam no
+acaso (10/20) sem RAG. EmbeddingGemma recupera a checagem certa em top-3 em
+93% dos casos. Falta a condição com RAG e um segundo fornecedor.
+
 O prompt do piloto precisa ser reescrito para duas classes, falso e enganoso.
 
 Andamento em 21/09/2026: Ollama instalado; Qwen3.5 4B e 9B Q4 testados sem

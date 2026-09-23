@@ -83,9 +83,35 @@ Consequências para o desenho:
   só com limite de tokens maior e custo medido.
 - Alegações cujo veredito depende de imagem ou vídeo saem do corpus.
 
+## Execuções em 23/09/2026: duas classes, itens de 2026
+
+Amostra `amostra_2026_20.json`: 20 alegações de 2026 da API do Google, 10
+falso e 10 enganoso, sem itens sobre imagem ou vídeo. Prompt
+`prompt_2classes_v1.txt`, com autor da alegação e análise antes do veredito.
+
+| Modelo | Condição | Acerto | Latência | Distribuição |
+|---|---|---|---|---|
+| GPT-5.6 Luna | sem RAG | 10/20 | 1,9 s | 14 falso, 6 enganoso |
+| Qwen3.5 9B Q4 local | sem RAG | 10/20 | 12,8 s | ver `resultado_9b_2c_2026.json` |
+
+Metade é o acaso para duas classes balanceadas. As análises do Luna dizem
+"não há registro" para eventos de 2026 e caem em "falso"; num item ele
+declara que a data de setembro de 2026 "ainda é futura". Ou seja: para
+alegações posteriores ao corte de conhecimento, o modelo comercial não
+distingue distorção de invenção sem evidência. É o estrato em que a
+recuperação tem mais a oferecer, e é a comparação central do experimento.
+
+## Recuperação com EmbeddingGemma
+
+150 textos de checagem coletados, 768 dimensões, busca exata por cosseno.
+Consulta: a alegação de cada checagem; alvo: a própria checagem.
+Top-1 0,81, top-3 0,93. Similaridade média do par correto 0,69 contra 0,60
+do melhor par errado. Indexar 150 textos levou 66 s; 150 consultas, 3 s.
+Suficiente para a base prevista, sem banco vetorial.
+
 ## Pendências do piloto
 
 - Ministral 3 8B Q4 como alternativa de outra família.
 - Modelo comercial: feito com GPT-5.6 Luna; falta um segundo fornecedor.
-- EmbeddingGemma e busca exata para a recuperação.
+- Condição com RAG sobre a amostra de 2026, assim que a coleta terminar.
 - Repetir com a amostra do corpus real, quando existir.

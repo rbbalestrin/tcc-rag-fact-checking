@@ -4,16 +4,17 @@ Uso: python3 smoke_sem_rag.py <modelo> <amostra.json> <saida.json>
 Mede latência, tokens, memória residente do servidor e acerto sobre uma
 amostra pequena. Não é o experimento; serve para escolher modelos.
 """
-import json, sys, time, subprocess, urllib.request
+import json, os, sys, time, subprocess, urllib.request
 
 MODEL, SAMPLE, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+CLASSES = os.environ.get("CLASSES", "verdadeiro,enganoso,falso").split(",")
 import os
 PROMPT = open(os.environ.get("PROMPT_FILE", os.path.join(os.path.dirname(__file__), "prompt_semrag_v0.txt"))).read()
 
-SCHEMA = {"type": "object", "properties": {"analise": {"type": "string"}, "veredito": {"type": "string", "enum": ["verdadeiro", "enganoso", "falso"]}, "justificativa": {"type": "string"}}, "required": ["veredito", "justificativa"]}
+SCHEMA = {"type": "object", "properties": {"analise": {"type": "string"}, "veredito": {"type": "string", "enum": CLASSES}, "justificativa": {"type": "string"}}, "required": ["veredito", "justificativa"]}
 
-def call(claim, date):
-    body = json.dumps({"model": MODEL, "prompt": PROMPT.format(claim=claim, date=date), "stream": False,
+def call(claim, date, claimant="não informado"):
+    body = json.dumps({"model": MODEL, "prompt": PROMPT.format(claim=claim, date=date, claimant=claimant), "stream": False,
                        "think": False, "format": SCHEMA, "options": {"temperature": 0, "num_ctx": 4096, "num_predict": 400}}).encode()
     req = urllib.request.Request("http://localhost:11434/api/generate", body, {"Content-Type": "application/json"})
     t = time.time(); r = json.loads(urllib.request.urlopen(req, timeout=600).read()); wall = time.time() - t
@@ -26,7 +27,7 @@ def mem_mb():
 items = json.load(open(SAMPLE))
 results = []
 for it in items:
-    r, wall = call(it["claim"], it["date"])
+    r, wall = call(it["claim"], it["date"], it.get("claimant", "não informado"))
     try:
         v = json.loads(r["response"])["veredito"]
     except Exception:
