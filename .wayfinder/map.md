@@ -46,6 +46,7 @@ brasileiro, comparando modelos locais e comerciais.
 - [Solicitar autorização acadêmica às agências de checagem](issues/WF-016-autorizacao-agencias.md) — decisão do aluno: coleta direta das páginas públicas em pequena escala para uso acadêmico, sem pedido prévio e sem redistribuição dos textos; ressalvas sobre termos de uso registradas para a orientação.
 - [Confirmar a proveniência e a autorização de uso do FACTCK.BR](issues/WF-020-proveniencia-factckbr.md) — perdeu o objeto: o dataset não contém o corpo das checagens.
 - [Prototipar a comparação dos modelos no hardware disponível](issues/WF-019-piloto-modelos.md) — pilha: Qwen3.5 9B Q4 local, GPT-5.6 Luna via OpenRouter, EmbeddingGemma com busca exata; em 20 itens de 2026, RAG tira os dois modelos do acaso e evidência irrelevante não; 2,5 h por execução local, US$ 0,30 por execução comercial.
+- [Definir o corpus e o método de coleta](issues/WF-006-corpus-coleta.md) — itens da API do Google (3.396) e base coletada das páginas (2.105 textos de Aos Fatos, Estadão e Comprova); corte em 1º/07/2025 com filtro temporal item a item; 391 candidatos aguardam revisão manual antes do sorteio de 125 + 25 por classe.
 
 ## Not yet specified
 
