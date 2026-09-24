@@ -1,0 +1,848 @@
+{
+ "summary": {
+  "model": "openai/gpt-5.6-luna",
+  "n": 20,
+  "k": 3,
+  "cost_usd": 0.0229,
+  "com_rag": {
+   "acc": 0.6,
+   "invalid": 0,
+   "pred_falso": 14,
+   "mean_wall_s": 2.8
+  },
+  "sem_rag": {
+   "acc": 0.5,
+   "invalid": 0,
+   "pred_falso": 18,
+   "mean_wall_s": 2.6
+  },
+  "irrelevante": {
+   "acc": 0.5,
+   "invalid": 0,
+   "pred_falso": 16,
+   "mean_wall_s": 3.0
+  }
+ },
+ "results": [
+  {
+   "claim": "Presidente Luiz Inácio Lula da Silva diz que saúde é para quem pode pagar e quem não pode deve morrer no esquecimento e negligência do estado brasileiro.",
+   "claimant": "Boatos em redes sociais",
+   "date": "2026-07-21",
+   "agency": "Estadão",
+   "orig": "Enganoso",
+   "gold": "enganoso",
+   "url": "https://www.estadao.com.br/estadao-verifica/enganoso-video-lula-saude-quem-pode-pagar/",
+   "n_base": 1987,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/fala-lula-pobre-nao-precisa-estudar-fora-de-contexto/",
+    "https://www.estadao.com.br/estadao-verifica/lula-gasolina-cara-vai-pe-ozempic/",
+    "https://www.estadao.com.br/estadao-verifica/lula-povo-brasileiro-daria-a-vida-por-ele-trump-falso/"
+   ],
+   "top_sims": [
+    0.574,
+    0.57,
+    0.563
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.8,
+    "prompt_tokens": 1544,
+    "raw": "{\"analise\":\"Não há, nas checagens fornecidas, registro de que Lula tenha dito que a saúde é apenas para quem pode pagar ou que os pobres deveriam morrer por negligência estatal. A alegação parece inventar uma declaração, sem apresentar contexto real que tenha sido distorcido; portanto, o veredito é falso.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 3.0,
+    "prompt_tokens": 345,
+    "raw": "{\"analise\":\"Não há registro de que Lula tenha declarado que saúde deve ser destinada apenas a quem pode pagar ou que os pobres devam morrer por negligência do Estado. A alegação atribui ao presidente uma frase extrema e sem evidência, incompatível com a defesa pública do SUS; portanto, trata-se de uma invenção, não de uma distorção de um fato real.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.9,
+    "prompt_tokens": 1556,
+    "raw": "{\"analise\":\"Não há, nas checagens fornecidas, evidência de que Lula tenha feito essa declaração, nem indicação de um fato real que sustente a frase atribuída a ele. A alegação apresenta uma fala extrema e sem fonte verificável, caracterizando invenção ou atribuição indevida.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "MST disse que o governo Lula é o pior da história",
+   "claimant": "Boato nas redes sociais",
+   "date": "2026-08-06",
+   "agency": "Estadão",
+   "orig": "Enganoso",
+   "gold": "enganoso",
+   "url": "https://www.estadao.com.br/estadao-verifica/lider-mst-lula-pior-historia/",
+   "n_base": 2010,
+   "top_urls": [
+    "https://www.aosfatos.org/noticias/video-peca-teatral-encenacao-mst-incriminar-policia/",
+    "https://projetocomprova.com.br/publica%C3%A7%C3%B5es/post-de-deputado-engana-ao-associar-ocupacao-em-higienopolis-bairro-nobre-de-sao-paulo-a-boulos-mst-e-lula/",
+    "https://projetocomprova.com.br/publica%C3%A7%C3%B5es/postagem-acusa-sem-provas-mst-de-ter-relacao-com-as-queimadas-na-amazonia-e-no-pantanal/"
+   ],
+   "top_sims": [
+    0.529,
+    0.511,
+    0.481
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 1.9,
+    "prompt_tokens": 1567,
+    "raw": "{\"analise\":\"As checagens fornecidas não registram declaração do MST de que o governo Lula seria o pior da história; apenas mostram que o movimento foi alvo de outras atribuições falsas ou enganosas. Sem evidência de que essa frase tenha sido realmente dita pelo MST, a alegação é inventada ou atribuída incorretamente.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 1.9,
+    "prompt_tokens": 326,
+    "raw": "{\"analise\":\"Não há evidência fornecida de que o MST tenha declarado que o governo Lula é o pior da história. A alegação atribui uma afirmação ampla à organização sem fonte ou registro verificável, portanto não há fato real identificado que sustente o boato.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 1.8,
+    "prompt_tokens": 1569,
+    "raw": "{\"analise\":\"As checagens fornecidas não apresentam qualquer fato sobre o MST ter classificado o governo Lula como o pior da história. A alegação atribui ao movimento uma declaração sem evidência ou contexto real identificado, portanto deve ser considerada inventada.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Lula disse que Neymar foi para quatro Copas e nunca conseguiu ganhar uma",
+   "claimant": "Boato nas redes sociais",
+   "date": "2026-07-08",
+   "agency": "Estadão",
+   "orig": "Falso",
+   "gold": "falso",
+   "url": "https://www.estadao.com.br/estadao-verifica/lula-neymar-foi-para-quatro-copas-e-nao-ganhou-falso/",
+   "n_base": 1962,
+   "top_urls": [
+    "https://www.aosfatos.org/noticias/lula-neymar-brasil-copa/",
+    "https://www.aosfatos.org/noticias/falso-neymar-doacao-milhao-bolsonaro/",
+    "https://www.aosfatos.org/noticias/lindbergh-stf-neymar-copa/"
+   ],
+   "top_sims": [
+    0.753,
+    0.516,
+    0.504
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.5,
+    "prompt_tokens": 1536,
+    "raw": "{\"analise\":\"A checagem informa que não há registros de Lula ter feito essa declaração, e a Secom do governo desmentiu a alegação. Embora seja verdadeiro que Neymar disputou Copas e não venceu o torneio, a frase atribuída a Lula foi inventada, sem base real.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 3.5,
+    "prompt_tokens": 329,
+    "raw": "{\"analise\":\"A alegação não apresenta evidência de que Lula tenha feito essa declaração. Embora Neymar tenha disputado quatro Copas do Mundo (2014, 2018, 2022 e 2026 não ocorreu até a data informada), a frase é atribuída a Lula sem base verificável e contém uma premissa temporalmente impossível para 2026-07-08.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.4,
+    "prompt_tokens": 1541,
+    "raw": "{\"analise\":\"Não há registro confiável de que Lula tenha feito essa declaração. Embora Neymar tenha disputado quatro Copas do Mundo (2014, 2018, 2022 e 2026, caso a alegação se refira ao futuro indicado), a frase atribuída a Lula não está comprovada; portanto, o boato inventa ou atribui indevidamente uma fala.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "No Brasil, você paga um carro para si e outro para o governo.",
+   "claimant": "Boatos em redes sociais.",
+   "date": "2026-07-03",
+   "agency": "Estadão",
+   "orig": "Enganoso",
+   "gold": "enganoso",
+   "url": "https://www.estadao.com.br/estadao-verifica/carro-post-tributacao-impostos-enganoso/",
+   "n_base": 1954,
+   "top_urls": [
+    "https://www.aosfatos.org/noticias/e-falso-que-impostos-sobre-propriedade-de-imoveis-e-veiculos-so-existem-no-brasil/",
+    "https://www.estadao.com.br/estadao-verifica/governo-federal-ipva-bicicletas/",
+    "https://www.estadao.com.br/estadao-verifica/haddad-taxa-ambiental-veicular-falso/"
+   ],
+   "top_sims": [
+    0.534,
+    0.521,
+    0.516
+   ],
+   "com_rag": {
+    "pred": "enganoso",
+    "ok": true,
+    "wall_s": 2.7,
+    "prompt_tokens": 1505,
+    "raw": "{\"analise\":\"A alegação usa como base real a existência de tributos sobre veículos, como o IPVA, e de outros custos associados à compra e à manutenção de um carro. Porém, dizer que o cidadão paga “outro carro” ao governo é uma generalização e um exagero, sem indicar uma proporção universal ou precisa; a carga tributária varia conforme o veículo, o estado e os demais encargos.\",\"veredito\":\"enganoso\""
+   },
+   "sem_rag": {
+    "pred": "enganoso",
+    "ok": true,
+    "wall_s": 2.2,
+    "prompt_tokens": 328,
+    "raw": "{\"analise\":\"A alegação parte de um fato real: veículos no Brasil têm uma carga tributária elevada, que pode representar parcela relevante do preço final. Porém, dizer que o consumidor paga literalmente um carro para si e outro para o governo é uma generalização e não corresponde a uma proporção fixa aplicável a todos os veículos ou compradores.\",\"veredito\":\"enganoso\"}"
+   },
+   "irrelevante": {
+    "pred": "enganoso",
+    "ok": true,
+    "wall_s": 4.2,
+    "prompt_tokens": 1555,
+    "raw": "{\"analise\":\"A alegação parte de um fato real: no Brasil, veículos são onerados por diversos tributos, como IPI, ICMS, PIS/Cofins e IPVA. Porém, dizer que o consumidor paga literalmente um carro adicional ao governo é uma generalização e depende do modelo, da composição tributária e da forma de cálculo; as checagens fornecidas não tratam desse tema. Portanto, a conclusão exagera um dado real sobre "
+   }
+  },
+  {
+   "claim": "Água solarizada promove a regulação hormonal e combate a queda de cabelo e a dor de cabeça",
+   "claimant": "Postagens em redes sociais",
+   "date": "2026-07-31",
+   "agency": "Estadão",
+   "orig": "Falso",
+   "gold": "falso",
+   "url": "https://www.estadao.com.br/estadao-verifica/agua-solarizada-hormonio-dor-cabeca-queda-cabelo-falso/",
+   "n_base": 2002,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/sete-perigos-mortais-no-banheiro-enganoso/",
+    "https://www.estadao.com.br/estadao-verifica/cloro-na-agua-nao-faz-mal-a-saude/",
+    "https://www.estadao.com.br/estadao-verifica/taxa-energia-solar-lula-falso/"
+   ],
+   "top_sims": [
+    0.363,
+    0.34,
+    0.324
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 4.5,
+    "prompt_tokens": 1568,
+    "raw": "{\"analise\":\"Não há evidências científicas de que expor água ao sol produza efeitos capazes de regular hormônios, combater queda de cabelo ou aliviar dor de cabeça. As checagens fornecidas não apresentam um fato real específico que sustente essa suposta terapia; trata-se de uma alegação sem base comprovada.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 1.9,
+    "prompt_tokens": 334,
+    "raw": "{\"analise\":\"Não há evidência científica confiável de que a chamada água solarizada regule hormônios, combata a queda de cabelo ou trate dor de cabeça. A alegação atribui efeitos terapêuticos sem base comprovada, portanto é falsa.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 1.8,
+    "prompt_tokens": 1516,
+    "raw": "{\"analise\":\"A alegação não apresenta evidência científica de que água solarizada regule hormônios, combata queda de cabelo ou alivie dor de cabeça. As checagens fornecidas não trazem um fato real relacionado a esse suposto benefício; elas tratam de vacinas e de imagens fora de contexto, sem sustentar a afirmação. Portanto, a classificação é falso.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Fake News do PIX vira verdade no Jornal Nacional",
+   "claimant": "Várias fontes",
+   "date": "2026-01-12",
+   "agency": "AFP Checamos",
+   "orig": "Falso",
+   "gold": "falso",
+   "url": "https://checamos.afp.com/doc.afp.com.92L24CQ",
+   "n_base": 1800,
+   "top_urls": [
+    "https://www.aosfatos.org/noticias/lula-nao-disse-que-vai-rever-ou-acabar-com-o-pix/",
+    "https://www.aosfatos.org/noticias/e-falso-que-g1-publicou-que-banqueiros-apoiam-lula-em-troca-da-revogacao-do-pix/",
+    "https://www.aosfatos.org/noticias/alckmin-nao-disse-taxar-pix-extremamente-necessario/"
+   ],
+   "top_sims": [
+    0.593,
+    0.577,
+    0.57
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 7.4,
+    "prompt_tokens": 1529,
+    "raw": "{\"analise\":\"As checagens mostram que alegações falsas sobre o PIX foram repetidamente atribuídas ao G1 ou à Veja por meio de montagens, mas esses veículos não publicaram tais conteúdos. A afirmação de que uma “fake news do PIX” virou verdade no Jornal Nacional não apresenta fato real comprovado e parece inventar uma publicação ou reportagem inexistente.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 6.3,
+    "prompt_tokens": 321,
+    "raw": "{\"analise\":\"A alegação é vaga e não apresenta qual informação sobre o PIX teria sido exibida pelo Jornal Nacional nem demonstra que uma notícia falsa tenha se tornado verdadeira. Sem evidência de um fato real específico por trás da afirmação, ela não pode ser classificada como uma distorção de algo comprovado.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 8.8,
+    "prompt_tokens": 1495,
+    "raw": "{\"analise\":\"A alegação se refere a uma suposta transformação de uma informação falsa sobre o Pix em notícia verdadeira no Jornal Nacional, mas as checagens fornecidas não apresentam evidência desse episódio específico. Embora possa haver fatos reais sobre mudanças, cobranças ou fiscalização relacionadas ao Pix que tenham sido distorcidos, a formulação apresentada não permite identificar uma base f"
+   }
+  },
+  {
+   "claim": "Presidente da Petrobras, Magda Chambriard, divulgou uma plataforma de investimento financeiro ligada ao pré-sal, com depósito inicial de R$ 550.",
+   "claimant": "Boatos de redes sociais",
+   "date": "2026-07-24",
+   "agency": "Estadão",
+   "orig": "Falso",
+   "gold": "falso",
+   "url": "https://www.estadao.com.br/estadao-verifica/presidente-petrobras-plataforma-investimento-pre-sal-falso/",
+   "n_base": 1994,
+   "top_urls": [
+    "https://www.aosfatos.org/noticias/posts-manipulam-video-de-bolsonaro-para-divulgar-plataforma-de-investimentos/",
+    "https://www.aosfatos.org/noticias/reserva-200-bilhoes-petrobras-antecipacao-lucros-acionistas/",
+    "https://www.aosfatos.org/noticias/gasolina-petrobras-multa-eua/"
+   ],
+   "top_sims": [
+    0.54,
+    0.522,
+    0.508
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.9,
+    "prompt_tokens": 1510,
+    "raw": "{\"analise\":\"A alegação retoma um padrão real de golpes que usam a marca da Petrobras para promover falsas plataformas de investimento, mas não há evidência de que Magda Chambriard tenha divulgado qualquer plataforma ligada ao pré-sal ou depósito de R$ 550. As checagens indicam que a Petrobras Investe não existe e que conteúdos semelhantes usam vídeos manipulados e sites falsos; portanto, a afirmaç"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.3,
+    "prompt_tokens": 346,
+    "raw": "{\"analise\":\"Não há evidência de que Magda Chambriard tenha divulgado uma plataforma de investimento financeiro ligada ao pré-sal com depósito inicial de R$ 550. A alegação atribui à presidente da Petrobras uma provável publicidade fraudulenta, sem apresentar fato real que a sustente.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.8,
+    "prompt_tokens": 1555,
+    "raw": "{\"analise\":\"Não há evidência de que Magda Chambriard tenha divulgado uma plataforma de investimento financeiro ligada ao pré-sal com depósito inicial de R$ 550. A alegação atribui à presidente da Petrobras uma promoção aparentemente inventada, sem fato real subjacente que justifique classificá-la como apenas distorcida.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Alumínio e BHT em desodorantes causam câncer",
+   "claimant": "Postagens em redes socias",
+   "date": "2026-03-13",
+   "agency": "Estadão",
+   "orig": "Enganoso",
+   "gold": "enganoso",
+   "url": "https://www.estadao.com.br/estadao-verifica/desodorante-aluminio-bht-cancer-fake-news/",
+   "n_base": 1860,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/sete-perigos-mortais-no-banheiro-enganoso/",
+    "https://www.estadao.com.br/estadao-verifica/vacina-metais-pesados-aluminio/",
+    "https://www.estadao.com.br/estadao-verifica/preta-gil-cancer-vacinas-covid-falso/"
+   ],
+   "top_sims": [
+    0.453,
+    0.404,
+    0.389
+   ],
+   "com_rag": {
+    "pred": "enganoso",
+    "ok": true,
+    "wall_s": 2.1,
+    "prompt_tokens": 1604,
+    "raw": "{\"analise\":\"Há um fato real por trás da alegação: alguns desodorantes podem conter compostos de alumínio e BHT, mas isso não demonstra que causem câncer nas condições usuais de uso. A afirmação transforma uma preocupação sobre ingredientes em uma conclusão causal sem evidências suficientes, portanto é enganosa.\",\"veredito\":\"enganoso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.4,
+    "prompt_tokens": 328,
+    "raw": "{\"analise\":\"Não há evidências confiáveis de que o alumínio usado em antitranspirantes ou o BHT em concentrações permitidas causem câncer; estudos e órgãos de saúde não estabeleceram essa relação. A alegação transforma uma preocupação sobre ingredientes em uma afirmação causal sem base comprovada.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "enganoso",
+    "ok": true,
+    "wall_s": 2.8,
+    "prompt_tokens": 1544,
+    "raw": "{\"analise\":\"Há um fato real por trás da alegação: alguns desodorantes podem conter sais de alumínio e conservantes como BHT. Porém, as evidências científicas disponíveis não demonstram que esses ingredientes, nas concentrações autorizadas, causem câncer; a afirmação generaliza e transforma uma suspeita não comprovada em causalidade. Portanto, a alegação é enganosa.\",\"veredito\":\"enganoso\"}"
+   }
+  },
+  {
+   "claim": "Ministro do STF André Mendonça vai pedir imagens do 8/1",
+   "claimant": "Boato nas redes sociais",
+   "date": "2026-05-15",
+   "agency": "Estadão",
+   "orig": "Fora de contexto",
+   "gold": "enganoso",
+   "url": "https://www.estadao.com.br/estadao-verifica/andre-mendonca-vai-pedir-imagens-81-fora-de-contexto/",
+   "n_base": 1912,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/video-andre-mendonca-perseguicao-bolsonaro-inteligencia-artificial/",
+    "https://www.aosfatos.org/noticias/video-mostra-fala-de-andre-mendonca-como-advogado-geral-da-uniao-nao-ministro-do-stf/",
+    "https://www.estadao.com.br/estadao-verifica/stf-andre-mendonca-atentado-banco-master-falso/"
+   ],
+   "top_sims": [
+    0.649,
+    0.63,
+    0.605
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.3,
+    "prompt_tokens": 1546,
+    "raw": "{\"analise\":\"As checagens fornecidas não registram que André Mendonça tenha anunciado ou esteja prestes a pedir imagens dos atos de 8 de janeiro. Elas mostram apenas outros boatos falsos ou conteúdos manipulados envolvendo o ministro, sem indicar um fato real que sustente esta alegação específica. Portanto, a afirmação foi inventada ou não tem base verificável.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.3,
+    "prompt_tokens": 330,
+    "raw": "{\"analise\":\"Não há evidência fornecida de que André Mendonça tenha anunciado ou vá pedir imagens dos atos de 8 de janeiro. A alegação é apresentada como um boato sem fato verificável que lhe dê base, portanto deve ser classificada como falsa.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.0,
+    "prompt_tokens": 1568,
+    "raw": "{\"analise\":\"Não há, nas checagens fornecidas, qualquer fato real que sustente a alegação sobre André Mendonça pedir imagens dos atos de 8 de janeiro. As referências tratam de vacinação infantil, Petrobras e reforma tributária, sem relação com o ministro ou com esse pedido, indicando que a afirmação foi inventada ou não comprovada.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Está de volta a aposentadoria para quem tem 15, 20 ou 25 de trabalho",
+   "claimant": "desinformação",
+   "date": "2026-06-22",
+   "agency": "Aos Fatos",
+   "orig": "falso",
+   "gold": "falso",
+   "url": "https://www.aosfatos.org/noticias/stf-idade-minima-aposentadorias/",
+   "n_base": 1943,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/lula-acabou-aposentadoria-tempo-contribuicao/",
+    "https://www.aosfatos.org/noticias/mudancas-aposentadoria-aprovadas-bolsonaro-nao-lula/",
+    "https://www.aosfatos.org/noticias/e-falso-que-governo-lula-estuda-aumentar-para-67-anos-idade-minima-para-aposentadoria/"
+   ],
+   "top_sims": [
+    0.596,
+    0.57,
+    0.543
+   ],
+   "com_rag": {
+    "pred": "enganoso",
+    "ok": false,
+    "wall_s": 3.2,
+    "prompt_tokens": 1504,
+    "raw": "{\"analise\":\"A alegação retoma uma possibilidade real de aposentadoria com 15, 20 ou 25 anos de contribuição, mas omite que esses períodos se referem principalmente à aposentadoria especial, sujeita a requisitos específicos, e não significam que qualquer pessoa possa se aposentar automaticamente após esse tempo. Além disso, a reforma de 2019 extinguiu a aposentadoria comum apenas por tempo de contr"
+   },
+   "sem_rag": {
+    "pred": "enganoso",
+    "ok": false,
+    "wall_s": 2.4,
+    "prompt_tokens": 331,
+    "raw": "{\"analise\":\"A alegação retoma regras reais de aposentadoria especial por exposição a agentes nocivos, que podem exigir 15, 20 ou 25 anos de atividade, mas não significa que uma aposentadoria ampla tenha sido restabelecida para qualquer trabalhador após esses períodos. Sem evidência de mudança legal que reintroduza o benefício nesses termos, a mensagem distorce o alcance das regras existentes.\",\"ve"
+   },
+   "irrelevante": {
+    "pred": "enganoso",
+    "ok": false,
+    "wall_s": 9.9,
+    "prompt_tokens": 1510,
+    "raw": "{\"analise\":\"A alegação parece referir-se à aposentadoria especial, que pode ser concedida após 15, 20 ou 25 anos de exposição a agentes nocivos, mas não houve uma retomada geral desse direito para qualquer trabalhador. A formulação omite os requisitos legais e sugere uma mudança ampla inexistente, portanto parte de um fato real distorcido.\",\"veredito\":\"enganoso\"}"
+   }
+  },
+  {
+   "claim": "Carro de Lula foi recebido por manifestantes em São José do Rio Preto",
+   "claimant": "Redes Sociais",
+   "date": "2026-09-10",
+   "agency": "Estadão",
+   "orig": "Enganoso",
+   "gold": "enganoso",
+   "url": "https://www.estadao.com.br/estadao-verifica/video-nao-mostra-lula-hostilizado-interior-sp/",
+   "n_base": 2068,
+   "top_urls": [
+    "https://www.aosfatos.org/noticias/posts-enganam-foto-aerea-esplanada-dos-ministerios/",
+    "https://www.aosfatos.org/noticias/lula-onibus-cruz-das-almas-bahia/",
+    "https://www.aosfatos.org/noticias/foto-editada-de-passeata-em-pe-em-2012-e-falsamente-atribuida-caravana-de-lula/"
+   ],
+   "top_sims": [
+    0.527,
+    0.524,
+    0.49
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.0,
+    "prompt_tokens": 1563,
+    "raw": "{\"analise\":\"As checagens fornecidas tratam de outras imagens e vídeos atribuídos a Lula, mas não comprovam que um carro dele tenha sido recebido por manifestantes em São José do Rio Preto. Sem evidência de um fato real por trás da alegação, ela deve ser classificada como falsa.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.0,
+    "prompt_tokens": 327,
+    "raw": "{\"analise\":\"Não há evidência fornecida de que o carro de Lula tenha sido recebido por manifestantes em São José do Rio Preto. Sem um fato real verificável por trás da alegação, ela deve ser classificada como falsa.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 1.9,
+    "prompt_tokens": 1630,
+    "raw": "{\"analise\":\"Não há, nas checagens fornecidas, qualquer evidência de que o carro de Lula tenha sido recebido por manifestantes em São José do Rio Preto. Como a alegação não apresenta um fato real identificável que tenha sido distorcido, ela deve ser classificada como falsa.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "PF descobriu que Alexandre de Moraes recebeu dinheiro para condenar Jair Bolsonaro",
+   "claimant": "Postagens em redes sociais",
+   "date": "2026-03-10",
+   "agency": "Estadão",
+   "orig": "Falso",
+   "gold": "falso",
+   "url": "https://www.estadao.com.br/estadao-verifica/e-falso-que-pf-tenha-afirmado-que-moraes-prendeu-bolsonaro-por-dinheiro/",
+   "n_base": 1855,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/moraes-bloqueia-conta-pix-bolsonaro/",
+    "https://www.estadao.com.br/estadao-verifica/vazou-documento-sigiloso-alexandre-de-moraes-bolsonaro/",
+    "https://www.aosfatos.org/noticias/falso-pix-bolsonaro-bloqueado-decisao-moraes/"
+   ],
+   "top_sims": [
+    0.663,
+    0.629,
+    0.628
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.2,
+    "prompt_tokens": 1492,
+    "raw": "{\"analise\":\"Não há, nas checagens apresentadas, qualquer evidência de que a Polícia Federal tenha descoberto pagamento a Alexandre de Moraes para condenar Jair Bolsonaro. A alegação parece inventar uma suposta investigação, sem partir de um fato real identificado nas fontes, portanto deve ser classificada como falsa.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.3,
+    "prompt_tokens": 329,
+    "raw": "{\"analise\":\"Não há evidência de que a Polícia Federal tenha descoberto que Alexandre de Moraes recebeu dinheiro para condenar Jair Bolsonaro. A alegação acusa corrupção e manipulação judicial sem apresentar prova ou investigação confirmada, portanto é uma afirmação inventada, não uma distorção de um fato real.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.2,
+    "prompt_tokens": 1577,
+    "raw": "{\"analise\":\"Não há nas checagens apresentadas qualquer evidência de que a Polícia Federal tenha descoberto pagamento a Alexandre de Moraes para condenar Jair Bolsonaro. A alegação atribui um crime grave sem base factual identificável, portanto não parte de um fato real apenas distorcido.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Polícia Federal disse que a Procuradoria Geral da República perdeu provas do processo da trama golpista",
+   "claimant": "Boato nas redes sociais",
+   "date": "2026-08-10",
+   "agency": "Estadão",
+   "orig": "Fora de contexto",
+   "gold": "enganoso",
+   "url": "https://www.estadao.com.br/estadao-verifica/pf-diz-que-pgr-perdeu-provas-da-trama-golpista-fora-de-contexto/",
+   "n_base": 2015,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/mpf-corrupcao-governo-bolsonaro/",
+    "https://www.estadao.com.br/estadao-verifica/vazou-documento-sigiloso-alexandre-de-moraes-bolsonaro/",
+    "https://www.estadao.com.br/estadao-verifica/lula-mala-dinheiro-master-pf-falso/"
+   ],
+   "top_sims": [
+    0.576,
+    0.541,
+    0.532
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.4,
+    "prompt_tokens": 1493,
+    "raw": "{\"analise\":\"Não há, nas checagens apresentadas, qualquer registro de que a Polícia Federal tenha afirmado que a PGR perdeu provas no processo da trama golpista. A alegação parece inventar um suposto episódio, diferente de casos reais em que houve pedidos de diligências ou decisões sobre investigações específicas; portanto, não há fato real suficiente que a sustente.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.5,
+    "prompt_tokens": 334,
+    "raw": "{\"analise\":\"Não há evidência de que a Polícia Federal tenha afirmado que a Procuradoria-Geral da República perdeu provas do processo sobre a trama golpista. A alegação atribui uma declaração específica sem base verificável, portanto não parte de um fato real identificado.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 1.9,
+    "prompt_tokens": 1565,
+    "raw": "{\"analise\":\"Não há, nas checagens fornecidas, qualquer fato real sobre a Polícia Federal ter dito que a Procuradoria-Geral da República perdeu provas do processo da trama golpista. A alegação parece inventada e não parte de um acontecimento documentado.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Jair Renan filho de Bolsonaro é alvo de operação policial em 2026",
+   "claimant": "Várias fontes",
+   "date": "2026-04-27",
+   "agency": "AFP Checamos",
+   "orig": "Enganoso",
+   "gold": "enganoso",
+   "url": "https://checamos.afp.com/doc.afp.com.A9ZT363",
+   "n_base": 1906,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/bolsonaro-candidato-presidente-2026-falso/",
+    "https://www.estadao.com.br/estadao-verifica/bolsonaro-absolvido-eleicoes-2026/",
+    "https://www.estadao.com.br/estadao-verifica/falso-stf-suspendeu-prisao-bolsonaro-elegivel/"
+   ],
+   "top_sims": [
+    0.522,
+    0.521,
+    0.504
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 1.7,
+    "prompt_tokens": 1552,
+    "raw": "{\"analise\":\"As checagens fornecidas tratam da inelegibilidade de Jair Bolsonaro e não indicam que seu filho Jair Renan tenha sido alvo de uma operação policial em 2026. Como não há, no material apresentado, fato real que sustente essa alegação específica, ela deve ser classificada como falsa.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 1.8,
+    "prompt_tokens": 328,
+    "raw": "{\"analise\":\"Não há evidência fornecida de que Jair Renan Bolsonaro tenha sido alvo de uma operação policial em 2026. Embora ele já tenha sido investigado e alvo de operações em anos anteriores, isso não comprova a alegação específica sobre 2026; portanto, ela é considerada falsa.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.2,
+    "prompt_tokens": 1656,
+    "raw": "{\"analise\":\"As checagens fornecidas não tratam de Jair Renan nem de uma operação policial em 2026, portanto não oferecem base factual para essa alegação. Sem evidência de que o fato tenha ocorrido, a afirmação é classificada como falsa.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "governo já está cobrando 28% de imposto no pagamento do cartão.",
+   "claimant": "Boato de redes sociais",
+   "date": "2026-06-02",
+   "agency": "Estadão",
+   "orig": "Enganoso",
+   "gold": "enganoso",
+   "url": "https://www.estadao.com.br/estadao-verifica/governo-imposto-28-split-payment/",
+   "n_base": 1928,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/28-imposto-automaticamente-split-payment/",
+    "https://projetocomprova.com.br/publica%C3%A7%C3%B5es/video-enganoso-sugere-imposto-de-265-sobre-todo-autonomo-reforma-tributaria-cria-excecoes/",
+    "https://www.aosfatos.org/noticias/reforma-tributaria-nao-cria-imposto-sobre-pix/"
+   ],
+   "top_sims": [
+    0.576,
+    0.492,
+    0.49
+   ],
+   "com_rag": {
+    "pred": "enganoso",
+    "ok": true,
+    "wall_s": 2.6,
+    "prompt_tokens": 1529,
+    "raw": "{\"analise\":\"A alegação parte de um fato real: a reforma tributária prevê o split payment, que poderá separar e recolher automaticamente os tributos no momento do pagamento, inclusive em transações com cartão. Porém, não existe cobrança automática de uma alíquota fixa de 28% em todo pagamento com cartão; essa é uma estimativa máxima do IVA Dual, com implementação gradual e alíquotas e regimes varia"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.0,
+    "prompt_tokens": 329,
+    "raw": "{\"analise\":\"Não há base para afirmar que o governo esteja cobrando uma alíquota geral de 28% no pagamento de compras com cartão. A alegação parece confundir possíveis impostos incidentes sobre operações específicas ou tarifas com uma cobrança direta sobre todo pagamento no cartão, portanto é falsa.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.0,
+    "prompt_tokens": 1554,
+    "raw": "{\"analise\":\"As checagens fornecidas não tratam de imposto sobre pagamentos com cartão e não há nelas evidência de que o governo esteja cobrando uma alíquota de 28% nessa operação. A alegação apresenta um percentual específico sem fonte ou fato real identificado que tenha sido distorcido; portanto, é classificada como falsa.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Lula colocou sigilo eterno no cartão corportativo",
+   "claimant": "Salomão Augusto",
+   "date": "2026-01-19",
+   "agency": "Estadão",
+   "orig": "Falso",
+   "gold": "falso",
+   "url": "https://www.estadao.com.br/estadao-verifica/lula-cartao-corporativo-sigilo-eterno-pix-5-mil/",
+   "n_base": 1812,
+   "top_urls": [
+    "https://www.aosfatos.org/noticias/em-carta-lula-insiste-em-versao-errada-sobre-condenacao-sem-provas/",
+    "https://www.aosfatos.org/noticias/checamos-o-que-disse-lula-em-discurso-apos-decisao-que-anulou-suas-condenacoes/",
+    "https://www.estadao.com.br/estadao-verifica/policia-federal-pf-quarto-secreto-lula-inss-falso/"
+   ],
+   "top_sims": [
+    0.513,
+    0.506,
+    0.503
+   ],
+   "com_rag": {
+    "pred": "enganoso",
+    "ok": false,
+    "wall_s": 2.4,
+    "prompt_tokens": 1521,
+    "raw": "{\"analise\":\"A alegação parte de um fato real: houve discussão e mudanças nas regras de sigilo e transparência sobre despesas do cartão corporativo, mas isso não significa que Lula tenha criado um “sigilo eterno”. Não há evidência, nas checagens fornecidas, de uma determinação pessoal do presidente para impor sigilo permanente; a formulação exagera e distorce o contexto.\",\"veredito\":\"enganoso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 5.8,
+    "prompt_tokens": 324,
+    "raw": "{\"analise\":\"Não há registro de que Lula tenha criado “sigilo eterno” sobre os gastos do cartão corporativo. A legislação prevê hipóteses de restrição temporária de informações, especialmente por segurança, mas isso não equivale a impor sigilo permanente a todos os gastos; portanto, a alegação é falsa.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "enganoso",
+    "ok": false,
+    "wall_s": 2.3,
+    "prompt_tokens": 1558,
+    "raw": "{\"analise\":\"A alegação provavelmente se refere à divulgação de informações sobre despesas do cartão corporativo, que podem receber restrições temporárias por razões legais ou de segurança, mas não há base para afirmar que Lula tenha imposto sigilo eterno ao cartão corporativo. A generalização transforma uma eventual classificação ou dificuldade de acesso a dados específicos em um suposto sigilo pe"
+   }
+  },
+  {
+   "claim": "86% dos brasileiros rejeitam Lula por causa da corrupção",
+   "claimant": "Boato nas redes sociais",
+   "date": "2026-07-10",
+   "agency": "Estadão",
+   "orig": "Enganoso",
+   "gold": "enganoso",
+   "url": "https://www.estadao.com.br/estadao-verifica/86-dos-brasileiros-rejeitam-lula-por-causa-da-corrupcao-enganoso/",
+   "n_base": 1967,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/lula-desaprovado-por-88/",
+    "https://www.aosfatos.org/noticias/falso-cnn-britanica-disse-lula-e-rejeitado-maioria-dos-brasileiros/",
+    "https://www.estadao.com.br/estadao-verifica/marcelo-falcao-se-posicionou-lula-cancelamento-vem/"
+   ],
+   "top_sims": [
+    0.631,
+    0.576,
+    0.543
+   ],
+   "com_rag": {
+    "pred": "enganoso",
+    "ok": true,
+    "wall_s": 2.6,
+    "prompt_tokens": 1527,
+    "raw": "{\"analise\":\"As checagens indicam que o percentual de 88% se referia à avaliação negativa de Lula por 106 representantes do mercado financeiro, não à população brasileira; não há base para afirmar que 86% dos brasileiros o rejeitam por causa da corrupção. Portanto, a alegação distorce um dado real de um grupo específico e atribui uma causa não comprovada.\",\"veredito\":\"enganoso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.2,
+    "prompt_tokens": 325,
+    "raw": "{\"analise\":\"Não há evidência apresentada de uma pesquisa confiável que mostre que 86% dos brasileiros rejeitam Lula especificamente por causa da corrupção. A alegação atribui uma causa e um percentual precisos sem base verificável, portanto é considerada falsa.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": false,
+    "wall_s": 2.6,
+    "prompt_tokens": 1532,
+    "raw": "{\"analise\":\"Não há, nas checagens fornecidas, qualquer pesquisa ou evidência que sustente que 86% dos brasileiros rejeitem Lula especificamente por causa da corrupção. A alegação apresenta um número e uma causalidade sem base verificável, portanto é uma invenção, não uma distorção de um fato real identificado.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Governo quer confiscar FGTS para abater dívidas da União",
+   "claimant": "desinformação",
+   "date": "2026-04-10",
+   "agency": "Aos Fatos",
+   "orig": "falso",
+   "gold": "falso",
+   "url": "https://www.aosfatos.org/noticias/governo-confiscar-fgts-dividas-uniao/",
+   "n_base": 1886,
+   "top_urls": [
+    "https://www.aosfatos.org/noticias/falso-governo-lula-vai-taxar-fgts-caderneta-de-poupanca/",
+    "https://www.aosfatos.org/noticias/governo-lula-nao-vai-usar-multa-de-40-do-fgts-para-compensar-gastos-publicos/",
+    "https://www.estadao.com.br/estadao-verifica/taxa-35-saque-fgts-falso/"
+   ],
+   "top_sims": [
+    0.622,
+    0.619,
+    0.616
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.7,
+    "prompt_tokens": 1621,
+    "raw": "{\"analise\":\"As checagens anteriores mostram que não há medida do governo para taxar, confiscar ou usar o FGTS para abater dívidas da União; os rumores partiram de distorções sobre a distribuição de lucros do fundo e sobre a multa rescisória. Como a alegação não se baseia em um fato real ocorrido, mas atribui ao governo uma intenção inexistente, o veredito é falso.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 1.8,
+    "prompt_tokens": 328,
+    "raw": "{\"analise\":\"Não há evidência de que o governo pretenda confiscar o FGTS dos trabalhadores para abater dívidas da União. A alegação apresenta como fato uma medida não comprovada e, portanto, não há um acontecimento real identificável que tenha sido apenas distorcido.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.1,
+    "prompt_tokens": 1600,
+    "raw": "{\"analise\":\"As checagens fornecidas não apresentam qualquer fato real relacionado a confisco do FGTS para quitar dívidas da União; tratam de alegações distintas e sem conexão. A afirmação, portanto, não parte de um acontecimento comprovado e deve ser classificada como falsa.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Lula disse que só ganhou as eleições porque o povo nordestino é analfabeto",
+   "claimant": "Várias fontes",
+   "date": "2026-07-25",
+   "agency": "AFP Checamos",
+   "orig": "Falso",
+   "gold": "falso",
+   "url": "https://checamos.afp.com/doc.afp.com.C3HW6NQ",
+   "n_base": 1997,
+   "top_urls": [
+    "https://www.aosfatos.org/noticias/lula-nao-disse-que-foi-eleito-porque-o-povo-nordestino-e-analfabeto/",
+    "https://www.estadao.com.br/estadao-verifica/declaracoes-lula-fora-de-contexto/",
+    "https://www.estadao.com.br/estadao-verifica/posts-distorcem-fala-lula-politicos-cuidarem-de-pobres/"
+   ],
+   "top_sims": [
+    0.805,
+    0.752,
+    0.59
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.2,
+    "prompt_tokens": 1576,
+    "raw": "{\"analise\":\"As checagens indicam que a frase atribuída a Lula foi retirada de contexto: ele mencionava e criticava uma declaração de Jair Bolsonaro, que havia relacionado sua derrota às taxas de analfabetismo no Nordeste. Portanto, a alegação atribui a Lula uma afirmação que ele não fez, sem base real como apresentada.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 1.6,
+    "prompt_tokens": 330,
+    "raw": "{\"analise\":\"Não há registro confiável de que Lula tenha dito que só ganhou eleições porque o povo nordestino é analfabeto. A alegação atribui a ele uma declaração sem evidência e, portanto, é falsa.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.3,
+    "prompt_tokens": 1593,
+    "raw": "{\"analise\":\"Não há registro confiável de que Lula tenha dito que só venceu eleições porque o povo nordestino é analfabeto. A alegação atribui a ele uma declaração depreciativa aparentemente inventada, sem fato real identificado que sustente a narrativa.\",\"veredito\":\"falso\"}"
+   }
+  },
+  {
+   "claim": "Congresso aprovou lei que criminaliza o uso do fogão a lenha",
+   "claimant": "desinformação",
+   "date": "2026-04-10",
+   "agency": "Aos Fatos",
+   "orig": "falso",
+   "gold": "falso",
+   "url": "https://www.aosfatos.org/noticias/congresso-lei-criminaliza-fogao-lenha/",
+   "n_base": 1886,
+   "top_urls": [
+    "https://www.estadao.com.br/estadao-verifica/flavio-dino-fechar-congresso-com-apoio-do-stf/",
+    "https://www.aosfatos.org/noticias/camara-aprovou-urgencia-nao-anistia-aos-golpistas-do-8-de-janeiro/",
+    "https://www.aosfatos.org/noticias/falso-congresso-aprovou-lei-proibe-casamento-homoafetivo/"
+   ],
+   "top_sims": [
+    0.465,
+    0.465,
+    0.453
+   ],
+   "com_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 2.3,
+    "prompt_tokens": 1520,
+    "raw": "{\"analise\":\"Não há indicação de que o Congresso tenha aprovado lei criminalizando o uso de fogão a lenha. A alegação apresenta como lei aprovada uma medida inexistente, sem fato real subjacente identificado nas checagens fornecidas.\",\"veredito\":\"falso\"}"
+   },
+   "sem_rag": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 1.6,
+    "prompt_tokens": 328,
+    "raw": "{\"analise\":\"Não há registro de lei aprovada pelo Congresso brasileiro que criminalize o uso doméstico de fogão a lenha. A alegação inventa a existência de uma criminalização, sem apresentar um fato real que sustente essa conclusão.\",\"veredito\":\"falso\"}"
+   },
+   "irrelevante": {
+    "pred": "falso",
+    "ok": true,
+    "wall_s": 1.5,
+    "prompt_tokens": 1674,
+    "raw": "{\"analise\":\"Não há indicação de que o Congresso tenha aprovado uma lei criminalizando o uso de fogão a lenha. A alegação apresenta como fato uma medida inexistente, sem base real identificável nas checagens fornecidas.\",\"veredito\":\"falso\"}"
+   }
+  }
+ ]
+}
