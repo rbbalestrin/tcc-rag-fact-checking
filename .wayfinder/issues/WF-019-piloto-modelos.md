@@ -3,9 +3,10 @@ id: WF-019
 title: Prototipar a comparação dos modelos no hardware disponível
 label: wayfinder:prototype
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: [WF-004, WF-005, WF-007]
+resolution_comment: ../comments/WF-019-resolution.md
 ---
 
 ## Question

@@ -109,6 +109,38 @@ Top-1 0,81, top-3 0,93. Similaridade média do par correto 0,69 contra 0,60
 do melhor par errado. Indexar 150 textos levou 66 s; 150 consultas, 3 s.
 Suficiente para a base prevista, sem banco vetorial.
 
+## Três condições sobre a amostra de 2026 (24/09/2026)
+
+Base de recuperação: 2.105 checagens coletadas de Aos Fatos, Estadão e
+Comprova, indexadas com EmbeddingGemma. Para cada item, só entram checagens
+com data anterior à do item, excluída a própria. k = 3, 1.500 caracteres
+por checagem. Script `rag_smoke.py`, prompt `prompt_2classes_rag_v1.txt`.
+
+| Modelo | Com RAG | Sem RAG | Evidência irrelevante | Latência com RAG |
+|---|---|---|---|---|
+| GPT-5.6 Luna | 12/20 | 10/20 | 10/20 | 2,8 s |
+| Qwen3.5 9B Q4 local | 13/20 | 11/20 | 9/20 | 11,6 s |
+
+Nos dois modelos o RAG sobe dois pontos sobre a condição sem evidência, e a
+evidência irrelevante não sobe. Os acertos ganhos são itens "enganoso" em
+que a checagem anterior expôs o fato real por trás da distorção. O 9B
+continua respondendo "falso" em 17 de 20 mesmo com RAG, então o ganho dele
+é frágil. Vinte itens não sustentam conclusão; sustentam a decisão de
+seguir com este desenho.
+
+Custo do Luna nas três condições: US$ 0,02.
+
+## Recomendação de pilha para o experimento
+
+- Local: Qwen3.5 9B Q4_K_M via Ollama. Cabe em 5,4 GB, 12 s por chamada
+  com RAG; 250 itens em três condições dão cerca de 2,5 horas por execução.
+- Comercial: GPT-5.6 Luna via OpenRouter. Cerca de US$ 0,30 por execução
+  completa; três repetições ficam abaixo de US$ 1.
+- Embeddings: EmbeddingGemma, busca exata em NumPy.
+- Ministral 3 8B fica como substituto declarado, não testado.
+- Repetições: três por condição no Luna; no 9B, uma execução e uma
+  segunda só se sobrar tempo.
+
 ## Pendências do piloto
 
 - Ministral 3 8B Q4 como alternativa de outra família.
