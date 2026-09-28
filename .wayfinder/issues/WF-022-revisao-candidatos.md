@@ -3,10 +3,11 @@ id: WF-022
 title: Revisar manualmente os 391 candidatos e congelar as partições
 label: wayfinder:task
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: [WF-006]
 mode: HITL
+resolution_comment: ../comments/WF-022-resolution.md
 ---
 
 ## Question

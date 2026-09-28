@@ -54,18 +54,19 @@ for v in raw:
         item["particao"] = "fora"
     itens.append(item)
 
-with open(os.path.join(R, "itens.jsonl"), "w") as f:
-    for it in itens: f.write(json.dumps(it, ensure_ascii=False) + "\n")
-with open(os.path.join(R, "base_indice.jsonl"), "w") as f:
-    for b in base_idx: f.write(json.dumps(b, ensure_ascii=False) + "\n")
-with open(os.path.join(PD, "base.jsonl"), "w") as f:
-    for b in base_full: f.write(json.dumps(b, ensure_ascii=False) + "\n")
 # Para limitar a revisão manual, todos os "enganoso" entram e os "falso" são
 # sorteados com semente fixa até N_FALSO; os demais "falso" ficam em reserva.
 N_FALSO = 200; rng = random.Random(2026)
 falsos = [c for c in cand if c["rotulo"] == "falso"]; rng.shuffle(falsos)
 for c in falsos[N_FALSO:]: c["particao"] = "reserva"; c.pop("nao_textual_sugestao", None)
 cand = [c for c in cand if c["particao"] == "candidato"]
+
+with open(os.path.join(R, "itens.jsonl"), "w") as f:
+    for it in itens: f.write(json.dumps(it, ensure_ascii=False) + "\n")
+with open(os.path.join(R, "base_indice.jsonl"), "w") as f:
+    for b in base_idx: f.write(json.dumps(b, ensure_ascii=False) + "\n")
+with open(os.path.join(PD, "base.jsonl"), "w") as f:
+    for b in base_full: f.write(json.dumps(b, ensure_ascii=False) + "\n")
 cand.sort(key=lambda x: (x["rotulo"], x["data_item"]))
 with open(os.path.join(R, "revisao_candidatos.csv"), "w", newline="") as f:
     w = csv.writer(f); w.writerow(["id", "rotulo", "agencia", "data_item", "alegacao", "url_checagem", "nao_textual_sugestao", "nao_textual", "composta"])

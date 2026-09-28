@@ -47,6 +47,7 @@ brasileiro, comparando modelos locais e comerciais.
 - [Confirmar a proveniência e a autorização de uso do FACTCK.BR](issues/WF-020-proveniencia-factckbr.md) — perdeu o objeto: o dataset não contém o corpo das checagens.
 - [Prototipar a comparação dos modelos no hardware disponível](issues/WF-019-piloto-modelos.md) — pilha: Qwen3.5 9B Q4 local, GPT-5.6 Luna via OpenRouter, EmbeddingGemma com busca exata; em 20 itens de 2026, RAG tira os dois modelos do acaso e evidência irrelevante não; 2,5 h por execução local, US$ 0,30 por execução comercial.
 - [Definir o corpus e o método de coleta](issues/WF-006-corpus-coleta.md) — itens da API do Google (3.396) e base coletada das páginas (2.105 textos de Aos Fatos, Estadão e Comprova); corte em 1º/07/2025 com filtro temporal item a item; 391 candidatos aguardam revisão manual antes do sorteio de 125 + 25 por classe.
+- [Revisar manualmente os candidatos e congelar as partições](issues/WF-022-revisao-candidatos.md) — anotação feita pelo assistente por decisão do aluno, com critérios registrados; 111 exclusões por conteúdo não textual, 21 compostas; teste com 125 + 125 e calibração com 25 + 25, semente 2026, congelados.
 
 ## Not yet specified
 
