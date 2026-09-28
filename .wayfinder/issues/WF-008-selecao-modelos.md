@@ -3,9 +3,10 @@ id: WF-008
 title: Selecionar modelos, embeddings e infraestrutura
 label: wayfinder:grilling
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: [WF-003, WF-005, WF-019]
+resolution_comment: ../comments/WF-008-resolution.md
 ---
 
 ## Question

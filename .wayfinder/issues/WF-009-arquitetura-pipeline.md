@@ -3,9 +3,10 @@ id: WF-009
 title: Definir a arquitetura reprodutível do pipeline
 label: wayfinder:grilling
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: [WF-005, WF-007, WF-008]
+resolution_comment: ../comments/WF-009-resolution.md
 ---
 
 ## Question

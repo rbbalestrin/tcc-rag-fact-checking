@@ -3,9 +3,10 @@ id: WF-010
 title: Definir métricas e análise estatística
 label: wayfinder:grilling
 parent: MAP-001
-status: open
-assignee: null
+status: closed
+assignee: claude
 blocked_by: [WF-005, WF-007]
+resolution_comment: ../comments/WF-010-resolution.md
 ---
 
 ## Question

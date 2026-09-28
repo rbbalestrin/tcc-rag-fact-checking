@@ -48,12 +48,12 @@ brasileiro, comparando modelos locais e comerciais.
 - [Prototipar a comparação dos modelos no hardware disponível](issues/WF-019-piloto-modelos.md) — pilha: Qwen3.5 9B Q4 local, GPT-5.6 Luna via OpenRouter, EmbeddingGemma com busca exata; em 20 itens de 2026, RAG tira os dois modelos do acaso e evidência irrelevante não; 2,5 h por execução local, US$ 0,30 por execução comercial.
 - [Definir o corpus e o método de coleta](issues/WF-006-corpus-coleta.md) — itens da API do Google (3.396) e base coletada das páginas (2.105 textos de Aos Fatos, Estadão e Comprova); corte em 1º/07/2025 com filtro temporal item a item; 391 candidatos aguardam revisão manual antes do sorteio de 125 + 25 por classe.
 - [Revisar manualmente os candidatos e congelar as partições](issues/WF-022-revisao-candidatos.md) — anotação feita pelo assistente por decisão do aluno, com critérios registrados; 111 exclusões por conteúdo não textual, 21 compostas; teste com 125 + 125 e calibração com 25 + 25, semente 2026, congelados.
+- [Selecionar modelos, embeddings e infraestrutura](issues/WF-008-selecao-modelos.md) — Qwen3.5-9B Q4 (Ollama, digest fixo) e GPT-5.6 Luna (OpenRouter, corte 16/02/2026); EmbeddingGemma com busca exata; limiar único de 16/02/2026 para o estrato de corte de conhecimento.
+- [Definir métricas e análise estatística](issues/WF-010-metricas-analise.md) — acurácia, P/R/F1 por classe, F1 macro, matriz de confusão, baseline majoritário, McNemar entre condições pareadas, bootstrap para IC, estratos por data de corte, checagem relacionada e alegação composta.
+- [Definir a arquitetura reprodutível do pipeline](issues/WF-009-arquitetura-pipeline.md) — pacote `experimento/` com `rodar.py` e `avaliar.py`, execuções em JSONL retomáveis com registro completo de parâmetros, prompts versionados e congelamento documentado antes do teste.
 
 ## Not yet specified
 
-- Tarefas concretas de implementação do coletor, preparação dos dados,
-  recuperação, inferência e avaliação. Elas dependem das decisões de método e
-  arquitetura.
 - Conteúdo de trabalhos relacionados, implementação, resultados e conclusão,
   e ciclos de revisão com o orientador.
 - Implementação da demonstração e roteiro da defesa.
