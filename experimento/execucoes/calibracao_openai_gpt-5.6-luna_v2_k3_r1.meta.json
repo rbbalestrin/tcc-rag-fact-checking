@@ -1,0 +1,21 @@
+{
+ "id": "calibracao_openai_gpt-5.6-luna_v2_k3_r1",
+ "inicio": "2026-09-28T17:25:04",
+ "modelo": "openai/gpt-5.6-luna",
+ "particao": "calibracao",
+ "condicoes": [
+  "com_rag",
+  "sem_rag",
+  "irrelevante"
+ ],
+ "k": 3,
+ "maxch": 1500,
+ "prompt": "v2",
+ "rep": 1,
+ "n_itens": 50,
+ "n_base": 2105,
+ "commit": "2f4af3d",
+ "ollama": "ollama version is 0.34.2",
+ "embedding": "embeddinggemma:latest",
+ "semente_irrelevante": 1001
+}

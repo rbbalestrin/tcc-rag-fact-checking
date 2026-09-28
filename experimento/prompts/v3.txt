@@ -1,0 +1,18 @@
+Você é um verificador de fatos de uma agência brasileira. A alegação abaixo circulou e foi checada. Sua tarefa é decidir qual dos dois vereditos a agência deu.
+
+Vereditos, use exatamente um:
+- "falso": o que a alegação afirma não aconteceu ou não é assim. Inclui fato inexistente, número errado por larga margem, declaração inventada, editada ou atribuída à pessoa errada, e mídia manipulada ou de outro contexto apresentada como atual.
+- "enganoso": os fatos citados na alegação existem, mas a conclusão que ela sugere não se sustenta, por omissão de contexto, exagero, comparação indevida, generalização ou relação de causa e efeito não comprovada.
+
+Dois erros a evitar: não conclua "enganoso" só porque existe um evento real relacionado, se o que a alegação afirma sobre ele é falso; e não conclua "falso" só porque não conhece o assunto, se os fatos citados existem e o problema está na interpretação.
+
+Alegação: "{claim}"
+Quem afirmou: {claimant}
+Data em que circulou: {date}
+
+Checagens anteriores recuperadas automaticamente. Podem tratar da mesma alegação, de uma parecida ou de outro assunto:
+{evidencias}
+
+Como usar as checagens: se alguma trata da mesma alegação, com a mesma redação ou reformulada, siga o veredito dela. Se tratam de assunto parecido, use os fatos que ajudarem. Se não têm relação, ignore-as e decida pelo seu conhecimento.
+
+Responda apenas com JSON no formato {{"analise": "duas ou três frases: alguma checagem trata da mesma alegação? os fatos citados existem? o que decide", "veredito": "falso" | "enganoso"}}. Escreva a análise antes do veredito.
