@@ -1,0 +1,22 @@
+{
+  "retomada": "2026-10-13T20:02:19.242133-03:00",
+  "registros_antes": 122,
+  "sha256_antes": "1068a98127be9263672248cb84ba030f53e44f8f31eec456e6d7af10bff57ee1",
+  "modelos": {
+    "embeddinggemma:latest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+    "qwen3.5:9b-q4_K_M": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+    "qwen3.5:4b-q4_K_M": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd"
+  },
+  "ollama": "0.34.2",
+  "runner_sha256": "f7da5acf5a48569b8c9eec9c1634ec9a7c755dbb7a13b1c71c9ddb9bbf9b9ca3",
+  "conclusao": "2026-10-13T20:07:34.666963-03:00",
+  "registros_depois": 150,
+  "novos_registros": 28,
+  "sha256_depois": "f4ccc9093f94f441f99fdcef89f201c6d67f6a6b9fc9f64a4bd155c2c2a31ac5",
+  "prefixo_preservado": true,
+  "invalidos": 0,
+  "pares_unicos": 150,
+  "validacao_sorteios": true,
+  "validacao_filtro_temporal": true,
+  "evidencias_iguais_luna_v1": true
+}

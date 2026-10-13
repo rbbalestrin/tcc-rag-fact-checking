@@ -54,6 +54,7 @@ brasileiro, comparando modelos locais e comerciais.
 
 ## Not yet specified
 
+- [Concluir a calibração e congelar o experimento](issues/WF-023-calibracao-congelamento.md): consolidar as execuções, definir o critério de seleção dos parâmetros e completar a rastreabilidade antes do teste.
 - Conteúdo de trabalhos relacionados, implementação, resultados e conclusão,
   e ciclos de revisão com o orientador.
 - Implementação da demonstração e roteiro da defesa.

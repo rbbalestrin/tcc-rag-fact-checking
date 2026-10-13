@@ -24,3 +24,12 @@ Ressalvas registradas pelo agente e mantidas para a orientação:
 
 - O corpus deixa de estar bloqueado por autorização.
 - A Lupa continua fora, por ausência na API do Google.
+
+## Atualização em 13/10/2026
+
+O aluno relatou que conversou com o professor sobre a coleta das páginas
+públicas e que ele não viu problema na abordagem para uso acadêmico. A
+decisão de 23/09 fica mantida, agora com conhecimento da orientação. As
+salvaguardas do coletor e a regra de não redistribuir o corpo das checagens
+continuam valendo. Falta formalizar a conversa em `docs/orientacao/` com
+data e participantes.

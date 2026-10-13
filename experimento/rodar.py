@@ -91,11 +91,12 @@ custo = 0.0
 with open(OUT, "a") as out:
     for n, it in enumerate(itens, 1):
         pend = [c for c in CONDS if (it["id"], c) not in feitos]
-        if not pend: continue
         cand = [j for j, b in enumerate(base) if b["data_item"] < it["data_item"] and b["url_checagem"] != it["url_checagem"]]
+        # Consome o mesmo sorteio por item, inclusive ao retomar uma execução.
+        irr = rng.sample(cand, A.k)
+        if not pend: continue
         q = embed([it["alegacao"]], "query")[0]; q /= np.linalg.norm(q)
         sims = E[cand] @ q; ordem = np.argsort(-sims); top = [cand[j] for j in ordem[:A.k]]; top_sims = [float(sims[j]) for j in ordem[:A.k]]
-        irr = rng.sample(cand, A.k)
         for c in pend:
             ds = [base[j] for j in top] if c == "com_rag" else [base[j] for j in irr] if c == "irrelevante" else None
             ev = bloco(ds) if ds else "(nenhuma evidência fornecida)"
@@ -106,7 +107,7 @@ with open(OUT, "a") as out:
                 try: v = json.loads(txt)["veredito"]
                 except Exception: v = "INVALIDO"
             except Exception as e:
-                txt, ptok, otok, v = "ERRO: " + str(e)[:300], None, None, "INVALIDO"
+                txt, ptok, otok, v, cu = "ERRO: " + str(e)[:300], None, None, "INVALIDO", None
             out.write(json.dumps({"id": it["id"], "condicao": c, "rotulo": it["rotulo"], "veredito": v, "acerto": v == it["rotulo"],
                                   "data_item": it["data_item"], "composta": it["composta"], "agencia": it["agencia"],
                                   "evidencias": [base[j]["url_checagem"] for j in (top if c == "com_rag" else irr)] if ds else [],
