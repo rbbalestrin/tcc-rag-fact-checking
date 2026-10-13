@@ -7,7 +7,7 @@ Uso:
 Saída: experimento/execucoes/<id>.jsonl (uma linha por item e condição) e
 <id>.meta.json com todos os parâmetros. Reexecutar com o mesmo id retoma.
 """
-import argparse, json, os, sys, time, random, subprocess, urllib.request, urllib.error
+import argparse, hashlib, json, os, sys, time, random, subprocess, urllib.request, urllib.error
 import numpy as np
 
 R = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.join(R, "..")
@@ -22,6 +22,9 @@ slug = A.modelo.replace("ollama:", "").replace("/", "_").replace(":", "_")
 RUN = A.id or f"{A.particao}_{slug}_{A.prompt}_k{A.k}_r{A.rep}"
 OUT = os.path.join(R, "execucoes", RUN + ".jsonl"); META = os.path.join(R, "execucoes", RUN + ".meta.json")
 PROMPT = open(os.path.join(R, "prompts", A.prompt + ".txt")).read()
+PROMPT_SHA = hashlib.sha256(PROMPT.encode()).hexdigest()
+RUNNER_SHA = hashlib.sha256(open(os.path.abspath(__file__), "rb").read()).hexdigest()
+EMBEDDING = "embeddinggemma:latest"
 
 def carregar_env():
     p = os.path.join(RAIZ, "piloto", ".env")
@@ -39,6 +42,16 @@ base = [b for b in base if b.get("data_item")]
 def ollama(path, body):
     req = urllib.request.Request("http://localhost:11434/api/" + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
     return json.loads(urllib.request.urlopen(req, timeout=900).read())
+
+def digests():
+    """Digest dos modelos no Ollama local; None para modelos de API."""
+    try: tags = {m["name"]: m["digest"] for m in ollama_get("tags")["models"]}
+    except Exception: tags = {}
+    nome = A.modelo[7:] if A.modelo.startswith("ollama:") else None
+    return (tags.get(nome) or tags.get(nome + ":latest") if nome else None), tags.get(EMBEDDING)
+
+def ollama_get(path):
+    return json.loads(urllib.request.urlopen(urllib.request.Request("http://localhost:11434/api/" + path), timeout=60).read())
 
 def embed(texts, kind):
     out = []
@@ -79,12 +92,22 @@ def bloco(ds):
 feitos = set()
 if os.path.exists(OUT):
     for l in open(OUT): d = json.loads(l); feitos.add((d["id"], d["condicao"]))
-if not os.path.exists(META):
+DIG_MODELO, DIG_EMB = digests()
+PARAMS = {"modelo": A.modelo, "particao": A.particao, "condicoes": CONDS, "k": A.k, "maxch": A.maxch, "prompt": A.prompt, "rep": A.rep,
+          "prompt_sha256": PROMPT_SHA, "digest_modelo": DIG_MODELO, "digest_embedding": DIG_EMB}
+if os.path.exists(META):
+    meta = json.load(open(META))
+    # Numa retomada, qualquer parâmetro já registrado precisa coincidir. Chaves ausentes em metadados antigos são só avisadas.
+    divergentes = {k: (meta[k], v) for k, v in PARAMS.items() if k in meta and meta[k] != v}
+    if divergentes:
+        sys.exit(f"retomada abortada: parâmetros diferentes do registrado em {META}: {divergentes}")
+    for k in [k for k in PARAMS if k not in meta]: print(f"aviso: metadado antigo sem '{k}'; valor atual: {PARAMS[k]}", flush=True)
+else:
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=RAIZ).stdout.strip()
     ver = subprocess.run(["ollama", "--version"], capture_output=True, text=True).stdout.strip()
-    json.dump({"id": RUN, "inicio": time.strftime("%Y-%m-%dT%H:%M:%S"), "modelo": A.modelo, "particao": A.particao, "condicoes": CONDS, "k": A.k,
-               "maxch": A.maxch, "prompt": A.prompt, "rep": A.rep, "n_itens": len(itens), "n_base": len(base), "commit": commit, "ollama": ver,
-               "embedding": "embeddinggemma:latest", "semente_irrelevante": 1000 + A.rep}, open(META, "w"), ensure_ascii=False, indent=1)
+    json.dump({"id": RUN, "inicio": time.strftime("%Y-%m-%dT%H:%M:%S"), **PARAMS, "n_itens": len(itens), "n_base": len(base), "commit": commit,
+               "ollama": ver, "embedding": EMBEDDING, "runner_sha256": RUNNER_SHA, "semente_irrelevante": 1000 + A.rep},
+              open(META, "w"), ensure_ascii=False, indent=1)
 rng = random.Random(1000 + A.rep)
 print(f"execução {RUN}: {len(itens)} itens, {len(CONDS)} condições, {len(feitos)} já feitas", flush=True)
 custo = 0.0
@@ -112,7 +135,7 @@ with open(OUT, "a") as out:
                                   "data_item": it["data_item"], "composta": it["composta"], "agencia": it["agencia"],
                                   "evidencias": [base[j]["url_checagem"] for j in (top if c == "com_rag" else irr)] if ds else [],
                                   "sim_top": top_sims, "prompt_tokens": ptok, "out_tokens": otok, "custo_usd": cu, "latencia_s": round(time.time() - t, 2),
-                                  "resposta": txt[:600], "n_base": len(cand)}, ensure_ascii=False) + "\n"); out.flush()
+                                  "resposta": txt, "prompt": p, "bloco_evidencias": ev, "n_base": len(cand)}, ensure_ascii=False) + "\n"); out.flush()
         if n % 10 == 0 or n == len(itens):
             print(f"{n}/{len(itens)} custo acumulado US$ {custo:.3f}", flush=True)
 print("fim", flush=True)
