@@ -1,6 +1,6 @@
 # Calibração do experimento
 
-Atualizado em 13/10/2026. Estes resultados orientam a escolha dos parâmetros.
+Atualizado em 13/10/2026, 22h. Estes resultados orientam a escolha dos parâmetros.
 A avaliação da hipótese do TCC fica para o conjunto de teste.
 
 ## Configuração
@@ -12,7 +12,7 @@ sorteadas. O baseline que sempre responde falso tem 50% de acurácia.
 As execuções abaixo usam k=3, até 1.500 caracteres do corpo de cada checagem,
 temperatura zero e repetição 1. A própria checagem é excluída da recuperação;
 as demais precisam ser anteriores à data do item. O sorteio do controle usa
-semente 1001. Os parâmetros ainda não estão congelados.
+semente 1001. A configuração congelada está em `CONGELADO.md`.
 
 ## Luna
 
@@ -92,16 +92,50 @@ temporal conferem com os dados de origem. As evidências coincidem com as
 do Luna v1 nos mesmos itens e condições. Não houve novas inferências sobre
 o conjunto de teste.
 
-## Próxima decisão
+## Qwen com v2 e v3
 
-A escolha do prompt ainda precisa de um critério declarado. Escolher pelo
-maior ganho do RAG favoreceria antecipadamente o efeito que queremos medir.
-Uma opção para discutir é usar o F1 macro médio das condições com e sem
-RAG, com o mesmo peso para os dois modelos, e manter o controle fora da
-seleção. Essa opção ainda não foi adotada.
+As duas execuções rodaram em 13/10 à noite, em sequência, com a máquina
+ociosa: 27 min para v2 e 33 min para v3, 150 respostas válidas cada, sem
+custo de API. O registro de proveniência está em
+`execucoes/calibracao_qwen_v2_v3_2026-10-13.json`.
 
-Para comparar v1, v2 e v3 por esse critério, faltam as execuções do Qwen
-com v2 e v3. Antes do teste, também é necessário completar os registros
-de prompt e resposta previstos em WF-009 e documentar a configuração em
-`CONGELADO.md`. As pendências estão em
-[`WF-023`](../.wayfinder/issues/WF-023-calibracao-congelamento.md).
+| Prompt | Acurácia com RAG | Sem RAG | Controle | F1 macro com RAG | Sem RAG | Controle |
+|---|---:|---:|---:|---:|---:|---:|
+| v1 | 62% | 52% | 46% | 0,592 | 0,376 | 0,344 |
+| v2 | 52% | 54% | 50% | 0,465 | 0,417 | 0,393 |
+| v3 | 50% | 52% | 52% | 0,435 | 0,429 | 0,405 |
+
+O ganho de RAG que o v1 mostrou no Qwen desaparece em v2 e v3. Nos dois,
+o McNemar entre com RAG e sem RAG dá p=1,0, com 4 ou 5 correções contra
+5 ou 6 erros novos. Isso é pouco confortável. Os prompts v2 e v3 foram
+escritos olhando o comportamento do Luna, e no Qwen eles achataram as
+condições em vez de melhorar a classe enganoso. Com 50 itens não dá para
+separar efeito real de ruído, e é por isso que a escolha do prompt não
+pode olhar esse ganho.
+
+## Seleção do prompt
+
+Critério adotado pelo aluno em 13/10/2026 e registrado em WF-023: F1 macro
+médio das condições com RAG e sem RAG, com o mesmo peso para cada modelo.
+O controle fica fora. Desempate por menor número de respostas inválidas.
+O script `selecionar_prompt.py` aplica a regra e grava
+`execucoes/selecao_prompt_calibracao.json`.
+
+| Prompt | Critério | Inválidos |
+|---|---:|---:|
+| v1 | 0,510 | 0 |
+| v2 | 0,435 | 0 |
+| v3 | 0,478 | 0 |
+
+O v1 vence nos dois modelos somados. Vale dizer que ele também é o prompt
+com a maior diferença entre com e sem RAG no Qwen, e isso não entrou na
+conta. A regra foi fixada antes de abrir os números de v2 e v3 do Qwen.
+
+## Pendências fechadas
+
+O runner passou a gravar o prompt completo, o bloco de evidências e a
+resposta inteira em cada registro, além dos digests do modelo e do
+embedding, do hash do arquivo de prompt e do hash do próprio runner no
+`meta.json`. Uma retomada aborta se qualquer um desses valores divergir.
+As execuções de calibração anteriores a essa mudança não têm os campos
+novos; os digests delas estão nos registros de proveniência de 13/10.

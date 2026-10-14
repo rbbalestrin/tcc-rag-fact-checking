@@ -3,9 +3,10 @@ id: WF-023
 title: Concluir a calibração e congelar o experimento
 label: wayfinder:task
 parent: MAP-001
-status: open
+status: closed
 assignee: codex
 blocked_by: [WF-009, WF-022]
+resolution_comment: ../comments/WF-023-resolution.md
 ---
 
 ## Question
@@ -45,3 +46,10 @@ testes. Os parâmetros de inferência e os prompts não foram alterados.
 A retomada de 13/10 tem um registro adicional de versão do Ollama, digests
 dos modelos, hash do runner e hash do JSONL anterior à execução em
 `experimento/execucoes/calibracao_qwen_retomada_2026-10-13.json`.
+
+## Fechamento em 13/10/2026
+
+Qwen rodado com v2 e v3. Critério de seleção definido pelo aluno e
+aplicado por `experimento/selecionar_prompt.py`: v1 escolhido.
+Rastreabilidade do runner concluída e `CONGELADO.md` escrito. Ver a
+resolução.

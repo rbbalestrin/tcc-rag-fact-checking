@@ -50,11 +50,13 @@ brasileiro, comparando modelos locais e comerciais.
 - [Revisar manualmente os candidatos e congelar as partições](issues/WF-022-revisao-candidatos.md) — anotação feita pelo assistente por decisão do aluno, com critérios registrados; 111 exclusões por conteúdo não textual, 21 compostas; teste com 125 + 125 e calibração com 25 + 25, semente 2026, congelados.
 - [Selecionar modelos, embeddings e infraestrutura](issues/WF-008-selecao-modelos.md) — Qwen3.5-9B Q4 (Ollama, digest fixo) e GPT-5.6 Luna (OpenRouter, corte 16/02/2026); EmbeddingGemma com busca exata; limiar único de 16/02/2026 para o estrato de corte de conhecimento.
 - [Definir métricas e análise estatística](issues/WF-010-metricas-analise.md) — acurácia, P/R/F1 por classe, F1 macro, matriz de confusão, baseline majoritário, McNemar entre condições pareadas, bootstrap para IC, estratos por data de corte, checagem relacionada e alegação composta.
+- [Concluir a calibração e congelar o experimento](issues/WF-023-calibracao-congelamento.md) — seis execuções de calibração sem respostas inválidas; prompt v1 escolhido por F1 macro médio de com e sem RAG nos dois modelos, critério fixado antes de abrir os números; runner grava prompt, resposta inteira, digests e hashes e aborta retomadas divergentes; configuração em `experimento/CONGELADO.md`.
 - [Definir a arquitetura reprodutível do pipeline](issues/WF-009-arquitetura-pipeline.md) — pacote `experimento/` com `rodar.py` e `avaliar.py`, execuções em JSONL retomáveis com registro completo de parâmetros, prompts versionados e congelamento documentado antes do teste.
 
 ## Not yet specified
 
-- [Concluir a calibração e congelar o experimento](issues/WF-023-calibracao-congelamento.md): consolidar as execuções, definir o critério de seleção dos parâmetros e completar a rastreabilidade antes do teste.
+- Execução do conjunto de teste nos dois modelos, com autorização do aluno
+  para o gasto no Luna, e análise conforme WF-010.
 - Conteúdo de trabalhos relacionados, implementação, resultados e conclusão,
   e ciclos de revisão com o orientador.
 - Implementação da demonstração e roteiro da defesa.
