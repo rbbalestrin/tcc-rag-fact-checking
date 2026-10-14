@@ -1,0 +1,21 @@
+{
+ "id": "calibracao_qwen3.5_9b-q4_K_M_v3_k3_r1",
+ "inicio": "2026-10-13T20:58:08",
+ "modelo": "ollama:qwen3.5:9b-q4_K_M",
+ "particao": "calibracao",
+ "condicoes": [
+  "com_rag",
+  "sem_rag",
+  "irrelevante"
+ ],
+ "k": 3,
+ "maxch": 1500,
+ "prompt": "v3",
+ "rep": 1,
+ "n_itens": 50,
+ "n_base": 2105,
+ "commit": "554865c",
+ "ollama": "ollama version is 0.34.2",
+ "embedding": "embeddinggemma:latest",
+ "semente_irrelevante": 1001
+}

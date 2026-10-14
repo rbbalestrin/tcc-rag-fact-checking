@@ -1,0 +1,7 @@
+execução calibracao_qwen3.5_9b-q4_K_M_v3_k3_r1: 50 itens, 3 condições, 0 já feitas
+10/50 custo acumulado US$ 0.000
+20/50 custo acumulado US$ 0.000
+30/50 custo acumulado US$ 0.000
+40/50 custo acumulado US$ 0.000
+50/50 custo acumulado US$ 0.000
+fim

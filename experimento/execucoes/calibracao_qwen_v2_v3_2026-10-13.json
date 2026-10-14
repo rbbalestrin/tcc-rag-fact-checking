@@ -1,0 +1,26 @@
+{
+  "execucoes": [
+    "calibracao_qwen3.5_9b-q4_K_M_v2_k3_r1",
+    "calibracao_qwen3.5_9b-q4_K_M_v3_k3_r1"
+  ],
+  "inicio": "2026-10-13T20:31:14-03:00",
+  "conclusao": "2026-10-13T21:30:50-03:00",
+  "modelos": {
+    "qwen3.5:9b-q4_K_M": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+    "embeddinggemma:latest": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1"
+  },
+  "ollama": "0.34.2",
+  "runner_sha256": "f7da5acf5a48569b8c9eec9c1634ec9a7c755dbb7a13b1c71c9ddb9bbf9b9ca3",
+  "commit": "554865c",
+  "prompts_sha256": {
+    "v1": "dd6c28d50391d025c4446c90f26f5eb96e2ce009550d46855d813c01c851c496",
+    "v2": "1438ad4ae31787d381138b28cbd44a1e6642dcb037cd1812e28272949e224541",
+    "v3": "b896c9095bd66156cc4bd83794c914ffac640f317bd99cefce17abd0e0e1c54c"
+  },
+  "jsonl_sha256": {
+    "v2": "ee61124e4b80938cff040d708afc3fb11896591fac5f078cb5167400708837b3",
+    "v3": "29aa927d404276f23d93145101befb8a3daf4001844e554e09acf3007b181353"
+  },
+  "custo_api_usd": 0.0,
+  "observacao": "Execuções locais em sequência, máquina ociosa; v2 em 27 min, v3 em tempo semelhante."
+}
