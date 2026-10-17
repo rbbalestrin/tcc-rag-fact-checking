@@ -7,3 +7,5 @@ artigo/*.toc
 piloto/.env
 piloto/dados/
 .venv/
+__pycache__/
+*.pyc
