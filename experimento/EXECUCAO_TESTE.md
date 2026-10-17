@@ -33,21 +33,26 @@ O gasto no modelo comercial foi autorizado pelo aluno em 16/10/2026 com teto
 de US$ 3,00. A primeira repetição consumiu cerca de US$ 0,30, o que mantém
 as três dentro do teto.
 
-## Ordem e contenção
+## Ordem das execuções
 
-As duas primeiras execuções começaram juntas. O Qwen caiu de 12 s por
-resposta, medidos no piloto, para perto de 170 s, porque os dois processos
-disputavam o mesmo servidor Ollama: o local gera e os dois recuperam
-embeddings pela mesma instância, em 16 GB de memória unificada.
-As repetições extras do comercial foram adiadas para depois do término das
-duas primeiras, de modo que o modelo local termine sem concorrência. Isso
-muda o relógio, não o resultado: temperatura zero, mesmos prompts, mesma
-base e mesmas sementes.
+As duas primeiras começaram juntas, em 16/10/2026. As repetições 2 e 3 do
+modelo comercial começaram enquanto a primeira do modelo local ainda rodava.
 
-A latência registrada por resposta fica no JSONL de cada execução. A tabela
-de custo e latência do artigo sai da primeira repetição de cada modelo, e a
-contenção precisa ser mencionada ali, porque a latência do Qwen na primeira
-repetição não representa o modelo rodando sozinho.
+Durante a execução eu suspeitei que os processos estivessem disputando o
+servidor Ollama e cheguei a adiar as repetições extras por causa disso. A
+suspeita era falsa, e fica registrada aqui porque explica a ordem em que os
+arquivos foram criados. A medição desmentiu a hipótese: a soma das latências
+registradas por resposta cobre 100% do tempo decorrido da execução local, ou
+seja, não há tempo perdido fora da geração. O Ollama manteve os dois modelos
+residentes ao mesmo tempo, com uma carga do modelo de geração e duas do
+modelo de embeddings em toda a execução. A latência média por resposta ficou
+em 12,4 s, igual à do piloto, e as primeiras 30 respostas, produzidas
+enquanto a execução comercial rodava em paralelo, foram em média mais
+rápidas que as últimas 30.
+
+A lição para a seção de resultados: a latência por resposta vem do campo
+gravado em cada linha do JSONL, não de divisão de tempo de parede, e não
+precisa de ressalva sobre concorrência.
 
 ## Análise
 
