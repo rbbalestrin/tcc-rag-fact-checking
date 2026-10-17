@@ -200,7 +200,7 @@ Cada modelo é avaliado em três condições sobre o mesmo conjunto de teste:
     \item \textbf{Com evidência irrelevante:} o modelo recebe a alegação, seus metadados e $k$ checagens sorteadas ao acaso da base, sem relação com a alegação.
 \end{itemize}
 
-O \textit{prompt} é idêntico nas três condições, exceto pelo bloco de evidências, que está presente na primeira e na terceira e ausente na segunda. Ele inclui a data e o autor da alegação, porque essas informações chegam junto com a alegação no uso real e resolvem parte das lacunas do texto literal. Não inclui a agência nem a URL, porque essas informações só existem depois da checagem e revelariam que uma checagem existe. A saída é um veredito em uma das duas classes, precedido de uma análise curta, em formato estruturado.
+O \textit{prompt} é idêntico nas três condições, exceto pelo conteúdo do bloco de evidências. Na condição sem RAG o bloco não é removido: ele é preenchido com a frase que informa que nenhuma evidência foi fornecida, para que a diferença entre as condições não inclua também uma mudança na estrutura do texto. Ele inclui a data e o autor da alegação, porque essas informações chegam junto com a alegação no uso real e resolvem parte das lacunas do texto literal. Não inclui a agência nem a URL, porque essas informações só existem depois da checagem e revelariam que uma checagem existe. A saída é um veredito em uma das duas classes, precedido de uma análise curta, em formato estruturado.
 
 São avaliados dois modelos, escolhidos pelo piloto descrito na Seção~\ref{sec:implementacao}. O local é o Qwen3.5 9B em quantização Q4\_K\_M, executado pelo Ollama com digest fixado. O comercial é o GPT-5.6 Luna, acessado pelo OpenRouter, com data de corte de conhecimento declarada em 16 de fevereiro de 2026. O corte do modelo local não é declarado pelo fornecedor, e a mesma data de 16 de fevereiro de 2026 é usada como limiar único do estrato de corte de conhecimento. O total é de seis condições.
 
@@ -231,17 +231,78 @@ A análise qualitativa classifica os erros da condição com RAG em quatro tipos
 \section{Implementação}
 \label{sec:implementacao}
 
-% Provisória. Será reescrita depois do piloto e da arquitetura definida.
+O protótipo é um pacote Python sem \textit{framework} de orquestração. A escolha segue um princípio declarado no início do trabalho: execução local sempre que possível, com serviços em nuvem apenas onde houver justificativa técnica, custo estimado e limite aprovado. O hardware disponível é um computador portátil com processador Apple M5 e 16 GB de memória unificada. Isso limita os modelos locais a versões quantizadas de até cerca de nove bilhões de parâmetros. Essa restrição define o que um pesquisador ou uma redação sem orçamento de infraestrutura consegue reproduzir, e por isso faz parte do que o trabalho mede.
 
-O protótipo é implementado em Python. A escolha da pilha segue um princípio: execução local sempre que possível, com serviços em nuvem apenas onde houver justificativa técnica e custo estimado e aprovado. O hardware disponível é um computador portátil com processador Apple M5 e 16 GB de memória unificada, o que limita os modelos locais a versões quantizadas de até cerca de 9 bilhões de parâmetros.
+\subsection{Escolha da pilha}
 
-Um piloto em setembro de 2026, com 20 alegações de 2026 e duas classes, fixou a pilha. O modelo local é o Qwen3.5 9B em quantização Q4\_K\_M, executado pelo Ollama: ocupa 5,4 GB e responde em cerca de 12 s com evidência. Modelos de 4 bilhões de parâmetros colapsaram em uma única classe e foram descartados. O modelo comercial é o GPT-5.6 Luna, acessado pelo OpenRouter, com custo de cerca de US\$ 0,30 por execução completa do experimento. Os \textit{embeddings} são do EmbeddingGemma, com 768 dimensões; a busca é exata, por cosseno, em memória, porque a base tem cerca de duas mil checagens e um teste de recuperação encontrou a checagem certa entre as três primeiras em 93\% dos casos. Um banco vetorial dedicado não se justifica nessa escala. No piloto, sem evidência os dois modelos ficaram no acaso; com três checagens anteriores recuperadas, acertaram 12 e 13 de 20; com evidência irrelevante, não melhoraram. Vinte itens não sustentam conclusão, mas sustentam o desenho.
+Um piloto executado em setembro de 2026, com 20 alegações de 2026 e as duas classes, fixou a pilha antes de qualquer execução do experimento. O modelo local é o Qwen3.5 9B em quantização Q4\_K\_M, servido pelo Ollama: ocupa 5,4 GB em memória e responde em cerca de 12 segundos quando recebe evidência. Modelos de quatro bilhões de parâmetros foram testados e descartados, porque colapsaram em uma única classe, respondendo "falso" para quase tudo. O modelo comercial é o GPT-5.6 Luna, acessado pelo OpenRouter, escolhido por duas razões: tem data de corte de conhecimento declarada, sem a qual o estrato de memorização não existe, e custa pouco o bastante para três repetições.
 
-O \textit{pipeline} tem quatro módulos: preparação do \textit{dataset} e da base, com validação de esquema e registro de proveniência; indexação, que gera e armazena os \textit{embeddings} das checagens da base; inferência, que monta o \textit{prompt} de cada condição, chama o modelo e grava a resposta bruta e o veredito extraído; e avaliação, que calcula as métricas e os estratos. Cada execução registra as versões de modelos, índice, \textit{prompt} e código, de modo que qualquer resultado do artigo possa ser regenerado a partir do repositório.
+Os \textit{embeddings} são do EmbeddingGemma, com 768 dimensões, servido pelo mesmo Ollama. A busca é exata, por cosseno, com as matrizes em memória. Um banco vetorial dedicado não se justifica nessa escala: a base tem pouco mais de duas mil checagens, e um teste de recuperação encontrou a checagem correta entre as três primeiras em 93\% dos casos. Trocar busca exata por busca aproximada só introduziria uma fonte de erro a mais, sem ganho de tempo perceptível.
 
-A demonstração para a banca aceita dois modos de entrada. No modo de alegação direta, o usuário fornece uma alegação e vê as checagens recuperadas, o \textit{prompt} montado e o veredito, o que reproduz o experimento item a item. No modo de texto de entrada, o usuário fornece um texto livre, o mesmo modelo extrai as alegações verificáveis e cada uma segue o fluxo anterior. A interface informa que a extração não foi avaliada pelo experimento.
+No piloto, sem evidência os dois modelos ficaram no nível do acaso. Com três checagens anteriores recuperadas, acertaram 12 e 13 de 20. Com evidência irrelevante, não melhoraram. Vinte itens não sustentam conclusão alguma, mas sustentam a decisão de levar o desenho das três condições para o conjunto completo.
 
-O código-fonte, o \textit{dataset}, a base e os registros de execução ficam no repositório institucional da URI Erechim, em \url{https://www.forge.uricer.edu.br/neilor/tcc-103440-renan}, com espelho em GitHub. \pendente{Definir, com a orientação, quais artefatos ficam abertos na entrega: a base reúne textos de checagens de três agências e o trabalho não os redistribui (WF-013).}
+\subsection{Preparação dos dados}
+
+Dois programas montam o \textit{dataset}. O primeiro consulta a Google Fact Check Tools API, aplica a tabela de harmonização de rótulos, resolve a data do item e grava um registro por linha em formato JSONL, com dezesseis campos. O segundo recebe a planilha de revisão manual, aplica as exclusões, sorteia as partições com semente fixa e grava a partição dentro do próprio registro, de onde ela não sai mais. Separar as duas etapas importa. A primeira é determinística e pode ser repetida a qualquer momento. A segunda consome um julgamento humano, que precisa ficar registrado.
+
+O corpo das checagens, que a API não entrega, vem de um coletor que lê as páginas das agências. Ele se identifica no \textit{User-Agent}, respeita o \texttt{robots.txt}, limita a taxa de requisições e guarda a página bruta antes de extrair o texto, de modo que uma mudança no extrator não obrigue a coletar tudo de novo. UOL Confere e AFP Checamos bloqueiam acesso automatizado e ficaram de fora da base.
+
+A divisão entre o que entra e o que não entra no repositório segue a decisão de não redistribuir os textos das agências. Os itens de avaliação, os metadados da base, a planilha de revisão e os programas ficam versionados. O corpo das checagens fica fora. As execuções ficam versionadas, porque contêm apenas a alegação, trechos curtos de evidência e as respostas dos modelos.
+
+\subsection{Indexação e recuperação}
+
+A indexação gera um vetor por checagem da base, a partir da concatenação da alegação checada com o corpo do texto. O EmbeddingGemma distingue documento de consulta por um prefixo de tarefa, e os dois caminhos usam o prefixo correspondente. O programa normaliza os vetores uma vez e os guarda em disco junto com a lista de URLs que os originou. Numa execução seguinte, o programa só reconstrói o índice se essa lista mudar. Assim ele não reindexa duas mil checagens a cada rodada, e um índice desatualizado nunca é reaproveitado em silêncio.
+
+A recuperação aplica o filtro temporal antes da similaridade, não depois. Para cada item, o programa monta a lista de candidatos elegíveis, que são as checagens com data anterior à data do item e com URL diferente da checagem de referência, e só então calcula o cosseno contra esses candidatos. A ordem importa. Filtrar depois de ordenar deixaria o número de evidências recuperadas variável entre itens, porque um item recente descartaria menos candidatos que um item antigo. Com o filtro antes, todo item recebe exatamente $k$ checagens.
+
+A condição de controle sorteia $k$ checagens da mesma lista de candidatos elegíveis, com um gerador de números pseudoaleatórios de semente fixa. O sorteio é consumido para todo item, inclusive quando as condições daquele item já foram executadas antes. Sem esse cuidado, retomar uma execução interrompida mudaria a sequência sorteada e o controle deixaria de ser reproduzível.
+
+\subsection{Inferência e registro}
+
+O \textit{prompt} é um modelo de texto com quatro lacunas: alegação, autor, data e bloco de evidências. As três condições usam o mesmo modelo de texto. Na condição com RAG o bloco traz as $k$ checagens recuperadas, cada uma com agência, data, veredito original, alegação checada, título e os primeiros 1.500 caracteres do texto. Na condição de controle o bloco traz as $k$ checagens sorteadas, no mesmo formato. Na condição sem RAG o bloco é substituído pela frase que informa que nenhuma evidência foi fornecida. Manter a frase, em vez de remover a seção inteira, evita que a diferença entre as condições inclua também uma mudança na estrutura do \textit{prompt}.
+
+A saída é um objeto com dois campos, uma análise curta e o veredito, e a análise vem antes do veredito para que o modelo escreva o raciocínio antes de se comprometer. Os dois modelos recebem a exigência de JSON por caminhos diferentes, e essa assimetria precisa ser declarada. O Ollama aceita um esquema que restringe o veredito às duas classes. O OpenRouter aceita apenas a exigência genérica de um objeto JSON. Na prática, nenhuma das seis execuções de calibração produziu resposta inválida, mas a garantia é mais forte do lado local.
+
+Cada chamada grava uma linha com o identificador do item, a condição, o rótulo de referência, o veredito extraído, o acerto, os metadados de estrato, as evidências usadas com suas similaridades, os tokens de entrada e saída, a latência, o custo, a resposta íntegra e o \textit{prompt} exato que foi enviado. Guardar o \textit{prompt} e a resposta sem truncar custa espaço e resolve um problema real. Sem eles, uma dúvida sobre um item exigiria chamar o modelo de novo, o que no caso comercial nem sempre devolve a mesma coisa.
+
+A execução é retomável. Ao reiniciar, o programa lê o que já foi feito e continua do ponto em que parou. A retomada compara cada parâmetro com o que ficou registrado na primeira vez e aborta se algum divergir. Isso impede o caso mais traiçoeiro de todos, o de completar uma execução metade com um \textit{prompt} e metade com outro sem que nada no arquivo final denuncie a mistura. O programa repete até quatro vezes uma chamada que falha no modelo comercial, com espera crescente, e grava a falha persistente como resposta inválida em vez de interromper a execução.
+
+\subsection{Reprodutibilidade e congelamento}
+
+A Tabela~\ref{tab:congelado} reúne a configuração fixada antes do conjunto de teste. Ela foi escrita depois da calibração e antes de qualquer execução sobre o teste, e qualquer alteração nela exigiria reiniciar o experimento com o motivo registrado.
+
+\begin{table}[ht]
+\centering
+\caption{Configuração congelada antes da execução do conjunto de teste.}
+\label{tab:congelado}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Parâmetro} & \textbf{Valor} \\
+\midrule
+\textit{Prompt} & versão 1, fixada por soma de verificação \\
+Condições & com RAG, sem RAG, evidência sorteada \\
+$k$ (checagens por \textit{prompt}) & 3 \\
+Texto por checagem & até 1.500 caracteres \\
+Temperatura & 0 \\
+Limite de geração & 400 tokens \\
+Repetições & 3 no modelo comercial, 1 no local \\
+Modelo local & Qwen3.5 9B Q4\_K\_M, \textit{digest} fixado \\
+Modelo comercial & GPT-5.6 Luna, corte em 16/02/2026 \\
+\textit{Embeddings} & EmbeddingGemma, busca exata por cosseno \\
+Base de recuperação & 2.105 checagens anteriores a 1º/07/2025 \\
+Partição de teste & 125 falso e 125 enganoso, semente 2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O congelamento não vale por declaração. As somas de verificação do executor e do \textit{prompt}, e os \textit{digests} dos dois modelos locais, foram conferidos contra os valores registrados imediatamente antes de disparar o conjunto de teste. Cada execução grava também a versão do Ollama, o \textit{commit} do repositório e a semente usada, de modo que qualquer número do artigo possa ser rastreado até o estado exato do código que o produziu.
+
+Duas coisas ficam de fora do congelamento, por escolha. A primeira é a análise, que segue o protocolo definido antes mas cujo texto é escrito depois de ver os números. A segunda é o modelo comercial, que não tem \textit{digest} nem garantia de permanência: o que fica registrado é o identificador, a data da execução e os tokens de cada chamada. Se o fornecedor atualizar o modelo, o experimento deixa de ser reproduzível do lado comercial, e isso é uma limitação da comparação, não um defeito do protocolo.
+
+\subsection{Demonstração}
+
+A demonstração reutiliza os mesmos módulos do experimento e aceita dois modos de entrada. No modo de alegação direta, o usuário fornece uma alegação e vê as checagens recuperadas com suas similaridades, o \textit{prompt} montado e o veredito com a análise. Esse modo reproduz o experimento item a item e deixa visível onde cada decisão foi tomada. No modo de texto livre, o usuário fornece um texto qualquer, o mesmo modelo extrai as alegações verificáveis e cada uma segue o fluxo anterior. A interface informa que a extração não foi avaliada pelo experimento, porque exibir sem essa ressalva sugeriria uma garantia que o trabalho não mediu.
 
 \section{Resultados e Discussão}
 \label{sec:resultados}
