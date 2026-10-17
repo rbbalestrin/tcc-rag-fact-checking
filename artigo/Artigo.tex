@@ -123,6 +123,26 @@ Trabalhos recentes aplicam LLMs e RAG à checagem de fatos. O RAGAR, apresentado
 
 Avaliar RAG exige, ainda, controlar o que a literatura chama de vazamento. \cite{schlichtkrull:23} construíram o AVeriTeC restringindo a evidência a documentos publicados antes da alegação, porque evidência posterior costuma ser a própria checagem. \cite{pikuliak:23} formalizam a recuperação de checagens anteriores como tarefa própria, mostrando que a mesma narrativa reaparece com outra redação e que \textit{embeddings} multilíngues a recuperam com eficácia. Esses dois trabalhos fundamentam, respectivamente, o corte temporal e o estrato de checagem anterior relacionada adotados na metodologia.
 
+\subsection{Representações vetoriais e recuperação densa}
+
+O módulo de recuperação decide o que o modelo vê, e por isso merece ser descrito antes do experimento que o avalia. A recuperação léxica clássica, baseada em sobreposição de termos, pontua um documento pelas palavras que ele compartilha com a consulta. Isso funciona quando a alegação e a checagem usam o mesmo vocabulário e falha quando não usam. Em desinformação, não usar é a regra. A mesma narrativa reaparece com outros números, outro suposto autor e outra redação, e \cite{pikuliak:23} tratam a recuperação de checagens anteriores como uma tarefa própria por causa disso.
+
+A recuperação densa troca a contagem de termos por uma representação contínua. Um modelo codificador transforma cada texto num vetor de dimensão fixa, treinado para que textos com sentido próximo fiquem próximos no espaço vetorial, e a proximidade é medida por cosseno entre os vetores normalizados. Duas formulações da mesma alegação, sem nenhuma palavra em comum além das vazias, podem ficar vizinhas. É esse comportamento que a arquitetura de \cite{lewis:20} explora ao consultar uma memória externa em tempo de inferência, em vez de depender apenas do que ficou nos pesos do modelo.
+
+Três escolhas de projeto aparecem em qualquer sistema desse tipo e reaparecem na Seção~\ref{sec:implementacao}. A primeira é o que vira um vetor. Documentos longos costumam ser cortados em trechos, porque um vetor único para um texto de várias páginas mistura assuntos e perde o que importa. A segunda é quantos documentos devolver. Devolver poucos arrisca deixar a evidência certa de fora; devolver muitos enche o contexto do modelo de ruído e empurra o texto relevante para longe da pergunta. A terceira é como buscar. A busca exata compara a consulta com todos os vetores da base e sempre devolve os vizinhos corretos, com custo proporcional ao tamanho da base. A busca aproximada troca uma fração da precisão por velocidade, e só compensa quando a base é grande o bastante para que a comparação exata pese.
+
+Alguns codificadores tratam consulta e documento de forma assimétrica, com prefixos diferentes para cada papel, porque uma pergunta curta e um texto longo não são o mesmo tipo de objeto mesmo quando falam da mesma coisa. Ignorar essa distinção degrada a recuperação de forma silenciosa, sem erro visível em lugar nenhum.
+
+\subsection{Métricas de avaliação sob desequilíbrio de classes}
+
+A acurácia, sozinha, engana quando as classes não têm o mesmo tamanho. Num conjunto com 85\% de itens de uma classe, um sistema que responde sempre essa classe acerta 85\% sem ter aprendido nada. Por isso a avaliação aqui parte de um \textit{baseline} explícito de classe majoritária, contra o qual qualquer número só significa alguma coisa se ficar acima.
+
+As métricas por classe separam dois erros que a acurácia funde. A precisão de uma classe é a fração de acertos entre os itens que o sistema atribuiu a ela, e responde quanto se pode confiar quando ele diz aquilo. A revocação é a fração de acertos entre os itens que de fato pertencem a ela, e responde quanto ele deixa escapar. O \textit{F1-score} combina as duas pela média harmônica, que pune o desequilíbrio entre elas: um sistema com precisão alta e revocação baixa não consegue esconder a segunda atrás da primeira. O \textit{F1-score} macro, média simples dos \textit{F1} de cada classe, dá o mesmo peso às duas e revela o colapso numa única resposta, que a acurácia esconderia. A matriz de confusão mostra a direção do erro, que em checagem de fatos tem significado próprio: confundir invenção com distorção não é o mesmo erro que confundir distorção com invenção.
+
+Comparar duas condições sobre os mesmos itens é um problema de amostras pareadas, não independentes. O teste de McNemar foi feito para esse caso. Ele olha só os itens em que as duas condições discordaram e pergunta se a discordância pende para um lado mais do que o acaso explicaria. Itens que as duas acertam ou erram juntos não carregam informação sobre a diferença e ficam de fora da conta. Para a incerteza de uma estimativa isolada, como a acurácia de uma condição, o \textit{bootstrap} reamostra os itens com reposição e usa a dispersão das reamostras como intervalo, sem supor nenhuma distribuição.
+
+Nada disso resolve a pergunta de onde um ganho vem, e é por isso que a metodologia acrescenta estratos e um controle negativo. Métrica agregada mede quanto; estrato e controle indicam por quê.
+
 \section{Trabalhos Relacionados}
 \label{sec:relacionados}
 
