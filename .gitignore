@@ -9,3 +9,4 @@ piloto/dados/
 .venv/
 __pycache__/
 *.pyc
+experimento/erros_*.csv
