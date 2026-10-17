@@ -1,6 +1,6 @@
-% Artigo do TCC. Versão 0.1: resumo, introdução, fundamentação, trabalhos
-% relacionados (rascunho), metodologia e implementação (provisória).
-% Seções 6 e 7 ficam marcadas para depois do experimento.
+% Artigo do TCC. Resumo, introdução, fundamentação, trabalhos relacionados,
+% metodologia com ameaças à validade e implementação estão escritos.
+% Resultados e conclusão ficam marcados para depois do experimento.
 
 \documentclass[12pt]{article}
 
@@ -28,6 +28,8 @@
 \usepackage{listings}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
 
 % previne hifenização
 \tolerance=1
@@ -270,6 +272,44 @@ O resultado vale para dois modelos num hardware. Um modelo local de nove bilhõe
 \label{sec:implementacao}
 
 O protótipo é um pacote Python sem \textit{framework} de orquestração. A escolha segue um princípio declarado no início do trabalho: execução local sempre que possível, com serviços em nuvem apenas onde houver justificativa técnica, custo estimado e limite aprovado. O hardware disponível é um computador portátil com processador Apple M5 e 16 GB de memória unificada. Isso limita os modelos locais a versões quantizadas de até cerca de nove bilhões de parâmetros. Essa restrição define o que um pesquisador ou uma redação sem orçamento de infraestrutura consegue reproduzir, e por isso faz parte do que o trabalho mede.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  caixa/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner xsep=2mm},
+  dado/.style={caixa, fill=black!5},
+  cond/.style={caixa, minimum width=32mm, minimum height=7mm},
+  seta/.style={-{Latex[length=2mm]}}
+]
+\node[dado]  (item)   at (0,0)      {Item de avaliação\\[-1pt]\footnotesize alegação, autor, data};
+\node[dado]  (base)   at (0,-3.2)   {Base de checagens\\[-1pt]\footnotesize 2.105 textos};
+\node[caixa] (filtro) at (4.1,-3.2) {Filtro temporal\\[-1pt]\footnotesize só o que é anterior ao item};
+\node[caixa] (rec)    at (8.3,-3.2) {Recuperação densa\\[-1pt]\footnotesize cosseno exato, $k=3$};
+
+\node[cond] (c1) at (4.9,1.25)  {Com RAG};
+\node[cond] (c2) at (4.9,0)     {Sem RAG};
+\node[cond] (c3) at (4.9,-1.25) {Evidência sorteada};
+
+\node[caixa, minimum width=30mm] (llm) at (10.9,0) {LLM\\[-1pt]\footnotesize temperatura 0, JSON};
+\node[dado]  (ver) at (14.8,0) {Veredito\\[-1pt]\footnotesize falso ou enganoso};
+
+\draw[seta] (base) -- (filtro);
+\draw[seta] (filtro) -- (rec);
+\draw[seta] (rec.north) |- (c1.east);
+\draw[seta] (rec.north) |- (c3.east);
+\draw[seta] (item.east) -- (c1.west);
+\draw[seta] (item.east) -- (c2.west);
+\draw[seta] (item.east) -- (c3.west);
+\draw[seta] (c1.east) -- (llm.north west);
+\draw[seta] (c2.east) -- (llm.west);
+\draw[seta] (c3.east) -- (llm.south west);
+\draw[seta] (llm) -- (ver);
+\end{tikzpicture}}
+\caption{Fluxo das três condições. O item de avaliação segue o mesmo caminho nas três, e o que muda é o conteúdo do bloco de evidências. O filtro temporal é aplicado antes da similaridade, para que toda condição com evidência receba exatamente $k$ checagens.}
+\label{fig:pipeline}
+\end{figure}
 
 \subsection{Escolha da pilha}
 
