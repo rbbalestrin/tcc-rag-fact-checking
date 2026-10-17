@@ -248,6 +248,24 @@ Para cada condição, são calculados \textit{precision}, \textit{recall} e \tex
 
 A análise qualitativa classifica os erros da condição com RAG em quatro tipos: nenhuma checagem relevante na base, checagem relevante recuperada mas ignorada, checagem relevante recuperada e mal interpretada, e veredito de referência discutível. Essa classificação é feita manualmente sobre uma amostra dos erros e serve para indicar em qual módulo o \textit{pipeline} falha.
 
+\subsection{Ameaças à validade}
+
+As limitações abaixo são do desenho, não dos resultados, e já se conhecem antes de abrir os números.
+
+O veredito de referência é editorial, não um fato observado. A fronteira entre invenção e distorção é um julgamento da agência, e agências diferentes podem rotular a mesma alegação de formas diferentes. Um erro do modelo contra essa referência pode ser um desacordo legítimo. A análise qualitativa reserva um tipo de erro exatamente para esse caso, e a métrica mede concordância com o julgamento das agências brasileiras, não acerto absoluto.
+
+A tarefa tem duas classes porque a terceira não existe no corpus. Agências publicam quase só desmentidos, e isso torna a tarefa mais fácil do que a checagem real, onde o verificador não sabe de antemão que a alegação é falsa de alguma maneira. O trabalho mede distinguir invenção de distorção, não decidir se algo é verdadeiro. Transportar os números para um cenário com alegações verdadeiras não é válido.
+
+A base de recuperação é pequena e parcial. São 2.105 checagens de três agências. UOL Confere e AFP Checamos bloqueiam coleta automatizada e ficaram de fora, e a Agência Lupa não aparece na API consultada. Um resultado fraco da condição com RAG pode significar que a recuperação não ajuda ou apenas que a base não cobre o assunto. O estrato de checagem anterior relacionada existe para separar as duas leituras, mas não as elimina.
+
+A anotação manual foi feita por um assistente de IA, não pelo autor nem por um segundo anotador humano, com critérios registrados e revisáveis. Não há medida de concordância entre anotadores. As duas marcas anotadas, conteúdo não textual e alegação composta, afetam quem entra no conjunto e como os erros são lidos, então essa escolha pesa sobre a composição do teste.
+
+O modelo comercial não é reproduzível. Ele não tem \textit{digest} nem garantia de permanência, e o fornecedor pode atualizá-lo sem aviso. O que fica registrado é o identificador, a data da execução e os tokens. Se o modelo mudar, a metade comercial do experimento não se repete, e os números passam a valer como registro de um momento.
+
+A data de corte de conhecimento é declarada, não verificada. O estrato de memorização usa 16 de fevereiro de 2026 como limiar para os dois modelos, e esse valor vem do fornecedor do modelo comercial. O modelo local não declara a sua, e aplicar o mesmo limiar aos dois é uma aproximação que o trabalho assume. Além disso, uma alegação posterior ao corte pode tratar de um fato anterior a ele, caso em que a memorização continua possível.
+
+O resultado vale para dois modelos num hardware. Um modelo local de nove bilhões de parâmetros quantizado em quatro \textit{bits} não representa modelos abertos maiores, e um único modelo comercial não representa a categoria. A comparação é entre essas duas escolhas concretas, sob a restrição de 16 GB de memória, e não entre categorias inteiras de modelo.
+
 \section{Implementação}
 \label{sec:implementacao}
 
