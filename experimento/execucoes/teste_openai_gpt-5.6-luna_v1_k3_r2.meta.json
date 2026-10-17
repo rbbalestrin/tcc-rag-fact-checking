@@ -1,0 +1,25 @@
+{
+ "id": "teste_openai_gpt-5.6-luna_v1_k3_r2",
+ "inicio": "2026-10-16T22:45:02",
+ "modelo": "openai/gpt-5.6-luna",
+ "particao": "teste",
+ "condicoes": [
+  "com_rag",
+  "sem_rag",
+  "irrelevante"
+ ],
+ "k": 3,
+ "maxch": 1500,
+ "prompt": "v1",
+ "rep": 2,
+ "prompt_sha256": "dd6c28d50391d025c4446c90f26f5eb96e2ce009550d46855d813c01c851c496",
+ "digest_modelo": null,
+ "digest_embedding": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+ "n_itens": 250,
+ "n_base": 2105,
+ "commit": "b088708",
+ "ollama": "ollama version is 0.34.2",
+ "embedding": "embeddinggemma:latest",
+ "runner_sha256": "90b8cd95fbb09401eb557ca1f9a025e567214cee26aeb290802fde56ab313314",
+ "semente_irrelevante": 1002
+}

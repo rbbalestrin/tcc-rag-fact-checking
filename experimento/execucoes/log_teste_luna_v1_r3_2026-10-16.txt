@@ -1,0 +1,27 @@
+execução teste_openai_gpt-5.6-luna_v1_k3_r3: 250 itens, 3 condições, 0 já feitas
+10/250 custo acumulado US$ 0.008
+20/250 custo acumulado US$ 0.016
+30/250 custo acumulado US$ 0.024
+40/250 custo acumulado US$ 0.034
+50/250 custo acumulado US$ 0.046
+60/250 custo acumulado US$ 0.058
+70/250 custo acumulado US$ 0.069
+80/250 custo acumulado US$ 0.081
+90/250 custo acumulado US$ 0.093
+100/250 custo acumulado US$ 0.104
+110/250 custo acumulado US$ 0.116
+120/250 custo acumulado US$ 0.128
+130/250 custo acumulado US$ 0.140
+140/250 custo acumulado US$ 0.152
+150/250 custo acumulado US$ 0.164
+160/250 custo acumulado US$ 0.175
+170/250 custo acumulado US$ 0.187
+180/250 custo acumulado US$ 0.198
+190/250 custo acumulado US$ 0.209
+200/250 custo acumulado US$ 0.220
+210/250 custo acumulado US$ 0.228
+220/250 custo acumulado US$ 0.237
+230/250 custo acumulado US$ 0.245
+240/250 custo acumulado US$ 0.253
+250/250 custo acumulado US$ 0.261
+fim
