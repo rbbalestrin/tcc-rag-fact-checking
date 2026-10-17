@@ -1,1 +1,21 @@
-% gerado por experimento/tabelas.py apos as execucoes
+\begin{table}[ht]
+\centering
+\caption{Desempenho por modelo e condição no conjunto de teste (250 alegações). O F1 por classe e os intervalos de 95\%, estes por \textit{bootstrap} de itens com 2.000 reamostras, vêm da primeira repetição. O símbolo $\pm$ indica o desvio entre repetições.}
+\label{tab:resultados}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Modelo & Condição & Acurácia & IC 95\% & F1 falso & F1 enganoso & F1 macro \\
+\midrule
+Qwen3.5 9B & Com RAG & 0.584 & [0.524; 0.644] & 0.690 & 0.366 & 0.528 \\
+ & Sem RAG & 0.512 & [0.452; 0.572] & 0.667 & 0.090 & 0.378 \\
+ & Evidência irrelevante & 0.516 & [0.452; 0.576] & 0.670 & 0.090 & 0.380 \\
+\midrule
+GPT-5.6 Luna & Com RAG & 0.572 $\pm$ 0.003 & [0.516; 0.636] & 0.619 & 0.523 & 0.566 $\pm$ 0.004 \\
+ & Sem RAG & 0.567 $\pm$ 0.004 & [0.504; 0.624] & 0.673 & 0.347 & 0.516 $\pm$ 0.008 \\
+ & Evidência irrelevante & 0.620 $\pm$ 0.006 & [0.564; 0.684] & 0.680 & 0.544 & 0.607 $\pm$ 0.006 \\
+\midrule
+\multicolumn{7}{l}{\textit{Baseline} ``sempre falso'' neste conjunto: 0.500.} \\
+\bottomrule
+\end{tabular}
+\end{table}

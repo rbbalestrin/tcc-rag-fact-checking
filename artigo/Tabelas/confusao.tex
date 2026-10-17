@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\caption{Matriz de confusão por modelo e condição, primeira repetição. Cada célula conta itens cujo rótulo de referência é o da linha e cujo veredito é o da coluna.}
+\label{tab:confusao}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+\multicolumn{2}{l}{} & \multicolumn{2}{c}{Referência falso} & \multicolumn{2}{c}{Referência enganoso} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+Modelo & Condição & falso & enganoso & falso & enganoso \\
+\midrule
+Qwen3.5 9B & Com RAG & 116 & 9 & 95 & 30 \\
+ & Sem RAG & 122 & 3 & 119 & 6 \\
+ & Evidência irrelevante & 123 & 2 & 119 & 6 \\
+\midrule
+GPT-5.6 Luna & Com RAG & 86 & 39 & 67 & 58 \\
+ & Sem RAG & 112 & 13 & 96 & 29 \\
+ & Evidência irrelevante & 100 & 25 & 69 & 56 \\
+\bottomrule
+\end{tabular}
+\end{table}

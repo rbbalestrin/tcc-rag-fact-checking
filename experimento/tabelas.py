@@ -40,11 +40,11 @@ def num(media, desvio, n_reps):
 def tabela_resultados(por_modelo):
     L = ["\\begin{table}[ht]", "\\centering",
          "\\caption{Desempenho por modelo e condição no conjunto de teste (250 alegações). "
-         "Intervalos de 95\\% por \\textit{bootstrap} de itens na primeira repetição; "
-         "$\\pm$ indica desvio entre repetições.}",
+         "O F1 por classe e os intervalos de 95\\%, estes por \\textit{bootstrap} de itens com "
+         "2.000 reamostras, vêm da primeira repetição. O símbolo $\\pm$ indica o desvio entre repetições.}",
          "\\label{tab:resultados}", "\\small",
-         "\\begin{tabular}{llrrrrr}", "\\hline",
-         "Modelo & Condição & Acurácia & IC 95\\% & F1 falso & F1 enganoso & F1 macro \\\\", "\\hline"]
+         "\\begin{tabular}{llrrrrr}", "\\toprule",
+         "Modelo & Condição & Acurácia & IC 95\\% & F1 falso & F1 enganoso & F1 macro \\\\", "\\midrule"]
     for modelo, conds in por_modelo.items():
         condicoes = sorted({c for c, _ in conds}, key=lambda c: list(NOME_COND).index(c))
         for i, c in enumerate(condicoes):
@@ -55,19 +55,22 @@ def tabela_resultados(por_modelo):
             L.append(f"{nome_mod} & {NOME_COND[c]} & {num(acc_m, acc_d, len(reps))} & "
                      f"[{ic[0][0]:.3f}; {ic[0][1]:.3f}] & {m1['falso']['f1']:.3f} & "
                      f"{m1['enganoso']['f1']:.3f} & {num(f1_m, f1_d, len(reps))} \\\\")
-        L.append("\\hline")
+        L.append("\\midrule")
     todos = next(iter(next(iter(por_modelo.values())).values()))
     maj = sum(r["rotulo"] == "falso" for r in todos) / len(todos)
-    L += [f"\\multicolumn{{7}}{{l}}{{\\textit{{Baseline}} ``sempre falso'' neste conjunto: {maj:.3f}.}} \\\\",
-          "\\end{tabular}", "\\end{table}", ""]
+    if L[-1] == "\\midrule":
+        L.pop()
+    L += ["\\midrule",
+          f"\\multicolumn{{7}}{{l}}{{\\textit{{Baseline}} ``sempre falso'' neste conjunto: {maj:.3f}.}} \\\\",
+          "\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
     return "\n".join(L)
 
 
 def tabela_estratos(por_modelo):
     L = ["\\begin{table}[ht]", "\\centering",
          "\\caption{Acurácia por estrato, primeira repetição de cada condição.}",
-         "\\label{tab:estratos}", "\\small", "\\begin{tabular}{llrrr}", "\\hline",
-         "Modelo & Estrato & $n$ & Com RAG & Sem RAG \\\\", "\\hline"]
+         "\\label{tab:estratos}", "\\small", "\\begin{tabular}{llrrrr}", "\\toprule",
+         "Modelo & Estrato & $n$ & Com RAG & Sem RAG & Evid. sorteada \\\\", "\\midrule"]
     filtros = [
         ("Publicada após o corte de conhecimento", lambda r: r["data_item"] >= A.CORTE_CONHECIMENTO),
         ("Publicada antes do corte", lambda r: r["data_item"] < A.CORTE_CONHECIMENTO),
@@ -79,12 +82,36 @@ def tabela_estratos(por_modelo):
     for modelo, conds in por_modelo.items():
         for i, (nome, fn) in enumerate(filtros):
             cel = []
-            for c in ("com_rag", "sem_rag"):
+            for c in ("com_rag", "sem_rag", "irrelevante"):
                 rs = [r for r in conds.get((c, 1), []) if fn(r)]
                 cel.append(f"{A.metricas(rs)['acuracia']:.3f}" if rs else "--")
             n = len([r for r in conds.get(("com_rag", 1), []) if fn(r)])
             L.append(f"{NOME_MOD.get(modelo, modelo) if i == 0 else ''} & {nome} & {n} & " + " & ".join(cel) + " \\\\")
-        L.append("\\hline")
+        L.append("\\midrule")
+    if L[-1] == "\\midrule":
+        L[-1] = "\\bottomrule"
+    L += ["\\end{tabular}", "\\end{table}", ""]
+    return "\n".join(L)
+
+
+def tabela_confusao(por_modelo):
+    L = ["\\begin{table}[ht]", "\\centering",
+         "\\caption{Matriz de confusão por modelo e condição, primeira repetição. "
+         "Cada célula conta itens cujo rótulo de referência é o da linha e cujo veredito é o da coluna.}",
+         "\\label{tab:confusao}", "\\small", "\\begin{tabular}{llrrrr}", "\\toprule",
+         "\\multicolumn{2}{l}{} & \\multicolumn{2}{c}{Referência falso} & \\multicolumn{2}{c}{Referência enganoso} \\\\",
+         "\\cmidrule(lr){3-4} \\cmidrule(lr){5-6}",
+         "Modelo & Condição & falso & enganoso & falso & enganoso \\\\", "\\midrule"]
+    for modelo, conds in por_modelo.items():
+        condicoes = sorted({c for c, _ in conds}, key=lambda c: list(NOME_COND).index(c))
+        for i, c in enumerate(condicoes):
+            m = A.metricas(conds[(c, 1)])["confusao"]
+            nome = NOME_MOD.get(modelo, modelo) if i == 0 else ""
+            L.append(f"{nome} & {NOME_COND[c]} & {m['falso->falso']} & {m['falso->enganoso']} & "
+                     f"{m['enganoso->falso']} & {m['enganoso->enganoso']} \\\\")
+        L.append("\\midrule")
+    if L[-1] == "\\midrule":
+        L[-1] = "\\bottomrule"
     L += ["\\end{tabular}", "\\end{table}", ""]
     return "\n".join(L)
 
@@ -92,14 +119,14 @@ def tabela_estratos(por_modelo):
 def tabela_custo(por_modelo):
     L = ["\\begin{table}[ht]", "\\centering",
          "\\caption{Custo e latência por execução completa do conjunto de teste.}",
-         "\\label{tab:custo}", "\\small", "\\begin{tabular}{lrrr}", "\\hline",
-         "Modelo & Respostas & Latência média & Custo \\\\", "\\hline"]
+         "\\label{tab:custo}", "\\small", "\\begin{tabular}{lrrr}", "\\toprule",
+         "Modelo & Respostas & Latência média & Custo \\\\", "\\midrule"]
     for modelo, conds in por_modelo.items():
         rs = [r for (c, rep), v in conds.items() if rep == 1 for r in v]
         custo = sum(r["custo_usd"] or 0 for r in rs)
         custo_txt = "local" if custo == 0 else f"US\\$ {custo:.2f}"
         L.append(f"{NOME_MOD.get(modelo, modelo)} & {len(rs)} & {np.mean([r['latencia_s'] for r in rs]):.1f} s & {custo_txt} \\\\")
-    L += ["\\hline", "\\end{tabular}", "\\end{table}", ""]
+    L += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
     return "\n".join(L)
 
 
@@ -118,7 +145,8 @@ if __name__ == "__main__":
     os.makedirs(SAIDA, exist_ok=True)
     for nome, conteudo in [("resultados", tabela_resultados(por_modelo)),
                            ("estratos", tabela_estratos(por_modelo)),
-                           ("custo", tabela_custo(por_modelo))]:
+                           ("custo", tabela_custo(por_modelo)),
+                           ("confusao", tabela_confusao(por_modelo))]:
         open(os.path.join(SAIDA, nome + ".tex"), "w").write(conteudo)
         print("escrito", os.path.join("artigo/Tabelas", nome + ".tex"))
     print("\nMcNemar (para o texto da seção):")

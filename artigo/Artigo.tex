@@ -378,6 +378,8 @@ O congelamento não vale por declaração. As somas de verificação do executor
 
 Duas coisas ficam de fora do congelamento, por escolha. A primeira é a análise, que segue o protocolo definido antes mas cujo texto é escrito depois de ver os números. A segunda é o modelo comercial, que não tem \textit{digest} nem garantia de permanência: o que fica registrado é o identificador, a data da execução e os tokens de cada chamada. Se o fornecedor atualizar o modelo, o experimento deixa de ser reproduzível do lado comercial, e isso é uma limitação da comparação, não um defeito do protocolo.
 
+O código-fonte, o \textit{dataset} de avaliação, os metadados da base e os registros das quatro execuções ficam no repositório institucional da URI Erechim, em \url{https://www.forge.uricer.edu.br/neilor/tcc-103440-renan}, com espelho em GitHub. As 3.000 respostas estão lá em formato JSONL, com o \textit{prompt} e a resposta íntegra de cada chamada, de modo que as tabelas da Seção~\ref{sec:resultados} possam ser recalculadas sem executar nenhum modelo. \pendente{Definir com a orientação quais artefatos ficam abertos na entrega, já que a base reúne textos de checagens de três agências e o trabalho não os redistribui.}
+
 \subsection{Demonstração}
 
 A demonstração reutiliza os mesmos módulos do experimento e aceita dois modos de entrada. No modo de alegação direta, o usuário fornece uma alegação e vê as checagens recuperadas com suas similaridades, o \textit{prompt} montado e o veredito com a análise. Esse modo reproduz o experimento item a item e deixa visível onde cada decisão foi tomada. No modo de texto livre, o usuário fornece um texto qualquer, o mesmo modelo extrai as alegações verificáveis e cada uma segue o fluxo anterior. A interface informa que a extração não foi avaliada pelo experimento, porque exibir sem essa ressalva sugeriria uma garantia que o trabalho não mediu.
@@ -385,36 +387,70 @@ A demonstração reutiliza os mesmos módulos do experimento e aceita dois modos
 \section{Resultados e Discussão}
 \label{sec:resultados}
 
+As quatro execuções do conjunto de teste produziram 3.000 respostas, uma para cada combinação de item, condição e repetição. Nenhuma foi inválida e nenhuma chamada falhou. As evidências recuperadas na condição com RAG são idênticas entre as quatro execuções, o que confirma que a recuperação é determinística e que qualquer diferença entre modelos vem do modelo.
+
 \subsection{Desempenho por condição}
 
-\pendente{Texto a escrever a partir da Tabela~\ref{tab:resultados}: leitura de cada condição nos dois modelos, comparação com o \textit{baseline} majoritário, resultado do teste de McNemar entre com RAG e as outras duas condições, e o que a condição de evidência sorteada indica sobre a origem de qualquer ganho.}
+A Tabela~\ref{tab:resultados} reúne o desempenho das três condições nos dois modelos. O primeiro fato a registrar é o tamanho dos números. O conjunto é estratificado meio a meio, então responder sempre "falso" acerta 50\%. A melhor condição de todo o experimento chega a 62,4\%, e a maioria fica entre 51\% e 58\%. Distinguir invenção de distorção, nas duas classes que as agências brasileiras de fato publicam, é uma tarefa difícil para os dois modelos.
 
 \input{Tabelas/resultados}
 
+O segundo fato é que os dois modelos respondem de maneiras opostas à recuperação. No modelo local, a condição com RAG supera as outras duas, e a diferença não é ruído. O teste de McNemar sobre os mesmos itens dá $p = 0{,}004$ contra a condição sem RAG, com 27 itens que só a primeira acerta contra 9 no sentido inverso, e $p = 0{,}012$ contra a condição de evidência sorteada. Mais importante, as condições sem RAG e com evidência sorteada ficam empatadas, em 51,2\% e 51,6\%. Para o Qwen3.5 9B, portanto, receber contexto não basta. O ganho vem de a evidência ser relevante, que é exatamente o que a hipótese original deste trabalho previa.
+
+No modelo comercial o quadro se inverte, e de um jeito que só o controle negativo revela. A condição com RAG não se distingue da condição sem RAG, com $p = 0{,}80$ e 32 contra 29 itens discordantes, um empate. E a condição de evidência sorteada é a melhor das três, com 62,0\% de acurácia média contra 57,2\% da condição com RAG. A ordem se repete nas três repetições, com desvio de até 0,006, então não é variação entre chamadas. Qualquer vantagem que o GPT-5.6 Luna obtém ao receber um bloco de evidências não vem de a evidência tratar da alegação.
+
+A matriz de confusão da Tabela~\ref{tab:confusao} explica o mecanismo e desinfla as duas leituras otimistas. Sem evidência, os dois modelos quase sempre respondem "falso": o Qwen o faz em 241 dos 250 itens e o Luna em 208. A revocação da classe enganoso desaba para 0,048 e 0,232, e o \textit{F1-score} dessa classe no modelo local chega a 0,090, que é o colapso numa única resposta que o \textit{F1} macro foi escolhido para expor. Receber um bloco de evidências empurra os dois para longe desse canto. No Qwen, só a evidência relevante faz isso, e as predições de "falso" caem para 211. No Luna, qualquer bloco faz, e elas caem para 153 com evidência relevante e 169 com evidência sorteada. Uma parte do ganho medido, nos dois modelos, é deslocamento do limiar de decisão, não leitura da evidência.
+
+\input{Tabelas/confusao}
+
 \subsection{Resultados por estrato}
 
-\pendente{Texto a escrever a partir da Tabela~\ref{tab:estratos}: efeito da data de corte de conhecimento, efeito da existência de checagem anterior relacionada e efeito da alegação composta.}
+A Tabela~\ref{tab:estratos} separa os itens pelos três cortes definidos na metodologia.
 
 \input{Tabelas/estratos}
 
+O estrato de checagem anterior relacionada é o mais informativo. Nos 34 itens cuja alegação tem uma checagem anterior próxima na base, o modelo local sobe de 52,9\% sem RAG para 67,6\% com RAG, o maior salto de todo o experimento. O comercial sobe de 61,8\% para 73,5\%, mas alcança os mesmos 73,5\% com evidência sorteada, o que mantém a leitura da subseção anterior. O achado prático é que a recuperação de checagens anteriores vale mais quando a narrativa já circulou e já foi checada, que é precisamente o caso em que um verificador humano também procura o histórico primeiro.
+
+O estrato da data de corte de conhecimento não sustenta a hipótese de memorização na forma esperada. No modelo local, o ganho do RAG aparece nos dois lados do corte, e é maior nos itens anteriores a ele, com 9,7 pontos, do que nos posteriores, com 4,3. Se a recuperação servisse sobretudo para suprir fatos que o modelo não viu no treinamento, o efeito seria maior do outro lado. Duas explicações cabem, e os dados não as separam. O limiar de 16 de fevereiro de 2026 é declarado pelo fornecedor do modelo comercial e apenas assumido para o local, cuja data não é publicada. E uma alegação posterior ao corte pode tratar de um fato bem anterior, caso em que a memorização continua disponível.
+
+As 16 alegações compostas são o estrato mais fraco dos dois modelos no modelo local, com 43,8\% mesmo com RAG, contra 59,4\% das simples. São poucas para sustentar conclusão, mas a direção é coerente com a razão de tê-las marcado: um veredito único para dois fatos distintos é ambíguo também para quem responde.
+
 \subsection{Custo e latência}
 
-\pendente{Texto a escrever a partir da Tabela~\ref{tab:custo}, com a leitura prática da diferença entre executar localmente e pagar por chamada.}
+A Tabela~\ref{tab:custo} resume o preço de cada caminho.
 
 \input{Tabelas/custo}
 
+A diferença de latência é de uma ordem de grandeza, 16,7 segundos contra 1,7. O custo vai no sentido contrário: uma execução completa do modelo comercial sobre os 250 itens e as três condições custou US\$ 0,29, enquanto o modelo local não custa por chamada e roda num computador portátil comum. Em escala de experimento, US\$ 0,29 não é argumento para lado nenhum. A comparação que importa é outra. O modelo local entrega o maior ganho de recuperação deste trabalho, e o faz sem enviar as alegações para fora da máquina, o que em contexto jornalístico tem valor próprio.
+
 \subsection{Análise qualitativa dos erros}
 
-\pendente{Classificação manual de uma amostra dos erros da condição com RAG nos quatro tipos definidos na metodologia, com exemplos.}
+\pendente{Classificação manual de uma amostra dos erros da condição com RAG nos quatro tipos definidos na metodologia, com exemplos. A amostra é gerada por \texttt{experimento/erros.py} com semente fixa; a anotação ainda não foi feita.}
 
 \subsection{Discussão}
 
-\pendente{Confronto com as duas hipóteses concorrentes declaradas na introdução e retomada das ameaças à validade que os números tocarem.}
+As duas hipóteses declaradas na introdução foram postas à prova e o experimento não elegeu uma vencedora. Ele mostrou que a resposta depende do modelo.
+
+A primeira hipótese, de que uma base de checagens brasileiras melhora o veredito, se sustenta no modelo \textit{open-source} executado localmente. O ganho é estatisticamente distinguível, concentra-se onde faz sentido e desaparece quando a evidência deixa de ser relevante. A segunda hipótese, de que os modelos atuais já dispensam a recuperação, se sustenta no modelo comercial, onde a condição com RAG empata com a condição sem RAG.
+
+O controle negativo foi o que impediu uma conclusão errada. Sem ele, a leitura natural da Tabela~\ref{tab:resultados} seria que o RAG ajuda os dois modelos, já que a condição com RAG supera a condição sem RAG nos dois. A condição de evidência sorteada mostra que, no modelo comercial, o bloco de evidências funciona como um empurrão genérico contra o viés de responder "falso", e não como fonte de informação sobre a alegação. Esse é o resultado que justifica ter desenhado três condições em vez de duas, e vale como recomendação metodológica para quem avaliar RAG em checagem de fatos, porque duas condições não distinguem evidência de contexto.
+
+Também é preciso dizer o que os números não autorizam. Nenhuma das seis configurações chega perto de um desempenho útil na prática. A melhor acurácia do experimento, 62,4\%, vem de uma condição que recebe evidência irrelevante, o que não é um sistema que alguém queira operar. Os dois modelos continuam enviesados para a classe falso, e a classe enganoso segue sendo a difícil, o que era previsível, porque reconhecer que um fato real foi distorcido exige conhecer o fato real, e é esse conhecimento que a base de 2.105 checagens cobre de forma esparsa. O estrato de checagem anterior relacionada, com apenas 34 dos 250 itens, mede o tamanho dessa cobertura.
 
 \section{Conclusão e Trabalhos Futuros}
 \label{sec:conclusao}
 
-\pendente{Seção a escrever após os resultados. Conteúdo previsto: retomada dos objetivos; principais achados; contribuições realizadas; limitações; trabalhos futuros, incluindo avaliação da extração de alegações e ampliação do corpus.}
+Este trabalho perguntou em que medida a incorporação de RAG altera a acurácia de LLMs na checagem automatizada de fatos em português brasileiro, e como esse efeito varia entre um modelo \textit{open-source} e um comercial. A resposta medida é que o efeito existe, é pequeno e depende do modelo.
+
+No Qwen3.5 9B executado localmente, recuperar checagens anteriores melhora o veredito de forma distinguível do acaso, e o ganho desaparece quando a evidência deixa de tratar da alegação. No GPT-5.6 Luna acessado por API, a recuperação não melhora nada. A condição com evidência relevante empata com a condição sem evidência, e a condição de controle, que recebe checagens sorteadas, é a melhor das três em todas as repetições. Nos dois modelos, parte do que parecia ganho de recuperação é deslocamento do viés de responder sempre "falso", visível na queda das predições dessa classe quando um bloco de evidências entra no \textit{prompt}.
+
+A contribuição metodológica é essa última frase. Um desenho com duas condições, com RAG e sem RAG, teria produzido a conclusão de que a recuperação ajuda os dois modelos, e essa conclusão estaria errada para um deles. Avaliações de RAG em checagem de fatos precisam de um controle que separe o efeito da evidência do efeito de receber contexto.
+
+As contribuições materiais são um \textit{dataset} de avaliação com 250 alegações reais checadas por agências brasileiras, rotuladas em duas classes com tabela de harmonização publicada, uma base de recuperação com 2.105 checagens anteriores à data de corte, e um \textit{pipeline} reprodutível que registra \textit{prompt}, resposta, evidências, somas de verificação e versões a cada chamada. As 3.000 respostas do experimento ficam no repositório, de modo que qualquer número deste artigo possa ser recalculado sem executar nenhum modelo.
+
+O resultado também delimita o que não foi alcançado. Nenhuma das seis configurações se aproxima de desempenho utilizável. A melhor acurácia é 62,4\%, contra 50\% de um \textit{baseline} que responde sempre "falso", e ela vem justamente da condição de controle. A classe enganoso continua sendo a difícil, e o estrato com checagem anterior relacionada, onde a recuperação mais ajuda, cobre só 34 dos 250 itens. A leitura mais provável é que a base é pequena demais para a variedade de alegações que circulam, não que a recuperação seja inútil.
+
+Quatro caminhos decorrem disso. O primeiro é ampliar a base de recuperação, por acordo com agências ou por fontes de evidência primária que não sejam checagens, e medir se o ganho do estrato com checagem relacionada se estende ao restante. O segundo é avaliar a extração de alegações, que neste trabalho aparece só na demonstração e sem medição, já que a unidade de avaliação adotada pressupõe uma alegação que alguém já isolou. O terceiro é testar se o deslocamento do viés sobrevive a um \textit{prompt} calibrado para a distribuição real das classes, o que separaria o efeito de recuperação do efeito de limiar de decisão. O quarto é repetir o desenho com mais modelos de cada categoria, porque a comparação aqui é entre duas escolhas concretas sob 16 GB de memória, e não entre modelos abertos e comerciais como categorias.
 
 \bibliographystyle{article-config/sbc}
 \bibliography{Referencias/referencias}

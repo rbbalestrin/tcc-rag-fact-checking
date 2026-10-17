@@ -1,1 +1,25 @@
-% gerado por experimento/tabelas.py apos as execucoes
+\begin{table}[ht]
+\centering
+\caption{Acurácia por estrato, primeira repetição de cada condição.}
+\label{tab:estratos}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Modelo & Estrato & $n$ & Com RAG & Sem RAG & Evid. sorteada \\
+\midrule
+Qwen3.5 9B & Publicada após o corte de conhecimento & 116 & 0.621 & 0.578 & 0.560 \\
+ & Publicada antes do corte & 134 & 0.552 & 0.455 & 0.478 \\
+ & Com checagem anterior relacionada & 34 & 0.676 & 0.529 & 0.500 \\
+ & Sem checagem anterior relacionada & 216 & 0.569 & 0.509 & 0.519 \\
+ & Alegação composta & 16 & 0.438 & 0.250 & 0.250 \\
+ & Alegação simples & 234 & 0.594 & 0.530 & 0.534 \\
+\midrule
+GPT-5.6 Luna & Publicada após o corte de conhecimento & 116 & 0.569 & 0.595 & 0.647 \\
+ & Publicada antes do corte & 134 & 0.582 & 0.537 & 0.604 \\
+ & Com checagem anterior relacionada & 34 & 0.735 & 0.618 & 0.735 \\
+ & Sem checagem anterior relacionada & 216 & 0.551 & 0.556 & 0.606 \\
+ & Alegação composta & 16 & 0.625 & 0.500 & 0.750 \\
+ & Alegação simples & 234 & 0.573 & 0.568 & 0.615 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,25 @@
+{
+ "id": "teste_qwen3.5_9b-q4_K_M_v1_k3_r1",
+ "inicio": "2026-10-16T22:16:52",
+ "modelo": "ollama:qwen3.5:9b-q4_K_M",
+ "particao": "teste",
+ "condicoes": [
+  "com_rag",
+  "sem_rag",
+  "irrelevante"
+ ],
+ "k": 3,
+ "maxch": 1500,
+ "prompt": "v1",
+ "rep": 1,
+ "prompt_sha256": "dd6c28d50391d025c4446c90f26f5eb96e2ce009550d46855d813c01c851c496",
+ "digest_modelo": "6488c96fa5faab64bb65cbd30d4289e20e6130ef535a93ef9a49f42eda893ea7",
+ "digest_embedding": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+ "n_itens": 250,
+ "n_base": 2105,
+ "commit": "9ec5abe",
+ "ollama": "ollama version is 0.34.2",
+ "embedding": "embeddinggemma:latest",
+ "runner_sha256": "90b8cd95fbb09401eb557ca1f9a025e567214cee26aeb290802fde56ab313314",
+ "semente_irrelevante": 1001
+}
