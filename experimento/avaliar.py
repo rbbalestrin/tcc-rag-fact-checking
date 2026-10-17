@@ -36,26 +36,31 @@ def mcnemar(a, b):
     k = min(b01, b10); p = min(1.0, 2 * sum(math.comb(n, j) for j in range(k + 1)) / 2 ** n)
     return {"so_a_acerta": b01, "so_b_acerta": b10, "p_exato": round(p, 4)}
 
-for f in sys.argv[1:]:
-    rows = [json.loads(l) for l in open(f)]; meta = json.load(open(f.replace(".jsonl", ".meta.json")))
-    print(f"\n# {meta['id']}  modelo={meta['modelo']} partição={meta['particao']} k={meta['k']} prompt={meta['prompt']} commit={meta['commit']}")
-    por = collections.defaultdict(list)
-    for r in rows: por[r["condicao"]].append(r)
-    print("| condição | n | acurácia | IC95 | F1 falso | F1 enganoso | F1 macro | IC95 | inválidos | pred. falso | latência média | custo |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|---|")
-    for c, rs in por.items():
-        m = metricas(rs); ic = bootstrap(rs)
-        print(f"| {c} | {m['n']} | {m['acuracia']:.3f} | {ic[0]} | {m['falso']['f1']:.3f} | {m['enganoso']['f1']:.3f} | {m['f1_macro']:.3f} | {ic[1]} | {m['invalidos']} | {sum(r['veredito']=='falso' for r in rs)} | {np.mean([r['latencia_s'] for r in rs]):.1f}s | US$ {sum(r['custo_usd'] or 0 for r in rs):.3f} |")
-    maj = sum(r["rotulo"] == "falso" for r in rows) / len(rows) if rows else 0
-    print(f"\nbaseline 'sempre falso' neste conjunto: {maj:.3f}")
-    if "com_rag" in por:
-        for o in ("sem_rag", "irrelevante"):
-            if o in por: print(f"McNemar com_rag vs {o}: {mcnemar(por['com_rag'], por[o])}")
-    print("\n## Estratos (acurácia por condição)")
-    estratos = {"data >= corte de conhecimento": lambda r: r["data_item"] >= CORTE_CONHECIMENTO, "data < corte": lambda r: r["data_item"] < CORTE_CONHECIMENTO,
-                "com checagem relacionada (sim>=0.70)": lambda r: (r["sim_top"] or [0])[0] >= LIMIAR_RELACIONADA, "sem checagem relacionada": lambda r: (r["sim_top"] or [0])[0] < LIMIAR_RELACIONADA,
-                "composta": lambda r: r["composta"], "não composta": lambda r: not r["composta"]}
-    print("| estrato | n | " + " | ".join(por) + " |"); print("|---|---|" + "---|" * len(por))
-    for nome, fn in estratos.items():
-        ns = [r for r in por[list(por)[0]] if fn(r)]
-        print(f"| {nome} | {len(ns)} | " + " | ".join(f"{metricas([r for r in rs if fn(r)])['acuracia']:.3f}" if any(fn(r) for r in rs) else "-" for rs in por.values()) + " |")
+def main(paths):
+    for f in paths:
+        rows = [json.loads(l) for l in open(f)]; meta = json.load(open(f.replace(".jsonl", ".meta.json")))
+        print(f"\n# {meta['id']}  modelo={meta['modelo']} partição={meta['particao']} k={meta['k']} prompt={meta['prompt']} commit={meta['commit']}")
+        por = collections.defaultdict(list)
+        for r in rows: por[r["condicao"]].append(r)
+        print("| condição | n | acurácia | IC95 | F1 falso | F1 enganoso | F1 macro | IC95 | inválidos | pred. falso | latência média | custo |")
+        print("|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for c, rs in por.items():
+            m = metricas(rs); ic = bootstrap(rs)
+            print(f"| {c} | {m['n']} | {m['acuracia']:.3f} | {ic[0]} | {m['falso']['f1']:.3f} | {m['enganoso']['f1']:.3f} | {m['f1_macro']:.3f} | {ic[1]} | {m['invalidos']} | {sum(r['veredito']=='falso' for r in rs)} | {np.mean([r['latencia_s'] for r in rs]):.1f}s | US$ {sum(r['custo_usd'] or 0 for r in rs):.3f} |")
+        maj = sum(r["rotulo"] == "falso" for r in rows) / len(rows) if rows else 0
+        print(f"\nbaseline 'sempre falso' neste conjunto: {maj:.3f}")
+        if "com_rag" in por:
+            for o in ("sem_rag", "irrelevante"):
+                if o in por: print(f"McNemar com_rag vs {o}: {mcnemar(por['com_rag'], por[o])}")
+        print("\n## Estratos (acurácia por condição)")
+        estratos = {"data >= corte de conhecimento": lambda r: r["data_item"] >= CORTE_CONHECIMENTO, "data < corte": lambda r: r["data_item"] < CORTE_CONHECIMENTO,
+                    "com checagem relacionada (sim>=0.70)": lambda r: (r["sim_top"] or [0])[0] >= LIMIAR_RELACIONADA, "sem checagem relacionada": lambda r: (r["sim_top"] or [0])[0] < LIMIAR_RELACIONADA,
+                    "composta": lambda r: r["composta"], "não composta": lambda r: not r["composta"]}
+        print("| estrato | n | " + " | ".join(por) + " |"); print("|---|---|" + "---|" * len(por))
+        for nome, fn in estratos.items():
+            ns = [r for r in por[list(por)[0]] if fn(r)]
+            print(f"| {nome} | {len(ns)} | " + " | ".join(f"{metricas([r for r in rs if fn(r)])['acuracia']:.3f}" if any(fn(r) for r in rs) else "-" for rs in por.values()) + " |")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
