@@ -243,31 +243,33 @@ A amostra para anotação foi montada em duas etapas, e isso explica por que ela
 
 A anotação de conteúdo não textual e de alegação composta foi feita por um assistente de IA distinto dos modelos avaliados, por decisão do autor, com critérios registrados e planilha revisável. Ela excluiu 111 candidatos cujo veredito dependia de vídeo, foto ou áudio e marcou 21 alegações compostas. Uma heurística por palavras-chave, aplicada antes como sugestão, divergiu do julgamento final em 17 dos 391 itens da primeira etapa, o que dá uma medida indireta de quanto a decisão depende de leitura e não de padrão superficial. 
 
-Para medir quanto essa anotação depende de quem anota, 60 itens foram reanotados às cegas por dois assistentes independentes, que receberam os mesmos critérios escritos e nenhum acesso à anotação original. A amostra não é proporcional: ela traz 20 itens que a anotação original excluiu e 40 que manteve, porque a classe excluída é pequena no conjunto e uma amostra proporcional não teria itens suficientes dela para medir qualquer coisa. As taxas abaixo valem para essa amostra, não para o conjunto inteiro.
+Para medir quanto essa anotação depende de quem anota, 60 itens foram reanotados às cegas três vezes: pelo autor deste trabalho e por dois assistentes de IA independentes entre si e distintos dos modelos avaliados. Os três receberam os mesmos critérios escritos e nenhum acesso à anotação original no momento da decisão. A amostra não é proporcional: ela traz 20 itens que a anotação original excluiu e 40 que manteve, porque a classe excluída é pequena no conjunto e uma amostra proporcional não teria itens suficientes dela para medir qualquer coisa. As taxas abaixo valem para essa amostra, não para o conjunto inteiro.
 
 \begin{table}[ht]
 \centering
-\caption{Concordância na reanotação cega de 60 itens. Dois anotadores independentes contra a anotação original e entre si.}
+\caption{Concordância na reanotação cega de 60 itens, contra a anotação original usada no experimento.}
 \label{tab:concordancia}
 \small
 \begin{tabular}{lrr}
 \toprule
-Comparação & Marca de mídia & Marca de composta \\
+Reanotação & Marca de mídia & Marca de composta \\
 \midrule
-Anotador A contra a anotação original & 0,983 & 0,850 \\
-Anotador B contra a anotação original & 0,967 & 0,833 \\
-Anotador A contra anotador B & 0,983 & 0,983 \\
+Autor & 1,000 & 0,983 \\
+Assistente A & 0,983 & 0,850 \\
+Assistente B & 0,967 & 0,833 \\
+\midrule
+Assistente A contra assistente B & 0,983 & 0,983 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-As duas marcas se comportam de maneira oposta, e isso importa porque elas pesam de formas diferentes sobre o experimento. A marca de mídia, que decide quem entra no conjunto de teste, é estável: os dois anotadores reproduzem a decisão original em 59 e 58 dos 60 itens. A composição do conjunto de teste, portanto, não depende de forma apreciável de quem anotou.
+A marca de mídia, que decide quem entra no conjunto de teste, é estável nas três reanotações. O autor reproduziu a decisão original nos 60 itens, e os dois assistentes em 59 e 58. A composição do conjunto de teste não depende de forma apreciável de quem anotou, e é essa a marca que o experimento consome.
 
-A marca de alegação composta não é estável, e falha de um jeito específico. Os dois anotadores concordam entre si em 59 dos 60 itens, e ainda assim divergem da anotação original em 9 e 10 casos. Todas as divergências vão no mesmo sentido: eles marcam como composta uma alegação que a original marcou como simples, nunca o contrário. Na amostra, a anotação original encontrou 2 alegações compostas e os dois anotadores encontraram 11 e 12. A marca foi aplicada de menos na anotação original, e a adjudicação das divergências aponta a causa no critério escrito, que lista gatilhos de superfície como \textquotedblleft dois atos\textquotedblright{} sem dizer que o teste decisivo é se os fatos poderiam receber vereditos diferentes.
+A marca de alegação composta se comporta de outro jeito, e o padrão é específico. O autor diverge da anotação original em um único item. Os dois assistentes divergem em 9 e 10, concordam entre si em 59 dos 60, e todas as suas divergências vão no mesmo sentido: eles marcam como composta uma alegação que a original marcou como simples. Nos 9 itens em que o assistente A divergiu, o autor ficou com a leitura original nos 9. Não se trata, portanto, de ruído entre anotadores, e sim de duas leituras consistentes do mesmo critério escrito, uma mais estrita e outra mais larga. O critério lista gatilhos de superfície, como dois atos ou uma lista, sem dizer que o teste decisivo é se os fatos poderiam receber vereditos diferentes, e é nessa folga que as duas leituras se separam.
 
-A consequência recai sobre um estrato da Seção~\ref{sec:resultados}, não sobre as métricas principais. O conjunto de teste registra 16 alegações compostas em 250, e a reanotação sugere que o número real é várias vezes maior. A linha de alegação composta da Tabela~\ref{tab:estratos} deve ser lida como um indício, não como medida, e nenhuma conclusão deste trabalho se apoia nela. As demais métricas não usam essa marca.
+A consequência recai sobre um estrato da Seção~\ref{sec:resultados} e não sobre as métricas principais, que não usam essa marca. A linha de alegação composta da Tabela~\ref{tab:estratos} reúne 16 itens em 250, e o número depende de qual leitura do critério se adota. Ela é lida como indício, e nenhuma conclusão deste trabalho se apoia nela.
 
-Essa reanotação continua sendo anotação automática, feita por assistentes distintos dos modelos avaliados. Ela mede reprodutibilidade do critério, não acerto. \pendente{Uma revisão humana da mesma amostra de 60 itens está em andamento, pelo autor, com as marcas da anotação original ocultas até a decisão. Os números dessa revisão entram aqui quando ela terminar.}
+Duas limitações desta auditoria ficam registradas, porque elas limitam o quanto a concordância do autor vale como validação. A primeira é que o autor não é um terceiro independente: ele aprovou os critérios e tem interesse no resultado. A segunda é de desenho da ferramenta de revisão. Ela exibia a marca original logo depois de cada decisão, de modo que, a partir do segundo item, o revisor recebia retorno sobre o quanto vinha concordando. A única divergência do autor está justamente no item 2, e os 58 seguintes concordam. Convergência por aprendizado do padrão não pode ser descartada, e uma auditoria futura deve esconder a comparação até o fim da amostra.
 
 A partição está gravada no próprio registro de cada item e não muda. O teste tem 140 itens de 2026 e 110 do segundo semestre de 2025, com 119 do Estadão Verifica, 71 de Aos Fatos, 47 da AFP Checamos, 10 do Comprova e 3 do UOL Confere.
 
@@ -484,7 +486,7 @@ O estrato de checagem anterior relacionada é o mais informativo. Nos 34 itens c
 
 O estrato da data de corte de conhecimento não sustenta a hipótese de memorização na forma esperada. No modelo local, o ganho do RAG aparece nos dois lados do corte, e é maior nos itens anteriores a ele, com 9,7 pontos, do que nos posteriores, com 4,3. Se a recuperação servisse sobretudo para suprir fatos que o modelo não viu no treinamento, o efeito seria maior do outro lado. Duas explicações cabem, e os dados não as separam. O limiar de 16 de fevereiro de 2026 é declarado pelo fornecedor do modelo comercial e apenas assumido para o local, cuja data não é publicada. E uma alegação posterior ao corte pode tratar de um fato bem anterior, caso em que a memorização continua disponível.
 
-As 16 alegações compostas são o estrato mais fraco do modelo local, com 43,8\% mesmo com RAG, contra 59,4\% das simples. A direção é coerente com a razão de tê-las marcado, porque um veredito único para dois fatos distintos é ambíguo também para quem responde. Esse estrato, porém, não sustenta conclusão, e por dois motivos. São poucos itens, e a reanotação relatada na Seção~\ref{sec:metodologia} indica que a marca foi aplicada de menos, de modo que parte das alegações contadas como simples provavelmente é composta.
+As 16 alegações compostas são o estrato mais fraco do modelo local, com 43,8\% mesmo com RAG, contra 59,4\% das simples. A direção é coerente com a razão de tê-las marcado, porque um veredito único para dois fatos distintos é ambíguo também para quem responde. Esse estrato, porém, não sustenta conclusão, e por dois motivos. São poucos itens, e a reanotação relatada na Seção~\ref{sec:metodologia} mostra que o número de itens nesse estrato depende de qual leitura do critério de alegação composta se adota.
 
 \subsection{Custo e latência}
 

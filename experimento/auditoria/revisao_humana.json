@@ -1,0 +1,543 @@
+{
+ "232529c4db38": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "232529c4db38",
+  "n": 50,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "9011f85d1bb8": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "9011f85d1bb8",
+  "n": 25,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "2cd6d9bb58f0": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "2cd6d9bb58f0",
+  "n": 36,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "3a69ebf8ade9": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "3a69ebf8ade9",
+  "n": 39,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "10e22c18456a": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "10e22c18456a",
+  "n": 35,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "9fa22d792239": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "9fa22d792239",
+  "n": 43,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "3ca810956ec7": {
+  "composta": "sim",
+  "diverge": false,
+  "id": "3ca810956ec7",
+  "n": 28,
+  "nao_textual": "nao",
+  "orig_composta": "sim",
+  "orig_nao_textual": "nao"
+ },
+ "407ca22e10bd": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "407ca22e10bd",
+  "n": 56,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "3c41ed9d2613": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "3c41ed9d2613",
+  "n": 27,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "42f647db170c": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "42f647db170c",
+  "n": 41,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "955dc02a06f5": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "955dc02a06f5",
+  "n": 30,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "7d689710fdcf": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "7d689710fdcf",
+  "n": 33,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "26aca3a654a7": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "26aca3a654a7",
+  "n": 51,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "2950aec77a49": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "2950aec77a49",
+  "n": 38,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "7237f5ff0aae": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "7237f5ff0aae",
+  "n": 46,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "e7d220536a77": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "e7d220536a77",
+  "n": 18,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "f5d7b9acb7f0": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "f5d7b9acb7f0",
+  "n": 31,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "ddb53da4623e": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "ddb53da4623e",
+  "n": 60,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "32b2312b0706": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "32b2312b0706",
+  "n": 4,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "536ad85177d3": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "536ad85177d3",
+  "n": 6,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "f02670356a50": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "f02670356a50",
+  "n": 48,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "13c2ad29d09b": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "13c2ad29d09b",
+  "n": 34,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "c2003ff5cc55": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "c2003ff5cc55",
+  "n": 10,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "f35f054b1587": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "f35f054b1587",
+  "n": 3,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "cc66fe2b1026": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "cc66fe2b1026",
+  "n": 17,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "b1f0f10bbcde": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "b1f0f10bbcde",
+  "n": 29,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "0c7882fa489d": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "0c7882fa489d",
+  "n": 11,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "16cff75647ec": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "16cff75647ec",
+  "n": 55,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "0d5aae035185": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "0d5aae035185",
+  "n": 7,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "7b56a1dc5583": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "7b56a1dc5583",
+  "n": 23,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "6aca11b28d95": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "6aca11b28d95",
+  "n": 57,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "dfee4b9f039f": {
+  "composta": "sim",
+  "diverge": false,
+  "id": "dfee4b9f039f",
+  "n": 8,
+  "nao_textual": "nao",
+  "orig_composta": "sim",
+  "orig_nao_textual": "nao"
+ },
+ "2bd958a46e1e": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "2bd958a46e1e",
+  "n": 44,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "c2e8faad511a": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "c2e8faad511a",
+  "n": 14,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "1ee3bf325412": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "1ee3bf325412",
+  "n": 59,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "82d6fea243ce": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "82d6fea243ce",
+  "n": 12,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "c616a75c732a": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "c616a75c732a",
+  "n": 58,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "326071fc4966": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "326071fc4966",
+  "n": 5,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "e88e88036ede": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "e88e88036ede",
+  "n": 54,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "2c95d6da5e46": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "2c95d6da5e46",
+  "n": 53,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "01a0fb5eef8c": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "01a0fb5eef8c",
+  "n": 37,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "79fcd96579ef": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "79fcd96579ef",
+  "n": 40,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "4c3e93a702ad": {
+  "composta": "sim",
+  "diverge": true,
+  "id": "4c3e93a702ad",
+  "n": 2,
+  "nao_textual": "nao",
+  "nota": "Prosteam contra o Congresso e o presidente, dois casos que podem ser diferentes e não é ncessário estar junto",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "5288c9021515": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "5288c9021515",
+  "n": 26,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "97e279b41b9a": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "97e279b41b9a",
+  "n": 20,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "c3d4d952bae2": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "c3d4d952bae2",
+  "n": 24,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "9f86ac3875fb": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "9f86ac3875fb",
+  "n": 47,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "49a0a82cce96": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "49a0a82cce96",
+  "n": 45,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "b13dae540f5f": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "b13dae540f5f",
+  "n": 22,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "e9510aabb577": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "e9510aabb577",
+  "n": 21,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "653c418227d8": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "653c418227d8",
+  "n": 15,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "e30454bedcc1": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "e30454bedcc1",
+  "n": 9,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "ef68f99a982e": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "ef68f99a982e",
+  "n": 49,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "4c9857aae7ab": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "4c9857aae7ab",
+  "n": 52,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "b7da871f4f21": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "b7da871f4f21",
+  "n": 1,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "a793187aafe2": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "a793187aafe2",
+  "n": 32,
+  "nao_textual": "nao",
+  "orig_composta": "nao",
+  "orig_nao_textual": "nao"
+ },
+ "079a662e5859": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "079a662e5859",
+  "n": 13,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "23d8f19ce053": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "23d8f19ce053",
+  "n": 19,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "27bb2a60bc8d": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "27bb2a60bc8d",
+  "n": 42,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ },
+ "7d72bb23a06b": {
+  "composta": "nao",
+  "diverge": false,
+  "id": "7d72bb23a06b",
+  "n": 16,
+  "nao_textual": "sim",
+  "orig_composta": "nao",
+  "orig_nao_textual": "sim"
+ }
+}
