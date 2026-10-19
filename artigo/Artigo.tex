@@ -241,7 +241,33 @@ Checagens da API com rótulo mapeado em falso ou enganoso & 3.396 \\
 
 A amostra para anotação foi montada em duas etapas, e isso explica por que ela tem 436 itens e não um número redondo. A primeira tomou todos os 191 itens da classe enganoso disponíveis, que é a classe escassa, e sorteou 200 da classe falso, totalizando 391. Depois da anotação, as exclusões por conteúdo não textual deixaram a classe falso abaixo dos 150 itens necessários para teste e calibração, e um segundo sorteio puxou mais 45 itens dessa classe da reserva, com a mesma semente e os mesmos critérios. Daí os 436 anotados, dos quais 325 sobreviveram à exclusão e 300 foram sorteados para as partições.
 
-A anotação de conteúdo não textual e de alegação composta foi feita por um assistente de IA distinto dos modelos avaliados, por decisão do autor, com critérios registrados e planilha revisável. Ela excluiu 111 candidatos cujo veredito dependia de vídeo, foto ou áudio e marcou 21 alegações compostas. Uma heurística por palavras-chave, aplicada antes como sugestão, divergiu do julgamento final em 17 dos 391 itens da primeira etapa, o que dá uma medida indireta de quanto a decisão depende de leitura e não de padrão superficial. \pendente{Falta uma revisão humana de uma amostra documentada dessa anotação, com a contagem de correções, conforme recomendado na avaliação do orientador.}
+A anotação de conteúdo não textual e de alegação composta foi feita por um assistente de IA distinto dos modelos avaliados, por decisão do autor, com critérios registrados e planilha revisável. Ela excluiu 111 candidatos cujo veredito dependia de vídeo, foto ou áudio e marcou 21 alegações compostas. Uma heurística por palavras-chave, aplicada antes como sugestão, divergiu do julgamento final em 17 dos 391 itens da primeira etapa, o que dá uma medida indireta de quanto a decisão depende de leitura e não de padrão superficial. 
+
+Para medir quanto essa anotação depende de quem anota, 60 itens foram reanotados às cegas por dois assistentes independentes, que receberam os mesmos critérios escritos e nenhum acesso à anotação original. A amostra não é proporcional: ela traz 20 itens que a anotação original excluiu e 40 que manteve, porque a classe excluída é pequena no conjunto e uma amostra proporcional não teria itens suficientes dela para medir qualquer coisa. As taxas abaixo valem para essa amostra, não para o conjunto inteiro.
+
+\begin{table}[ht]
+\centering
+\caption{Concordância na reanotação cega de 60 itens. Dois anotadores independentes contra a anotação original e entre si.}
+\label{tab:concordancia}
+\small
+\begin{tabular}{lrr}
+\toprule
+Comparação & Marca de mídia & Marca de composta \\
+\midrule
+Anotador A contra a anotação original & 0,983 & 0,850 \\
+Anotador B contra a anotação original & 0,967 & 0,833 \\
+Anotador A contra anotador B & 0,983 & 0,983 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As duas marcas se comportam de maneira oposta, e isso importa porque elas pesam de formas diferentes sobre o experimento. A marca de mídia, que decide quem entra no conjunto de teste, é estável: os dois anotadores reproduzem a decisão original em 59 e 58 dos 60 itens. A composição do conjunto de teste, portanto, não depende de forma apreciável de quem anotou.
+
+A marca de alegação composta não é estável, e falha de um jeito específico. Os dois anotadores concordam entre si em 59 dos 60 itens, e ainda assim divergem da anotação original em 9 e 10 casos. Todas as divergências vão no mesmo sentido: eles marcam como composta uma alegação que a original marcou como simples, nunca o contrário. Na amostra, a anotação original encontrou 2 alegações compostas e os dois anotadores encontraram 11 e 12. A marca foi aplicada de menos na anotação original, e a adjudicação das divergências aponta a causa no critério escrito, que lista gatilhos de superfície como \textquotedblleft dois atos\textquotedblright{} sem dizer que o teste decisivo é se os fatos poderiam receber vereditos diferentes.
+
+A consequência recai sobre um estrato da Seção~\ref{sec:resultados}, não sobre as métricas principais. O conjunto de teste registra 16 alegações compostas em 250, e a reanotação sugere que o número real é várias vezes maior. A linha de alegação composta da Tabela~\ref{tab:estratos} deve ser lida como um indício, não como medida, e nenhuma conclusão deste trabalho se apoia nela. As demais métricas não usam essa marca.
+
+Essa reanotação continua sendo anotação automática, feita por assistentes distintos dos modelos avaliados. Ela mede reprodutibilidade do critério, não acerto. \pendente{Uma revisão humana da mesma amostra de 60 itens está em andamento, pelo autor, com as marcas da anotação original ocultas até a decisão. Os números dessa revisão entram aqui quando ela terminar.}
 
 A partição está gravada no próprio registro de cada item e não muda. O teste tem 140 itens de 2026 e 110 do segundo semestre de 2025, com 119 do Estadão Verifica, 71 de Aos Fatos, 47 da AFP Checamos, 10 do Comprova e 3 do UOL Confere.
 
@@ -368,7 +394,9 @@ Dois programas montam o \textit{dataset}. O primeiro consulta a Google Fact Chec
 
 O corpo das checagens, que a API não entrega, vem de um coletor que lê as páginas das agências. Ele se identifica no \textit{User-Agent}, respeita o \texttt{robots.txt}, limita a taxa de requisições e guarda a página bruta antes de extrair o texto, de modo que uma mudança no extrator não obrigue a coletar tudo de novo. UOL Confere e AFP Checamos bloqueiam acesso automatizado e ficaram de fora da base.
 
-A divisão entre o que entra e o que não entra no repositório segue a decisão de não redistribuir os textos das agências. Os itens de avaliação, os metadados da base, a planilha de revisão e os programas ficam versionados. O corpo das checagens fica fora. As execuções ficam versionadas, porque contêm apenas a alegação, trechos curtos de evidência e as respostas dos modelos.
+A divisão entre o que entra e o que não entra no repositório segue a decisão de não redistribuir os textos das agências, e essa divisão precisa ser descrita com precisão, porque ela não é limpa. Os itens de avaliação, os metadados da base, a planilha de revisão e os programas ficam versionados. O corpo íntegro das checagens fica fora. As execuções ficam versionadas, e é aí que a fronteira se embaralha: cada resposta guarda o \textit{prompt} exato enviado ao modelo, que inclui o bloco de evidências, com até 1.500 caracteres de cada checagem recuperada. Somando as quatro execuções do teste, isso são 10,6 milhões de caracteres de texto de agência no repositório, cobrindo trechos de 1.533 checagens distintas.
+
+Registrar o \textit{prompt} íntegro foi uma decisão de auditabilidade, descrita adiante, e ela entra em tensão com a decisão de não redistribuir. As duas não foram conciliadas durante a execução, e conciliá-las é uma escolha com consequência: remover os campos de \textit{prompt} e evidência do que for publicado preserva todas as métricas deste artigo, que saem dos campos de veredito e acerto, e impede que um leitor externo audite qual texto exato o modelo leu em cada item.
 
 \subsection{Indexação e recuperação}
 
@@ -456,7 +484,7 @@ O estrato de checagem anterior relacionada é o mais informativo. Nos 34 itens c
 
 O estrato da data de corte de conhecimento não sustenta a hipótese de memorização na forma esperada. No modelo local, o ganho do RAG aparece nos dois lados do corte, e é maior nos itens anteriores a ele, com 9,7 pontos, do que nos posteriores, com 4,3. Se a recuperação servisse sobretudo para suprir fatos que o modelo não viu no treinamento, o efeito seria maior do outro lado. Duas explicações cabem, e os dados não as separam. O limiar de 16 de fevereiro de 2026 é declarado pelo fornecedor do modelo comercial e apenas assumido para o local, cuja data não é publicada. E uma alegação posterior ao corte pode tratar de um fato bem anterior, caso em que a memorização continua disponível.
 
-As 16 alegações compostas são o estrato mais fraco dos dois modelos no modelo local, com 43,8\% mesmo com RAG, contra 59,4\% das simples. São poucas para sustentar conclusão, mas a direção é coerente com a razão de tê-las marcado: um veredito único para dois fatos distintos é ambíguo também para quem responde.
+As 16 alegações compostas são o estrato mais fraco do modelo local, com 43,8\% mesmo com RAG, contra 59,4\% das simples. A direção é coerente com a razão de tê-las marcado, porque um veredito único para dois fatos distintos é ambíguo também para quem responde. Esse estrato, porém, não sustenta conclusão, e por dois motivos. São poucos itens, e a reanotação relatada na Seção~\ref{sec:metodologia} indica que a marca foi aplicada de menos, de modo que parte das alegações contadas como simples provavelmente é composta.
 
 \subsection{Custo e latência}
 
@@ -472,15 +500,32 @@ Uma ressalva sobre a comparação. Ela é entre duas configurações concretas, 
 
 \subsection{Análise qualitativa dos erros}
 
-\pendente{Classificação manual de uma amostra dos erros da condição com RAG nos quatro tipos definidos na metodologia, com exemplos. A amostra é gerada por \texttt{experimento/erros.py} com semente fixa; a anotação ainda não foi feita.}
+Quarenta erros da condição com RAG de cada modelo, sorteados com semente fixa dos 104 do Qwen3.5 9B e dos 106 do GPT-5.6 Luna, foram classificados nos quatro tipos definidos na metodologia. A classificação foi feita por um assistente de IA distinto dos modelos avaliados, que recebeu o bloco de evidências exatamente como o modelo o recebeu, a análise que o modelo escreveu e o veredito de referência. Vale aqui a mesma ressalva da anotação do \textit{dataset}: é classificação automática, com critérios registrados e revisável, não julgamento humano.
 
-\subsection{Discussão}
+\begin{table}[ht]
+\centering
+\caption{Tipos de erro na condição com RAG, em amostras de 40 erros por modelo.}
+\label{tab:tipos-erro}
+\small
+\begin{tabular}{lrr}
+\toprule
+Tipo de erro & Qwen3.5 9B & GPT-5.6 Luna \\
+\midrule
+Nenhuma checagem relevante na base & 27 & 21 \\
+Checagem relevante recuperada e mal interpretada & 10 & 9 \\
+Veredito de referência discutível & 3 & 8 \\
+Checagem relevante recuperada e ignorada & 0 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-As duas hipóteses declaradas na introdução foram postas à prova e o experimento não elegeu uma vencedora. Ele mostrou que a resposta depende do modelo.
+O resultado da Tabela~\ref{tab:tipos-erro} responde a uma pergunta que a seção anterior só conseguia especular. A falha dominante nos dois modelos não é de raciocínio sobre a evidência, é de cobertura: em 27 dos 40 erros do modelo local e em 21 dos 40 do comercial, nenhuma das três checagens recuperadas tratava da alegação nem do fato por trás dela. O modelo não ignorou a evidência certa, ele não a recebeu. Isso sustenta, agora com medida, a leitura de que a base de 2.105 checagens é pequena demais para a variedade de alegações que circulam, e não que a recuperação seja inútil para a tarefa.
 
-A primeira hipótese, de que uma base de checagens brasileiras melhora o veredito, se sustenta no modelo \textit{open-source} executado localmente. O ganho é estatisticamente distinguível, concentra-se onde faz sentido e desaparece quando a evidência deixa de ser relevante. A segunda hipótese, de que os modelos atuais já dispensam a recuperação, se sustenta no modelo comercial, onde a condição com RAG empata com a condição sem RAG.
+A categoria de evidência ignorada é quase vazia, com dois casos no modelo comercial e nenhum no local. Quando a checagem relevante chega ao \textit{prompt}, os dois modelos a usam. O que acontece em dez e nove casos é que eles a usam e ainda assim erram, que é o tipo mal interpretada.
 
-O controle negativo foi o que impediu uma conclusão errada. Sem ele, a leitura natural da Tabela~\ref{tab:resultados} seria que o RAG ajuda os dois modelos, já que a condição com RAG supera a condição sem RAG nos dois. A condição de evidência sorteada mostra que, no modelo comercial, o bloco de evidências funciona como um empurrão genérico contra o viés de responder "falso", e não como fonte de informação sobre a alegação. Esse é o resultado que justifica ter desenhado três condições em vez de duas, e vale como recomendação metodológica para quem avaliar RAG em checagem de fatos, porque duas condições não distinguem evidência de contexto.
+Dois padrões aparecem no mesmo sentido nas observações de quem classificou. O primeiro é que o erro é assimétrico: a grande maioria dos itens classificados tem referência enganoso e veredito falso, nunca o contrário. Quando o modelo não encontra o fato real explicitado nas evidências, ele conclui que a alegação foi inventada do zero. O segundo é que esse padrão é mais forte em alegações de fala atribuída a uma figura pública, em que o modelo parece exigir evidência do episódio exato e, não a encontrando, decide por invenção. Isso conecta a análise qualitativa ao viés que a matriz de confusão já mostrava: responder \textquotedblleft falso\textquotedblright{} é o que o modelo faz quando não sabe.
+
+O tipo de veredito de referência discutível aparece em 8 dos 40 erros do modelo comercial, contra 3 do local. Como a referência é a mesma nos dois casos, a diferença não está na referência, está em quais itens cada modelo erra: o comercial erra mais nos casos em que a fronteira entre invenção e distorção é genuinamente debatível. Esses 8 casos são 20\% da amostra, o que dá uma ordem de grandeza para a limitação de referência editorial declarada na Seção~\ref{sec:metodologia}, e sugere que o teto de desempenho alcançável contra essa referência fica abaixo de 100\%.
 
 \subsection{Separando recuperação, memorização e dificuldade}
 

@@ -1,0 +1,897 @@
+{
+ "anotadorA": {
+  "itens": [
+   {
+    "id": "b7da871f4f21",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "A alegação afirma um número de manifestantes (\"teve 41,8 mil manifestantes\"), um fato verificável sem depender de mídia. Os dois números citados descrevem o mesmo fato, não dois fatos distintos.",
+    "confianca": "media"
+   },
+   {
+    "id": "4c3e93a702ad",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Manifestantes protestam contra o Congresso Nacional e o presidente da Câmara Hugo Motta\" afirma um único evento; os dois alvos são qualificadores do mesmo ato.",
+    "confianca": "media"
+   },
+   {
+    "id": "f35f054b1587",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"anulou uma sentença judicial em benefício próprio\" é um único ato atribuído a uma pessoa, sem objeto de mídia.",
+    "confianca": "alta"
+   },
+   {
+    "id": "32b2312b0706",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "A alegação começa com \"Vídeo mostra\", então o objeto da alegação é a própria gravação. Afirma um único conteúdo: o prefeito agradecendo Lula.",
+    "confianca": "alta"
+   },
+   {
+    "id": "326071fc4966",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Texto sem objeto de mídia, mas lista três efeitos independentes: \"regulação hormonal\", \"queda de cabelo\" e \"dor de cabeça\", que poderiam receber vereditos diferentes.",
+    "confianca": "alta"
+   },
+   {
+    "id": "536ad85177d3",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra idosa resistindo\" tem o vídeo como objeto da alegação. Um único fato alegado.",
+    "confianca": "alta"
+   },
+   {
+    "id": "0d5aae035185",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foram divulgadas fotos comprometedoras de Trump\" depende de as fotos serem autênticas e do que elas mostram. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "dfee4b9f039f",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois fatos separáveis: \"tem fortuna milionária\" e \"teve R$ 18 milhões em impostos suspensos pelo STF\", que podem ser julgados de forma independente.",
+    "confianca": "alta"
+   },
+   {
+    "id": "e30454bedcc1",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra como o PT deixou Salvador\" coloca a gravação como objeto da alegação. Afirmação única.",
+    "confianca": "alta"
+   },
+   {
+    "id": "c2003ff5cc55",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"PF descobriu que Alexandre de Moraes recebeu dinheiro para condenar\" é um fato encadeado numa só atribuição, sem objeto de mídia.",
+    "confianca": "media"
+   },
+   {
+    "id": "0c7882fa489d",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Duas afirmações separáveis sobre a vacina: que é \"experimental\" e que \"fez pessoas de 'cobaias'\"; a segunda não decorre automaticamente da primeira.",
+    "confianca": "media"
+   },
+   {
+    "id": "82d6fea243ce",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"suspende direito de Bolsonaro contar com seguranças e carros oficiais\" descreve uma única decisão; seguranças e carros são o objeto do mesmo ato.",
+    "confianca": "media"
+   },
+   {
+    "id": "079a662e5859",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra polícia americana prendendo jogador\" tem o vídeo como objeto. Um só fato alegado.",
+    "confianca": "alta"
+   },
+   {
+    "id": "c2e8faad511a",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Trump exibiu foto de Lula\" coloca uma foto como objeto da alegação, e o veredito passa por ela existir e mostrar o que se diz. Enquadramento limítrofe, porque o ato central é a declaração de proibição.",
+    "confianca": "baixa"
+   },
+   {
+    "id": "653c418227d8",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "\"Fuzis da Venezuela e de Cuba foram encontrados\" afirma duas procedências que podem receber vereditos diferentes.",
+    "confianca": "alta"
+   },
+   {
+    "id": "7d72bb23a06b",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"sai do hospital em pé acenando\" afirma um fato sobre o evento, e não sobre a autenticidade de uma mídia, embora a checagem provavelmente use vídeo. Fato único.",
+    "confianca": "baixa"
+   },
+   {
+    "id": "cc66fe2b1026",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Pesquisa Datafolha mostra que Lula lidera com 17 pontos percentuais\" é um único número atribuído a uma pesquisa.",
+    "confianca": "alta"
+   },
+   {
+    "id": "e7d220536a77",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois fatos separáveis: \"não afeta o clima do mundo\" e \"só tem 1% do território global\"; o número pode estar certo e a conclusão errada.",
+    "confianca": "media"
+   },
+   {
+    "id": "23d8f19ce053",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra Lula em frente a carro alegórico\" tem a foto como objeto da alegação. Um só fato.",
+    "confianca": "alta"
+   },
+   {
+    "id": "97e279b41b9a",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"batem boca em sessão\" afirma um evento, não a autenticidade de uma mídia. Ato único.",
+    "confianca": "media"
+   },
+   {
+    "id": "e9510aabb577",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Governo autoriza bloqueio total do Bolsa Família a partir de novembro de 2025\" é um ato único com data como qualificador.",
+    "confianca": "alta"
+   },
+   {
+    "id": "b13dae540f5f",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Fux dá lição de moral em colegas do STF\" é um único ato; \"após fala de Moraes\" e \"em meio a julgamento\" são contexto.",
+    "confianca": "media"
+   },
+   {
+    "id": "7b56a1dc5583",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Previsão de Pelé sobre hexa do Brasil\" afirma que a previsão existiu, sem nomear vídeo, áudio ou imagem no texto. Fato único, mas o enquadramento depende do suporte da alegação, que o texto não revela.",
+    "confianca": "baixa"
+   },
+   {
+    "id": "c3d4d952bae2",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula voltou a prometer picanha durante o período eleitoral\" afirma uma declaração única.",
+    "confianca": "alta"
+   },
+   {
+    "id": "9011f85d1bb8",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Duas afirmações encadeadas mas separáveis: \"TSE derruba decisão que proibia preso de votar\" e \"agora presidiários poderão votar normalmente\"; a segunda é uma consequência que pode ser falsa mesmo se a primeira for verdadeira.",
+    "confianca": "media"
+   },
+   {
+    "id": "5288c9021515",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Maduro diz que Moraes, Mendes e Toffoli receberam R$ 38 milhões\" é uma única declaração atribuída, com um único valor; os três nomes aparecem como destinatários do mesmo fato. A lista de nomes aproxima o caso do critério de composta.",
+    "confianca": "baixa"
+   },
+   {
+    "id": "3c41ed9d2613",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Repórter da Globo é expulsa da área de entrevistas\" afirma um fato sobre o evento, não sobre uma mídia. Ato único.",
+    "confianca": "media"
+   },
+   {
+    "id": "3ca810956ec7",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois atos distintos: \"desbloqueou 'emendas de 100 anos' de Bolsonaro\" e \"descobriu roubo envolvendo metade dos deputados\".",
+    "confianca": "alta"
+   },
+   {
+    "id": "b1f0f10bbcde",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra Flávio Bolsonaro sendo recebido por apoiadores\" tem o vídeo como objeto da alegação. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "955dc02a06f5",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula chamou Erika Hilton de 'ele'\" é uma única declaração atribuída.",
+    "confianca": "alta"
+   },
+   {
+    "id": "f5d7b9acb7f0",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeos mostram homenagem a líder iraniano\" coloca as gravações como objeto da alegação. A homenagem é um fato único; \"morto pelos EUA e Israel\" é qualificador.",
+    "confianca": "media"
+   },
+   {
+    "id": "a793187aafe2",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "O fato central é único: \"fez um Pix de R$ 12 milhões em recursos públicos ao deputado\"; \"condenado e foragido\" são qualificadores do destinatário, não atos novos.",
+    "confianca": "media"
+   },
+   {
+    "id": "7d689710fdcf",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula culpa Deus pelos problemas do Nordeste\" afirma uma declaração única.",
+    "confianca": "alta"
+   },
+   {
+    "id": "13c2ad29d09b",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"PF conclui que troca de mensagens... não apresenta indícios de crime\" é uma única conclusão atribuída a um órgão.",
+    "confianca": "alta"
+   },
+   {
+    "id": "10e22c18456a",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Eduardo Bolsonaro foi condenado por traição à pátria\" é um fato único, sem objeto de mídia.",
+    "confianca": "alta"
+   },
+   {
+    "id": "2cd6d9bb58f0",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"ONU recusou dinheiro oferecido por Elon Musk\" tem a recusa como fato central e a oferta como pressuposto do mesmo episódio.",
+    "confianca": "media"
+   },
+   {
+    "id": "01a0fb5eef8c",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Globo inflou números da pandemia para prejudicar Bolsonaro\" afirma um único ato com sua motivação como qualificador.",
+    "confianca": "alta"
+   },
+   {
+    "id": "2950aec77a49",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Banco Central sofreu uma invasão hacker que roubou R$ 3 bilhões\" descreve um único episódio, com o valor como detalhe do mesmo fato.",
+    "confianca": "media"
+   },
+   {
+    "id": "3a69ebf8ade9",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Governo instituiu imposto de 44% sobre todos os aluguéis residenciais\" é um ato único; percentual, abrangência e data são qualificadores.",
+    "confianca": "alta"
+   },
+   {
+    "id": "79fcd96579ef",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo do momento em que drone atingiu navio\" tem a gravação como objeto da alegação. Um único evento alegado.",
+    "confianca": "alta"
+   },
+   {
+    "id": "42f647db170c",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"tiveram um bate-boca antes da sessão do STF\" afirma um evento, não a autenticidade de uma mídia. Fato único com data como qualificador.",
+    "confianca": "media"
+   },
+   {
+    "id": "27bb2a60bc8d",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo de ataque de Israel a prédios no Irã\" é uma alegação sobre o que a gravação mostra. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "9fa22d792239",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Haddad é responsável por taxação de 27,5% do fisiculturista\" é uma atribuição única de responsabilidade.",
+    "confianca": "alta"
+   },
+   {
+    "id": "2bd958a46e1e",
+    "nao_textual": "sim",
+    "composta": "sim",
+    "justificativa": "\"Vídeo mostra bombardeio dos Estados Unidos\" põe a gravação como objeto da alegação, e a lista de alvos \"centros de comando, radares e fábricas de drones\" traz fatos que podem receber vereditos diferentes.",
+    "confianca": "media"
+   },
+   {
+    "id": "49a0a82cce96",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois fatos independentes: \"foi classificado pela OEA como um país governado por um ditador\" e \"Não fará parte da comissão de Direito\".",
+    "confianca": "alta"
+   },
+   {
+    "id": "7237f5ff0aae",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Patente da vacina contra hantavirus é de 2025\" afirma uma única data.",
+    "confianca": "alta"
+   },
+   {
+    "id": "9f86ac3875fb",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra urnas eletrônicas\" tem a gravação como objeto e o veredito depende do que ela registra. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "f02670356a50",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra Bolsonaro recebendo atendimento médico\" coloca a gravação como objeto da alegação. Um só fato.",
+    "confianca": "alta"
+   },
+   {
+    "id": "ef68f99a982e",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula anunciou que dará asilo político a Maduro\" é uma única declaração atribuída.",
+    "confianca": "alta"
+   },
+   {
+    "id": "232529c4db38",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula disse que o Brasil está sob ameaça real de invasão\" afirma uma declaração única; a visita é contexto.",
+    "confianca": "alta"
+   },
+   {
+    "id": "26aca3a654a7",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra estado final da cápsula\" tem a imagem como objeto da alegação. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "4c9857aae7ab",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra pisão de Messi contra Spence\" depende de a imagem ser autêntica. Um só fato.",
+    "confianca": "alta"
+   },
+   {
+    "id": "2c95d6da5e46",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra traficantes fortemente armados\" tem a gravação como objeto da alegação. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "e88e88036ede",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra Trump gritando com Lula\" depende da autenticidade da imagem. Um só fato.",
+    "confianca": "alta"
+   },
+   {
+    "id": "16cff75647ec",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra rua destruída por terremotos\" tem a imagem como objeto da alegação. Afirma um único conteúdo.",
+    "confianca": "alta"
+   },
+   {
+    "id": "407ca22e10bd",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois fatos separáveis: \"STF suspende todas as prisões de Bolsonaro\" e \"ele está elegível novamente\", que podem ter vereditos distintos.",
+    "confianca": "alta"
+   },
+   {
+    "id": "6aca11b28d95",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula diz 'gasolina tá cara? Vá a pé'\" afirma que a frase foi dita, o que é um fato sobre a pessoa, não sobre a autenticidade de uma mídia nomeada no texto. Declaração única.",
+    "confianca": "media"
+   },
+   {
+    "id": "c616a75c732a",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "\"relacionadas ao aumento de casos de infarto e AVC\" afirma dois desfechos distintos, que poderiam receber vereditos diferentes.",
+    "confianca": "media"
+   },
+   {
+    "id": "1ee3bf325412",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "O fato central é único: \"anunciou seu afastamento temporário\"; o \"debate acalorado\" e a véspera do julgamento funcionam como contexto, ainda que possam ser lidos como fato próprio.",
+    "confianca": "media"
+   },
+   {
+    "id": "ddb53da4623e",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Hugo Motta fez Pix de R$ 12 milhões para Ramagem\" é um ato único com valor como qualificador.",
+    "confianca": "alta"
+   }
+  ]
+ },
+ "anotadorB": {
+  "itens": [
+   {
+    "id": "b7da871f4f21",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "A alegação afirma um número de público, \"teve 41,8 mil manifestantes\", sem depender de mídia. Os dois números citados (\"41 mil\" e \"41,8 mil\") descrevem o mesmo fato único, então não é composta.",
+    "confianca": "media"
+   },
+   {
+    "id": "4c3e93a702ad",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Manifestantes protestam contra o Congresso Nacional e o presidente da Câmara Hugo Motta\" afirma um fato de evento, não tem mídia como objeto. Um único ato de protesto com dois alvos.",
+    "confianca": "media"
+   },
+   {
+    "id": "f35f054b1587",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"anulou uma sentença judicial em benefício próprio\" é um único ato, com o motivo como qualificador. Nenhuma mídia é objeto da alegação.",
+    "confianca": "alta"
+   },
+   {
+    "id": "32b2312b0706",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra prefeito bolsonarista agradecendo Lula\" tem o vídeo como objeto da alegação. Um único fato alegado.",
+    "confianca": "alta"
+   },
+   {
+    "id": "326071fc4966",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "\"promove a regulação hormonal e combate a queda de cabelo e a dor de cabeça\" é uma lista de três efeitos que poderiam receber vereditos diferentes. Não há mídia envolvida.",
+    "confianca": "alta"
+   },
+   {
+    "id": "536ad85177d3",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra idosa resistindo à ação de desapropriação\" tem o vídeo como objeto. Um fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "0d5aae035185",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foram divulgadas fotos comprometedoras de Trump com criança\" depende de o que a foto mostra e de sua autenticidade. Um único fato.",
+    "confianca": "alta"
+   },
+   {
+    "id": "dfee4b9f039f",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois fatos independentes: \"tem fortuna milionária\" e \"teve R$ 18 milhões em impostos da Receita Federal suspensos pelo Supremo\". Poderiam receber vereditos diferentes.",
+    "confianca": "alta"
+   },
+   {
+    "id": "e30454bedcc1",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra como o PT deixou Salvador\" tem o vídeo como objeto da alegação. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "c2003ff5cc55",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"PF descobriu que Alexandre de Moraes recebeu dinheiro para condenar Jair Bolsonaro\" afirma um fato, com a atribuição à PF como qualificador. Nenhuma mídia é objeto.",
+    "confianca": "media"
+   },
+   {
+    "id": "0c7882fa489d",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Duas afirmações separáveis: a vacina \"é 'experimental'\" e \"fez pessoas de 'cobaias'\". Cada uma poderia receber veredito próprio.",
+    "confianca": "media"
+   },
+   {
+    "id": "82d6fea243ce",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"suspende direito de Bolsonaro contar com seguranças e carros oficiais\" é um único ato decisório com dois objetos. Alegação textual.",
+    "confianca": "media"
+   },
+   {
+    "id": "079a662e5859",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra polícia americana prendendo jogador da Guatemala\" tem o vídeo como objeto. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "c2e8faad511a",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "O fato afirmado é o ato de Trump, \"exibiu foto de Lula afirmando que ele está proibido de entrar nos EUA\"; a foto é instrumento dentro do ato, não o objeto a autenticar. Caso limítrofe, porque o veredito pode acabar dependendo da imagem.",
+    "confianca": "baixa"
+   },
+   {
+    "id": "653c418227d8",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "\"Fuzis da Venezuela e de Cuba foram encontrados no Complexo do Alemão\" afirma duas origens que poderiam receber vereditos distintos. Alegação textual.",
+    "confianca": "alta"
+   },
+   {
+    "id": "7d72bb23a06b",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Jair Bolsonaro sai do hospital em pé acenando para apoiadores\" afirma um fato de evento, ainda que a agência provavelmente tenha checado por vídeo. Um único fato.",
+    "confianca": "media"
+   },
+   {
+    "id": "cc66fe2b1026",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Pesquisa Datafolha mostra que Lula lidera com 17 pontos percentuais\" é um único resultado numérico. Sem mídia como objeto.",
+    "confianca": "alta"
+   },
+   {
+    "id": "e7d220536a77",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois fatos encadeados e separáveis: \"A Amazônia não afeta o clima do mundo\" e \"só tem 1% do território global\". O percentual pode ser correto e a conclusão não.",
+    "confianca": "media"
+   },
+   {
+    "id": "23d8f19ce053",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra Lula em frente a carro alegórico\" tem a foto como objeto da alegação. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "97e279b41b9a",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Ministros ... batem boca em sessão sobre mensagens de Daniel Vorcaro\" afirma um fato de evento, sem mídia como objeto. Um único episódio.",
+    "confianca": "media"
+   },
+   {
+    "id": "e9510aabb577",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Governo autoriza bloqueio total do Bolsa Família a partir de novembro de 2025\" é um único ato, com data e abrangência como qualificadores.",
+    "confianca": "alta"
+   },
+   {
+    "id": "b13dae540f5f",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "O fato é \"Fux dá lição de moral em colegas do STF\"; \"Após fala de Moraes\" e \"em meio a julgamento de Bolsonaro\" são qualificadores de contexto. Alegação textual.",
+    "confianca": "media"
+   },
+   {
+    "id": "7b56a1dc5583",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Previsão de Pelé sobre hexa do Brasil na Copa do Mundo\" afirma, no texto, que Pelé fez a previsão, sem citar vídeo, áudio ou imagem. Marco como textual, mas o enunciado é curto demais para descartar que o objeto seja uma gravação.",
+    "confianca": "baixa"
+   },
+   {
+    "id": "c3d4d952bae2",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula voltou a prometer picanha durante o período eleitoral\" é um único ato de fala com qualificador temporal.",
+    "confianca": "alta"
+   },
+   {
+    "id": "9011f85d1bb8",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois fatos: \"TSE derruba decisão que proibia preso de votar\" e \"agora presidiários poderão votar normalmente\". A decisão pode existir sem que a consequência afirmada se sustente.",
+    "confianca": "media"
+   },
+   {
+    "id": "5288c9021515",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "É um único ato de fala atribuído a Maduro, \"diz que Moraes, Mendes e Toffoli receberam R$ 38 milhões\"; os três nomes integram o mesmo fato alegado. Caso limítrofe pela lista de ministros.",
+    "confianca": "media"
+   },
+   {
+    "id": "3c41ed9d2613",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Repórter da Globo é expulsa da área de entrevistas\" afirma um fato de evento, não a autenticidade de uma mídia. Fato único.",
+    "confianca": "media"
+   },
+   {
+    "id": "3ca810956ec7",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois atos distintos: \"desbloqueou 'emendas de 100 anos' de Bolsonaro\" e \"descobriu roubo envolvendo metade dos deputados\". Vereditos independentes.",
+    "confianca": "alta"
+   },
+   {
+    "id": "b1f0f10bbcde",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra Flávio Bolsonaro sendo recebido por apoiadores em Maceió\" tem o vídeo como objeto, inclusive quanto a quem aparece. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "955dc02a06f5",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula chamou Erika Hilton de 'ele'\" é um único ato de fala. O texto não toma mídia por objeto.",
+    "confianca": "media"
+   },
+   {
+    "id": "f5d7b9acb7f0",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeos mostram homenagem a líder iraniano morto\" tem os vídeos como objeto da alegação. Um único fato.",
+    "confianca": "alta"
+   },
+   {
+    "id": "a793187aafe2",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "O fato é \"fez um Pix de R$ 12 milhões em recursos públicos ao deputado ... Ramagem\"; \"condenado e foragido\" são qualificadores do beneficiário. Alegação textual.",
+    "confianca": "media"
+   },
+   {
+    "id": "7d689710fdcf",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula culpa Deus pelos problemas do Nordeste\" é um único ato de fala. Sem mídia como objeto.",
+    "confianca": "alta"
+   },
+   {
+    "id": "13c2ad29d09b",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"PF conclui que troca de mensagens ... não apresenta indícios de crime\" é uma única conclusão atribuída. Alegação textual.",
+    "confianca": "alta"
+   },
+   {
+    "id": "10e22c18456a",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Eduardo Bolsonaro foi condenado por traição à pátria\" é um único fato jurídico. Sem mídia envolvida.",
+    "confianca": "alta"
+   },
+   {
+    "id": "2cd6d9bb58f0",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois atos de atores diferentes: o \"dinheiro oferecido por Elon Musk\" e a recusa, \"ONU recusou\". A oferta poderia ser real e a recusa não, o que daria vereditos distintos. Leitura discutível, já que a recusa pressupõe a oferta.",
+    "confianca": "baixa"
+   },
+   {
+    "id": "01a0fb5eef8c",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Globo inflou números da pandemia para prejudicar Bolsonaro\" é um ato único, com a intenção como qualificador.",
+    "confianca": "media"
+   },
+   {
+    "id": "2950aec77a49",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"sofreu uma invasão hacker que roubou R$ 3 bilhões\" descreve um evento único com o valor como qualificador. Fica no limite, porque a invasão poderia existir com outro valor.",
+    "confianca": "baixa"
+   },
+   {
+    "id": "3a69ebf8ade9",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"instituiu imposto de 44% sobre todos os aluguéis residenciais a partir de 2026\" é um único ato, com alíquota, abrangência e data como qualificadores.",
+    "confianca": "alta"
+   },
+   {
+    "id": "79fcd96579ef",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo do momento em que drone atingiu navio de GNL\" tem o vídeo como objeto da alegação. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "42f647db170c",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"tiveram um bate-boca antes da sessão do STF nesta terça-feira\" afirma um fato de evento com qualificador temporal, sem mídia como objeto.",
+    "confianca": "media"
+   },
+   {
+    "id": "27bb2a60bc8d",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo de ataque de Israel a prédios no Irã\" tem o vídeo como objeto e o veredito depende do que ele mostra. Um único fato.",
+    "confianca": "alta"
+   },
+   {
+    "id": "9fa22d792239",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Haddad é responsável por taxação de 27,5% do fisiculturista Ramon Dino\" é uma única atribuição de responsabilidade. Alegação textual.",
+    "confianca": "alta"
+   },
+   {
+    "id": "2bd958a46e1e",
+    "nao_textual": "sim",
+    "composta": "sim",
+    "justificativa": "\"Vídeo mostra bombardeio\" põe o vídeo como objeto, e \"destruindo centros de comando, radares e fábricas de drones\" é uma lista de alvos com vereditos possivelmente distintos.",
+    "confianca": "media"
+   },
+   {
+    "id": "49a0a82cce96",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois fatos: \"foi classificado pela OEA, como um país governado por um ditador\" e \"Não fará parte da comissão de Direito\". Vereditos independentes.",
+    "confianca": "alta"
+   },
+   {
+    "id": "7237f5ff0aae",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Patente da vacina contra hantavirus é de 2025\" é um único fato datado. Sem mídia envolvida.",
+    "confianca": "alta"
+   },
+   {
+    "id": "9f86ac3875fb",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra urnas eletrônicas que foram encontradas em comitê do PT\" tem o vídeo como objeto, e o veredito depende de onde e quando ele foi feito. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "f02670356a50",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra Bolsonaro recebendo atendimento médico na sede da PF após prisão\" tem o vídeo como objeto. Um único fato.",
+    "confianca": "alta"
+   },
+   {
+    "id": "ef68f99a982e",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula anunciou que dará asilo político a Maduro\" é um único ato de fala. Sem mídia como objeto.",
+    "confianca": "alta"
+   },
+   {
+    "id": "232529c4db38",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula disse que o Brasil está sob ameaça real de invasão\" é um único ato de fala; \"durante visita de Cyril Ramaphosa\" é qualificador de contexto.",
+    "confianca": "alta"
+   },
+   {
+    "id": "26aca3a654a7",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra estado final da cápsula que levou os astronautas à Lua\" tem a foto como objeto. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "4c9857aae7ab",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra pisão de Messi contra Spence\" tem a foto como objeto e o veredito depende de sua autenticidade. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "2c95d6da5e46",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Vídeo mostra traficantes fortemente armados antes de operação na Penha\" tem o vídeo como objeto. Um único fato.",
+    "confianca": "alta"
+   },
+   {
+    "id": "e88e88036ede",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra Trump gritando com Lula durante reunião na Casa Branca\" tem a foto como objeto. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "16cff75647ec",
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Foto mostra rua destruída por terremotos na América Latina\" tem a foto como objeto e o veredito depende de quando e onde ela foi feita. Fato único.",
+    "confianca": "alta"
+   },
+   {
+    "id": "407ca22e10bd",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois fatos: \"STF suspende todas as prisões de Bolsonaro\" e \"ele está elegível novamente\". Cada um pode receber veredito próprio.",
+    "confianca": "alta"
+   },
+   {
+    "id": "6aca11b28d95",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Lula diz 'gasolina tá cara? Vá a pé'\" afirma um ato de fala, sem tomar áudio ou vídeo como objeto no texto. Fato único, embora o veredito possa depender de uma gravação.",
+    "confianca": "media"
+   },
+   {
+    "id": "c616a75c732a",
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "\"relacionadas ao aumento de casos de infarto e AVC entre jovens\" junta dois desfechos que poderiam receber vereditos diferentes. Alegação textual.",
+    "confianca": "media"
+   },
+   {
+    "id": "1ee3bf325412",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "O fato é \"anunciou seu afastamento temporário\"; \"após um debate acalorado na véspera de um julgamento crítico do STF\" é contexto qualificador. Sem mídia como objeto.",
+    "confianca": "media"
+   },
+   {
+    "id": "ddb53da4623e",
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"Hugo Motta fez Pix de R$ 12 milhões para Ramagem\" é um único ato com valor como qualificador. Alegação textual.",
+    "confianca": "alta"
+   }
+  ]
+ },
+ "divergencias_AB": [
+  {
+   "id": "c2e8faad511a",
+   "A": {
+    "nao_textual": "sim",
+    "composta": "nao",
+    "justificativa": "\"Trump exibiu foto de Lula\" coloca uma foto como objeto da alegação, e o veredito passa por ela existir e mostrar o que se diz. Enquadramento limítrofe, porque o ato central é a declaração de proibição."
+   },
+   "B": {
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "O fato afirmado é o ato de Trump, \"exibiu foto de Lula afirmando que ele está proibido de entrar nos EUA\"; a foto é instrumento dentro do ato, não o objeto a autenticar. Caso limítrofe, porque o veredito pode acabar dependendo da imagem."
+   }
+  },
+  {
+   "id": "2cd6d9bb58f0",
+   "A": {
+    "nao_textual": "nao",
+    "composta": "nao",
+    "justificativa": "\"ONU recusou dinheiro oferecido por Elon Musk\" tem a recusa como fato central e a oferta como pressuposto do mesmo episódio."
+   },
+   "B": {
+    "nao_textual": "nao",
+    "composta": "sim",
+    "justificativa": "Dois atos de atores diferentes: o \"dinheiro oferecido por Elon Musk\" e a recusa, \"ONU recusou\". A oferta poderia ser real e a recusa não, o que daria vereditos distintos. Leitura discutível, já que a recusa pressupõe a oferta."
+   }
+  }
+ ],
+ "adjudicacao": {
+  "itens": [
+   {
+    "id": "c2e8faad511a",
+    "decisao_nao_textual": "nao",
+    "decisao_composta": "nao",
+    "motivo": "A marca de B se sustenta. O critério tem uma cláusula de corte explícita: alegação que afirma um fato é textual, mesmo quando a agência verificou por mídia. Aqui o fato afirmado é o ato de Trump — \"Trump exibiu foto de Lula afirmando que ele está proibido de entrar nos EUA\" — e o veredito da Aos Fatos recai sobre a proibição de entrada, não sobre a autenticidade da foto. A foto é instrumento dentro do ato. Caso limite porque, lido ao pé da letra, o critério diz \"tem como objeto uma foto\" e \"foto de Lula\" é literalmente o objeto gramatical de \"exibiu\"; o texto não separa objeto gramatical de objeto a autenticar. Faltaria ao critério a frase que falta: nao_textual = sim só quando a mídia é o que precisa ser autenticado para o veredito fechar, e não quando ela aparece como instrumento de um ato atribuído a alguém.",
+    "caso_limite": true
+   },
+   {
+    "id": "2cd6d9bb58f0",
+    "decisao_nao_textual": "nao",
+    "decisao_composta": "nao",
+    "motivo": "A marca de A se sustenta. O fato afirmado é a recusa — \"ONU recusou\" — e \"dinheiro oferecido por Elon Musk para acabar com a fome mundial\" é oração reduzida que qualifica o objeto, pressuposto do mesmo episódio. Isso cai na ressalva do critério: um único fato e seus qualificadores não é composta. B está certo em notar que oferta e recusa poderiam divergir, mas elas não dividem o veredito: se a oferta não existiu, a recusa já é falsa, então não há dois vereditos possíveis. Caso limite porque o critério lista \"dois atos\" como gatilho sem dizer o que fazer quando um dos atos vem pressuposto e o outro depende dele. Faltaria dizer que só contam como fatos separados os que podem receber vereditos independentes, isto é, em que a falsidade de um não arrasta o outro.",
+    "caso_limite": true
+   }
+  ],
+  "padrao_das_divergencias": "A discordância é sempre a mesma: o que fazer com material sintaticamente subordinado — uma foto que entra como instrumento, uma oferta que entra como oração reduzida. A promove esse material a objeto a autenticar e puxa nao_textual para sim; B promove esse material a segundo fato e puxa composta para sim. Cada anotador infla uma categoria diferente pelo mesmo erro de leitura, tratando complemento como asserção principal. Isso aponta para a lacuna do critério escrito: ele lista gatilhos de superfície (\"objeto é foto\", \"dois atos\") sem dizer que o teste real é o veredito — a mídia conta quando autenticá-la decide o caso, e os fatos contam como dois quando podem receber vereditos independentes. Com esse teste escrito, as duas divergências fechariam sozinhas."
+ }
+}

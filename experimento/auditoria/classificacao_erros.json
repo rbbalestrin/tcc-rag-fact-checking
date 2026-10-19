@@ -1,0 +1,506 @@
+{
+ "qwen": [
+  {
+   "itens": [
+    {
+     "id": "041d0eb349a6",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 2 traz o fato real por tras do boato: o BB responde a uma acao civil de R$ 841 bilhoes, o que foi inflado para virar 'rombo' e alerta de saque. A analise cita esses processos ('nem processos criminais contra a instituicao', 'processos judiciais mencionados anteriormente'), ou seja, usa a evidencia relevante, e ainda assim conclui que o texto foi inventado do zero.",
+     "confianca": "media"
+    },
+    {
+     "id": "060e0a3baebd",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 1 diz explicitamente que as pecas sao enganosas porque omitem a soberania brasileira ao falar de uma investigacao comercial real dos EUA sobre o Pix, e a Checagem 3 mostra tarifa real da Caixa para PJ. A analise usa as duas (fala de jurisdicao, soberania e das discussoes internas sobre tarifas para empresas) e mesmo assim chama a narrativa de inventada do zero.",
+     "confianca": "alta"
+    },
+    {
+     "id": "197837f1efb6",
+     "tipo": "sem_relevante",
+     "justificativa": "As tres checagens tratam de idade minima de aposentadoria (67 anos, estudo independente, reforma alema) e de regras de contribuicao de 2019. Nenhuma toca na desvinculacao entre salario minimo e beneficio, que e o nucleo da alegacao. O bloco e vizinho tematico, nao evidencia: o modelo nao tinha como alcancar o rotulo de referencia.",
+     "confianca": "media"
+    },
+    {
+     "id": "19829afb574e",
+     "tipo": "sem_relevante",
+     "justificativa": "As tres checagens sao sobre outras falas de Lula (deboche de endividados, gasolina/andar a pe, pobre passar fome). Nenhuma recupera o discurso real por tras da frase sobre saude, que e o que sustentaria o rotulo enganoso. O modelo percebeu o padrao de descontextualizacao, mas nao havia no bloco o fato real a ser apontado.",
+     "confianca": "media"
+    },
+    {
+     "id": "1986b1a96e17",
+     "tipo": "referencia",
+     "justificativa": "A Checagem 3 e praticamente a mesma alegacao (Trump viria pessoalmente ao Brasil com Exercito contra Lula) e o proprio Estadao Verifica a rotulou como Falso, dizendo que nao existe qualquer registro das declaracoes e que o video monta imagens de outros pronunciamentos. Com isso no bloco, responder 'falso' e defensavel, e o rotulo 'enganoso' da referencia para este item fica discutivel.",
+     "confianca": "media"
+    },
+    {
+     "id": "1ee3bf325412",
+     "tipo": "sem_relevante",
+     "justificativa": "O bloco traz Merval Pereira fora de contexto, suposto afastamento de Alexandre de Moraes e regras sobre alteracao de voto no STF. Nada sobre Malu Gaspar nem sobre o episodio que teria originado a alegacao. Recuperacao fraca tambem nas similaridades (0,50 a 0,47).",
+     "confianca": "alta"
+    },
+    {
+     "id": "20ca7e252711",
+     "tipo": "sem_relevante",
+     "justificativa": "As checagens cobrem laudo supostamente falsificado por Moraes, escolha de delegados por Mendonca e pedido de prisao preventiva. Nenhuma trata do suposto afastamento de Andrei Rodrigues nem da fala sobre mafia, fuzis e metralhadoras, que seria o fato real distorcido. O atrito Mendonca/PF aparece, mas sem o evento concreto que ancora a alegacao.",
+     "confianca": "media"
+    },
+    {
+     "id": "21369ab01d25",
+     "tipo": "sem_relevante",
+     "justificativa": "O nucleo real da alegacao e a estrada aberta no Para no contexto da COP30; nenhuma das tres checagens trata disso. O bloco traz um negacionista sobre a Amazonia, um video de Trump feito com IA sobre Lula e uma checagem de 2019 sobre estacoes meteorologicas. Sem a evidencia do desmatamento real, o rotulo de referencia era inalcancavel.",
+     "confianca": "media"
+    },
+    {
+     "id": "2297e50fda44",
+     "tipo": "sem_relevante",
+     "justificativa": "As similaridades sao as mais baixas do lote (0,38) e o bloco so traz vacinas: mortes atribuidas a imunizantes, glifosato em vacinas infantis e grafeno. Nada sobre mofo, parabenos, protetor solar em spray ou cosmeticos, que sao os produtos da alegacao e onde esta o fato real exagerado.",
+     "confianca": "alta"
+    },
+    {
+     "id": "3cc744f4c45e",
+     "tipo": "sem_relevante",
+     "justificativa": "Nenhuma das tres checagens trata do IOF. O bloco traz Plano Safra e TJLP, desconto de 35% no FGTS e um pronunciamento de Lula editado. O cronograma real de reducao do IOF de 6,38% para 3,5%, que e o fato por tras, nao aparece em lugar algum do bloco.",
+     "confianca": "alta"
+    },
+    {
+     "id": "4399125541f6",
+     "tipo": "sem_relevante",
+     "justificativa": "As checagens tratam de voto de Lula em Boulos, de 'acabar com o Congresso' e da inelegibilidade de Bolsonaro. A Checagem 2 repete o mecanismo (video cortado), mas nenhuma recupera a fala real sobre eleicoes de 2026 que sustentaria o rotulo enganoso.",
+     "confianca": "media"
+    },
+    {
+     "id": "465ac7265a34",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 1 e o molde exato do caso: Lula criticando a mentalidade elitista de que 'pobre nao precisa estudar' foi recortado para parecer que ele defendia isso, e a agencia rotulou enganoso. A analise cita esse padrao e ate admite que Lula criticou o SUS em momentos especificos, portanto usa a evidencia, mas conclui que a frase foi inventada.",
+     "confianca": "media"
+    },
+    {
+     "id": "49a0a82cce96",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 1 entrega o fato real: a OEA, via Comissao de Peritos do mecanismo anticorrupcao, criticou decisoes de Toffoli, e a propria agencia chamou a extrapolacao de enganosa. A analise reproduz isso ('a OEA emitiu criticas pontuais sobre decisoes especificas do STF relacionadas a Lava Jato') e mesmo assim classifica como falso.",
+     "confianca": "alta"
+    },
+    {
+     "id": "5167356a5d8b",
+     "tipo": "mal_interpretada",
+     "justificativa": "As Checagens 1 e 2 tratam de falas reais de Lula sobre mentira e golpe recortadas de contexto, com rotulos de enganoso/falso por descontextualizacao, o que aponta para distorcao de um discurso existente. A analise discute essas checagens e ainda assim rejeita a alegacao por 'nao ser fato verificavel', raciocinio que foge do esquema de duas classes.",
+     "confianca": "baixa"
+    },
+    {
+     "id": "51f2122b98ce",
+     "tipo": "sem_relevante",
+     "justificativa": "O bloco traz capa falsa da Time com Bolsonaro, montagem de capa da Veja e video de Lula feito com IA. Trata do mecanismo de capa adulterada, mas nenhuma checagem aborda a presenca real de Lula na Time nem a edicao especifica alegada, que e o fato distorcido no item.",
+     "confianca": "media"
+    },
+    {
+     "id": "5e2d83fedd5a",
+     "tipo": "sem_relevante",
+     "justificativa": "As checagens cobrem prescricao de ressarcimento no STF, financiamento privado do evento Leis e Likes e um suposto ataque da OCDE ao STF. Nenhuma trata do acordo entre STF e Unesco nem dos pagamentos reais que estariam por tras da alegacao de R$ 50 milhoes sem registro contabil.",
+     "confianca": "media"
+    },
+    {
+     "id": "6c1118d00f5b",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 1 (Comprova, veridica) explica que o imposto de importacao de 60% incide sobre produto mais frete e que ainda soma ICMS, o que faz a carga efetiva se aproximar de 100% e e exatamente o fato real exagerado na alegacao. A analise cita o numero de 60% dessas checagens, descarta o resto e conclui falso.",
+     "confianca": "alta"
+    },
+    {
+     "id": "71b6c1d0859a",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 2 mostra que ha cancelamentos reais no Bolsa Familia (queda no numero de familias atendidas, so muito menor do que o alegado) e a Checagem 3 mostra revisao real de prazos sem fim do programa. A analise usa essas checagens, falando em dados desatualizados e declaracao fora de contexto, e ainda assim diz que a alegacao carece de base factual.",
+     "confianca": "media"
+    },
+    {
+     "id": "7237f5ff0aae",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 1 trata justamente de hantavirus em documento real da Pfizer, de 2021, lido errado como lista de efeitos adversos. A analise reconhece que as pecas 'misturam documentos reais de monitoramento com interpretacoes erroneas', que e a definicao de enganoso, e conclui falso. Classificacao com ressalva: nao da para confirmar pelo bloco qual e a patente real por tras da data de 2025.",
+     "confianca": "baixa"
+    },
+    {
+     "id": "78df90978440",
+     "tipo": "sem_relevante",
+     "justificativa": "As tres checagens tratam de audio dublado por IA ('taxar tudo') e da proposta de 10% de IR para altas rendas. Nenhuma trata da comparacao entre impostos criados nos governos Bolsonaro e Lula, que e a fala real por tras do item. O bloco e tematicamente proximo (Haddad e tributos) e factualmente inutil.",
+     "confianca": "media"
+    }
+   ],
+   "observacoes": "Os 20 itens tem o mesmo formato de erro (referencia enganoso, modelo falso), o que sugere vies sistematico do Qwen para 'falso' quando nao encontra o fato real explicitado no bloco. Em 11 itens a recuperacao entregou checagens apenas do mesmo assunto ou do mesmo mecanismo de desinformacao, sem o evento concreto que ancora a alegacao, e nesses casos o acerto era praticamente inalcancavel: o gargalo e recuperacao, nao raciocinio. Nos 7 itens classificados como mal_interpretada ha um padrao claro: o modelo reconhece na propria analise que existe fato real distorcido (processo de R$ 841 bilhoes, investigacao dos EUA sobre o Pix, critica real da OEA a Toffoli, imposto de 60% mais ICMS, cancelamentos reais no Bolsa Familia, documento real da Pfizer) e, na frase seguinte, conclui que a alegacao foi inventada, ou seja, ele aplica mal a fronteira entre as duas classes em vez de ignorar a evidencia. Nao houve nenhum caso de 'ignorada': quando a evidencia relevante estava no bloco, o modelo sempre a mencionou, o que reforca a leitura de erro de decisao e nao de leitura. Sobre o rotulo de referencia, o item 1986b1a96e17 e o mais discutivel, porque a propria Estadao Verifica rotulou como Falso uma alegacao quase identica presente no bloco; alem dele, 5167356a5d8b (promessa politica, nao fato verificavel) e 19829afb574e levantam duvida sobre a consistencia entre agencias na fronteira falso/enganoso."
+  },
+  {
+   "itens": [
+    {
+     "id": "7b2d13354ef0",
+     "tipo": "referencia",
+     "justificativa": "A checagem 1 do bloco (Estadao Verifica) trata exatamente da mesma fala de Lula no evento do reembolso-creche e conclui 'enganoso': o trecho 'quem e que vai dar janta para aquela crianca' existe no discurso real e foi recortado. O Aos Fatos rotulou a variante como 'falso'. Ha divergencia direta entre agencias sobre o mesmo fato, e o veredito do modelo (enganoso) e o que a evidencia disponivel sustenta.",
+     "confianca": "alta"
+    },
+    {
+     "id": "7f91d59c4445",
+     "tipo": "sem_relevante",
+     "justificativa": "As tres checagens tratam apenas da inelegibilidade de Jair Bolsonaro para 2026. Nenhuma menciona Jair Renan nem qualquer operacao policial contra ele, que e o fato por tras da alegacao. O modelo raciocinou por analogia com o pai porque nao tinha o que usar.",
+     "confianca": "alta"
+    },
+    {
+     "id": "89033e9b6a38",
+     "tipo": "sem_relevante",
+     "justificativa": "O bloco cobre sancoes inexistentes aos bens de Moraes e falsas intimacoes do Congresso dos EUA. Nada sobre gasto publico, contratacao de escritorio de advocacia ou os R$ 20 milhoes, que e o fato real distorcido na alegacao.",
+     "confianca": "alta"
+    },
+    {
+     "id": "89bdf4bcfa0b",
+     "tipo": "sem_relevante",
+     "justificativa": "Nenhuma das tres checagens trata da metodologia do PIB nem da revisao do IBGE que inclui atividades ilegais e apostas. As evidencias sao sobre lista de feitos de Lula, dados economicos citados por ele e pronunciamento editado. O modelo nao tinha como alcancar o nucleo real da alegacao.",
+     "confianca": "alta"
+    },
+    {
+     "id": "8ab8b5792fe9",
+     "tipo": "sem_relevante",
+     "justificativa": "As checagens tratam de reducao de impostos por Bolsonaro, do boato sobre Flavio e a isencao do IR e de fotos de IA de Flavio com Trump. Nenhuma menciona o tarifaco nem declaracoes de Flavio sobre taxacao do Brasil, que e o fato por tras da alegacao.",
+     "confianca": "alta"
+    },
+    {
+     "id": "9144682c93e2",
+     "tipo": "sem_relevante",
+     "justificativa": "O bloco traz uma montagem de g1 sobre R$ 985 milhoes, um video com voz clonada de Nikolas e um caso de repasses ao Amazonas. Nenhuma checagem trata dos R$ 580 milhoes do SUS nem do dado orcamentario real que a AFP considerou distorcido. A analogia com a Serasa feita pelo modelo e um substituto, nao evidencia.",
+     "confianca": "alta"
+    },
+    {
+     "id": "93f49dbc7785",
+     "tipo": "mal_interpretada",
+     "justificativa": "As checagens 1 e 2 contem o fato real por tras da alegacao: a PGR denunciou e pediu condenacao de Gleisi no caso Petrobras, e ela foi absolvida em 2018, com denuncias rejeitadas pelo STF. Isso configura fato real deslocado no tempo, ou seja, enganoso. O modelo citou essas checagens e ainda assim concluiu que o pedido da PGR foi inventado do zero.",
+     "confianca": "media"
+    },
+    {
+     "id": "941ed7000a01",
+     "tipo": "sem_relevante",
+     "justificativa": "Nenhuma das tres checagens trata de pesquisa de aprovacao ou desaprovacao de Lula. A checagem 3, sobre os 39% de votos, e de outro tema e foi usada pelo modelo apenas como contraste retorico. Sem numero real de pesquisa no bloco, nao havia base para o rotulo de referencia.",
+     "confianca": "alta"
+    },
+    {
+     "id": "9f8d94572ff9",
+     "tipo": "sem_relevante",
+     "justificativa": "O bloco tem uma fala de Lula no Chile distorcida, um video antigo da Globo e uma frase que Lula nao disse. Nenhuma checagem traz o discurso em que estaria a frase sobre falcatrua do Tribunal Eleitoral, que e o fato real recortado segundo o Estadao.",
+     "confianca": "media"
+    },
+    {
+     "id": "9fa22d792239",
+     "tipo": "sem_relevante",
+     "justificativa": "As checagens tratam do imposto minimo de 10% para rendas altas, da fala sobre bets e de um video adulterado por IA. Nenhuma menciona a aliquota de 27,5% do IR, que ja existia antes de Haddad, nem o premio de Ramon Dino, que e o nucleo factual da alegacao. Caso de fronteira: a checagem 1 da contexto tributario generico, mas nao o fato especifico.",
+     "confianca": "media"
+    },
+    {
+     "id": "a05c8b2cb667",
+     "tipo": "sem_relevante",
+     "justificativa": "A checagem 1 trata de vaias a Lula no Amapa com audio adulterado, nao de Alcolumbre. As outras duas sao sobre Moraes e Marcos do Val. O episodio real que a AFP considerou descontextualizado nao esta no bloco.",
+     "confianca": "media"
+    },
+    {
+     "id": "a6566abd04df",
+     "tipo": "sem_relevante",
+     "justificativa": "Nenhuma checagem menciona Jaques Wagner nem qualquer proposta de adiamento das eleicoes. A checagem 2 trata da fala de Lula no Chile, tema vizinho mas de outro protagonista e outro fato. O modelo preencheu a lacuna com reconhecimento de padrao.",
+     "confianca": "alta"
+    },
+    {
+     "id": "a7612f1ee965",
+     "tipo": "sem_relevante",
+     "justificativa": "As tres checagens sao sobre boatos do caso Banco Master (atentado a Mendonca, ordem de remocao atribuida a Moraes, pagamento a Malu Gaspar). Nenhuma trata da posicao dos ministros quanto a quebra de sigilo, que e o fato real distorcido.",
+     "confianca": "alta"
+    },
+    {
+     "id": "b0942d28b097",
+     "tipo": "sem_relevante",
+     "justificativa": "O bloco cobre quarto secreto, aviao presidencial e a data de inicio da fraude do INSS. Nada sobre gastos com alfaiataria, o alfaiate citado ou o valor de R$ 31 milhoes, que e o dado real inflado ou mal atribuido na alegacao.",
+     "confianca": "alta"
+    },
+    {
+     "id": "b2651985bbc2",
+     "tipo": "sem_relevante",
+     "justificativa": "A alegacao e sobre pedido de ajuda do Rio de Janeiro, e as tres checagens recuperadas tratam do Rio Grande do Sul (enchentes de 2024). A recuperacao confundiu RJ com RS, e a propria analise do modelo reescreve a alegacao como se fosse sobre o RS. Nao havia nada utilizavel no bloco.",
+     "confianca": "alta"
+    },
+    {
+     "id": "c30e7539001a",
+     "tipo": "sem_relevante",
+     "justificativa": "As checagens tratam de turbocancer, CoronaVac e vacina de HPV. Nenhuma menciona o SV40 nem a sequencia promotora encontrada em fragmentos de DNA, que e o elemento real por tras da distorcao. O modelo respondeu com conhecimento proprio, nao com evidencia.",
+     "confianca": "alta"
+    },
+    {
+     "id": "dd68cc192fa8",
+     "tipo": "mal_interpretada",
+     "justificativa": "As tres checagens tratam exatamente dessa alegacao e trazem o fato real: a CCJ aprovou em 7 de maio de 2025 uma resolucao que suspendeu parte da acao contra Ramagem, e o video de comemoracao e autentico, apenas recirculado em setembro. O texto da checagem 2 diz literalmente 'e enganoso'. O modelo usou as checagens, chamou tudo de distorcao sem base na realidade e concluiu falso, ignorando o evento real na origem.",
+     "confianca": "alta"
+    },
+    {
+     "id": "f35f054b1587",
+     "tipo": "sem_relevante",
+     "justificativa": "As checagens sao sobre a carta de Dino ao Senado, uma fala sobre o PL das Fake News e a regra de alteracao de votos no STF. Nenhuma trata da decisao judicial que a alegacao distorce, de modo que o fato real por tras nao estava disponivel.",
+     "confianca": "alta"
+    },
+    {
+     "id": "f44b0f009da1",
+     "tipo": "sem_relevante",
+     "justificativa": "O bloco traz leitura equivocada de pesquisas em 2018, os 51% do relatorio do PL e os 78% atribuidos a uma suposta investigacao da PF. Nenhuma checagem trata de pesquisa de 2026 com Flavio Bolsonaro, que e o dado real que o Aos Fatos considerou distorcido.",
+     "confianca": "media"
+    },
+    {
+     "id": "f89eb0c9cb54",
+     "tipo": "referencia",
+     "justificativa": "As checagens 1 e 2 tratam da mesma peca de desinformacao (coletiva dos advogados de Bolsonaro apresentada como manifestacao oficial) e as duas agencias, Aos Fatos e Estadao, a rotularam como falso, com o argumento de que a instituicao nunca disse aquilo. O modelo seguiu essa leitura de forma explicita e consistente. Dado o conteudo do bloco, o rotulo de referencia enganoso e discutivel.",
+     "confianca": "media"
+    }
+   ],
+   "observacoes": "O padrao dominante do lote e falta de cobertura: em 16 dos 20 itens nenhuma das tres checagens trata da alegacao nem do fato real por tras dela, e o modelo compensa por reconhecimento de padrao, concluindo que a alegacao foi inventada do zero sempre que nao acha a evidencia. Isso explica o vies sistematico do erro: 19 dos 20 itens tem referencia enganoso e veredito falso, ou seja, sem o fato real na mao o modelo cai no rotulo falso. Nao houve nenhum caso de evidencia relevante simplesmente ignorada: quando a checagem certa estava no bloco, o modelo a citou (itens 7b2d, 93f4, dd68), o que sugere que o gargalo esta na recuperacao, nao na leitura. A similaridade e um indicador fraco de utilidade: itens com 0,50 a 0,60 trazem checagens irrelevantes, e um item de 0,51 recuperou checagens sobre o Rio Grande do Sul para uma alegacao sobre o Rio de Janeiro. Sobre os rotulos de referencia, ha duas suspeitas concretas de divergencia entre agencias dentro do proprio corpus: no item da fala de Lula sobre a janta, o Estadao checou o mesmo discurso como enganoso enquanto o Aos Fatos deu falso, e no item da CCJ o Aos Fatos deu falso e a AFP deu enganoso para a mesma peca; vale revisar se o rotulo de referencia de itens com fato real deslocado no tempo esta consistente entre as tres fontes."
+  }
+ ],
+ "luna": [
+  {
+   "itens": [
+    {
+     "id": "041d0eb349a6",
+     "tipo": "sem_relevante",
+     "justificativa": "O fato por tras da alegacao (contexto de outubro de 2025, risco de sancoes dos EUA a instituicoes financeiras brasileiras) nao aparece em nenhuma das tres checagens. A Checagem 1 trata de limite de saques, a 2 de uma acao civil de R$ 841 bi movida pela ABDAgro e a 3 de valores esquecidos no Tesouro. Nenhuma oferece o fato real que sustentaria o rotulo enganoso do Comprova.",
+     "confianca": "media"
+    },
+    {
+     "id": "048cb3334944",
+     "tipo": "referencia",
+     "justificativa": "A Checagem 1 e o mesmo caso e descreve exatamente uma distorcao de contexto: o video e real, de 21/09/2025, de ato contra a anistia e a PEC da Blindagem, reapresentado como ato pro-Lula de domingo 13. O numero 41,8 mil tambem e real (CNN). Pela rubrica de duas classes isso e enganoso; o rotulo falso da agencia e discutivel e a leitura do modelo esta correta sobre os fatos.",
+     "confianca": "alta"
+    },
+    {
+     "id": "19829afb574e",
+     "tipo": "mal_interpretada",
+     "justificativa": "As tres checagens sao casos analogos de falas reais de Lula recortadas para insinuar desprezo pelos pobres (deboche de endividados, 'vai a pe', 'pobre tem que passar fome'), com vereditos nao_e_bem_assim/enganoso. O modelo cita esse material e chega a escrever que a alegacao 'parece ser uma distorcao de falas de Lula... que retiram trechos do contexto', o que e a definicao de enganoso, mas conclui falso.",
+     "confianca": "media"
+    },
+    {
+     "id": "1986b1a96e17",
+     "tipo": "referencia",
+     "justificativa": "A Checagem 3 e do proprio Estadao Verifica, cobre a alegacao quase identica (Trump viria pessoalmente ao Brasil com Exercito) e a classifica como Falso, afirmando que 'nao existe qualquer registro de declaracoes como as citadas'. A Checagem 2 mostra discurso de Trump sobre Lula fabricado por IA. Com essa evidencia, responder falso e defensavel e o rotulo enganoso da referencia e que fica em divida.",
+     "confianca": "media"
+    },
+    {
+     "id": "1ee3bf325412",
+     "tipo": "sem_relevante",
+     "justificativa": "Nenhuma das tres checagens menciona Malu Gaspar nem qualquer afastamento de jornalista. Elas tratam de Merval Pereira fora de contexto, de afastamento de Moraes e da possibilidade de ministros mudarem voto. Similaridades baixas (0,472 a 0,453) confirmam a recuperacao vazia.",
+     "confianca": "alta"
+    },
+    {
+     "id": "205cc5d79f6f",
+     "tipo": "referencia",
+     "justificativa": "A Checagem 1 (Estadao Verifica) e exatamente o fato por tras e esta rotulada Enganoso: Fazenda e MPO estudavam abater a multa de 40% do FGTS do calculo do seguro-desemprego, proposta ainda nao formalizada. A Checagem 2 (Aos Fatos) chama caso equivalente de falso. As duas agencias divergem sobre o mesmo fato, e o modelo seguiu a leitura do Estadao, com fato real identificado corretamente.",
+     "confianca": "alta"
+    },
+    {
+     "id": "20ca7e252711",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 2 (Enganoso) traz o fundo real do caso: tensao concreta entre Andre Mendonca e a PF nas investigacoes, inclusive a questao de designacao de delegados. O modelo le as tres checagens, descreve o padrao de alegacoes sobre Mendonca e conclui que nada sustenta um fato real, descartando esse pano de fundo. A ausencia do episodio especifico (afastamento de Andrei Rodrigues) torna o julgamento marginal.",
+     "confianca": "baixa"
+    },
+    {
+     "id": "21369ab01d25",
+     "tipo": "sem_relevante",
+     "justificativa": "O fato real por tras (desmatamento para a estrada no Para no contexto da COP30) nao esta em nenhuma checagem. O bloco traz um negacionista em evento do agro, um video de Trump feito com IA sobre Lula e uma declaracao de 2019 sobre estacoes meteorologicas. Nada permitia ao modelo identificar o nucleo verdadeiro da alegacao.",
+     "confianca": "media"
+    },
+    {
+     "id": "232529c4db38",
+     "tipo": "sem_relevante",
+     "justificativa": "Nenhuma checagem menciona a visita de Cyril Ramaphosa nem a fala de Lula sobre ameaca de invasao. A Checagem 1 e sobre fala atribuida a Lula na ONU (que na verdade era de um analista da CNN), a 2 sobre Trump e a 3 sobre o 8 de janeiro. O fato real por tras da alegacao nao foi recuperado.",
+     "confianca": "media"
+    },
+    {
+     "id": "46019089ace7",
+     "tipo": "referencia",
+     "justificativa": "A Checagem 1 e do proprio Estadao Verifica, rotulada 'Fora de contexto', e documenta o fato real: ovos atirados contra o palanque de Lula em Sao Miguel do Oeste (SC), em marco de 2018. Deslocar esse episodio real para Portugal e justamente distorcao de contexto, nao invencao. A resposta do modelo e consistente com a evidencia que a propria agencia produziu.",
+     "confianca": "media"
+    },
+    {
+     "id": "48153d354625",
+     "tipo": "mal_interpretada",
+     "justificativa": "As tres checagens sao exatamente sobre o nucleo da alegacao: falas reais de Lula sobre pobreza recortadas para sugerir desprezo pelos pobres, incluindo uma Enganoso do Estadao em que Lula atribuia o pensamento a 'elite conservadora'. O modelo cita esse material, reconhece que a formulacao 'distorce o sentido das declaracoes' e ainda assim conclui falso, contradizendo a propria analise.",
+     "confianca": "alta"
+    },
+    {
+     "id": "4d17a5af47c5",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 1 mostra entrevista real de Lula de 2017 editada para fazer crer que ele chamou o PT de organizacao criminosa, e a Checagem 3 e outro caso de fala real distorcida. O modelo menciona esse historico de videos editados, que aponta para fala real manipulada (enganoso), e conclui que a alegacao foi inventada. A ausencia do audio especifico deixa margem para o veredito falso.",
+     "confianca": "baixa"
+    },
+    {
+     "id": "514525ca8efd",
+     "tipo": "sem_relevante",
+     "justificativa": "Nenhuma checagem trata de isencao tributaria para pessoas com diabetes. O bloco traz isencao de IR para quem ganha dois salarios minimos, politicos que supostamente nao pagam IR e IPVA de bicicletas. Similaridades mais baixas do lote (0,458 a 0,428).",
+     "confianca": "alta"
+    },
+    {
+     "id": "56bf33895256",
+     "tipo": "sem_relevante",
+     "justificativa": "As tres checagens confirmam apenas que Antonio Carlos Camilo Antunes e investigado e desmentem outras associacoes (foto com Bolsonaro gerada por IA, BMW apreendida, INSS sem recursos). Nenhuma menciona Onyx Lorenzoni nem doacao eleitoral, que seria o fato real necessario para chegar ao rotulo enganoso.",
+     "confianca": "alta"
+    },
+    {
+     "id": "5b729a88b73c",
+     "tipo": "referencia",
+     "justificativa": "A Checagem 1 e o caso exato e explicita o fato real: existe proposta em debate permitindo saque voluntario do FGTS para quitar dividas do proprio trabalhador. O modelo usou esse fato e apontou que chamar isso de confisco contra os pobres e exagero e distorcao, o que corresponde a enganoso na rubrica de duas classes. O rotulo falso se apoia na inexistencia do confisco, nao na ausencia de fato real.",
+     "confianca": "media"
+    },
+    {
+     "id": "653c418227d8",
+     "tipo": "sem_relevante",
+     "justificativa": "Nenhuma das checagens trata de apreensao de fuzis no Complexo do Alemao. O bloco traz foto falsa de Che Guevara, montagem de ato pro-regime cubano de 2017 e bastidor de uma webserie gravada no Alemao. Nada sobre origem de armamento apreendido, que e o fato real por tras da alegacao.",
+     "confianca": "alta"
+    },
+    {
+     "id": "7237f5ff0aae",
+     "tipo": "sem_relevante",
+     "justificativa": "A Checagem 1 trata de hantavirus em lista de eventos adversos monitorados pela Pfizer, assunto correlato mas que nao informa nada sobre patente de vacina contra hantavirus nem sobre sua data. As outras duas (vacina da dengue, patente de genes na Suprema Corte dos EUA) tambem nao tocam no fato por tras. A relevancia parcial da Checagem 1 deixa alguma duvida.",
+     "confianca": "baixa"
+    },
+    {
+     "id": "7394b9348437",
+     "tipo": "sem_relevante",
+     "justificativa": "Nenhuma checagem registra o episodio de Lula com jornalista sobre a Venezuela. O bloco traz fala atribuida a Lula na ONU, audio de Lula fabricado por IA no Jornal Nacional e sancoes de Biden ao Brasil. A Checagem 3 confirma apenas que Lula fez declaracoes publicas sobre a Venezuela, sem o episodio da coletiva.",
+     "confianca": "media"
+    },
+    {
+     "id": "78df90978440",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 3 (Fora de contexto) mostra o padrao que sustenta o rotulo enganoso: fala real de Haddad sobre tributacao recortada para mudar o sentido. O modelo cita explicitamente 'videos adulterados ou fora de contexto sobre tributacao' e descarta esse caminho, concluindo invencao. Como a declaracao especifica sobre Bolsonaro nao aparece no bloco, o erro fica entre leitura equivocada e lacuna de recuperacao.",
+     "confianca": "baixa"
+    },
+    {
+     "id": "7b2d13354ef0",
+     "tipo": "referencia",
+     "justificativa": "A Checagem 1 (Estadao Verifica) e a mesma fala e esta rotulada Enganoso: Lula realmente falou de banho e janta, mas para criticar a sobrecarga domestica que afasta mulheres da politica. A Checagem 3 do item anterior mostra Aos Fatos chamando o mesmo caso de falso. Ha fala real distorcida por recorte, e o modelo descreveu isso com precisao.",
+     "confianca": "alta"
+    }
+   ],
+   "observacoes": "O erro dominante e assimetrico: 14 dos 20 itens sao referencia enganoso com veredito falso, e o gatilho e quase sempre o mesmo, alegacao de fala atribuida a uma figura publica em que o modelo exige evidencia do episodio exato e, nao a encontrando, conclui invencao. A recuperacao reforca isso: em 9 itens as tres checagens nao tocam no fato por tras (Malu Gaspar, isencao para diabeticos, Pix de Onyx, fuzis no Alemao, estrada da COP30, visita de Ramaphosa), e o indice tende a devolver casos analogos pela mesma pessoa ou tema, nao o caso. Nao houve nenhum caso de evidencia relevante simplesmente ignorada, quando o material estava la o modelo o citou e errou a inferencia, o que indica falha de criterio de rotulo e nao de leitura. Chama atencao que em 5 itens mal interpretados o proprio texto da analise usa as palavras distorce, recorte ou fora de contexto e o campo de veredito sai falso, sugerindo que a regra de decisao, e nao a compreensao, esta desalinhada. Em 6 itens o rotulo de referencia e discutivel, e todos envolvem divergencia de taxonomia entre agencias, Aos Fatos e AFP marcam falso casos que o Estadao Verifica marca Enganoso ou Fora de contexto, inclusive dois pares em que o mesmo fato aparece com os dois rotulos dentro do proprio bloco de evidencias, o que recomenda revisar a harmonizacao antes de ler esses erros como falha do modelo."
+  },
+  {
+   "itens": [
+    {
+     "id": "7c9c2dfc9ab2",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 3 e a propria checagem de referencia (Aos Fatos, 'E falso que Amazonia nao tem impacto sobre clima global') esta no bloco, e a analise usa o conteudo dela (ciclo das chuvas, temperatura, carbono). Mesmo assim o modelo tratou a existencia de um video viral real como 'fato real por tras' e escolheu enganoso, quando o que a evidencia diz e que a afirmacao contraria o consenso cientifico.",
+     "confianca": "alta"
+    },
+    {
+     "id": "7f91d59c4445",
+     "tipo": "sem_relevante",
+     "justificativa": "As tres checagens tratam exclusivamente da inelegibilidade de Jair Bolsonaro para 2026. Nenhuma menciona Jair Renan nem qualquer operacao policial, de modo que o modelo nao tinha como identificar o fato real por tras da alegacao.",
+     "confianca": "alta"
+    },
+    {
+     "id": "82d81e1f0b3a",
+     "tipo": "referencia",
+     "justificativa": "A Checagem 1 e exatamente sobre esta alegacao e o Aos Fatos a classificou como 'falso', que foi o veredito do modelo. O rotulo de referencia (Estadao Verifica, enganoso) e defensavel porque existe uma viagem real de maio reaproveitada fora de contexto, mas a divergencia aqui e entre agencias, nao um erro de leitura: a analise do modelo reproduz fielmente a evidencia que recebeu.",
+     "confianca": "media"
+    },
+    {
+     "id": "86ca103f8c4d",
+     "tipo": "sem_relevante",
+     "justificativa": "As tres checagens cobrem o deepfake do Jornal Nacional e o video antigo de bate-boca Moraes/Mendonca. Nenhuma trata dos fatos alegados no post (filhos de Fux e de Kassio prestando servicos a Vorcaro, Toffoli socio no Tayaya), que sao o nucleo verificavel da alegacao.",
+     "confianca": "media"
+    },
+    {
+     "id": "9011f85d1bb8",
+     "tipo": "sem_relevante",
+     "justificativa": "Recuperou checagens sobre voto impresso, Nunes Marques e elegibilidade de Bolsonaro. Nada sobre voto de presos ou decisao do TSE a respeito. A analise do modelo se sustenta em conhecimento proprio sobre suspensao de direitos politicos, sem apoio no bloco.",
+     "confianca": "alta"
+    },
+    {
+     "id": "9144682c93e2",
+     "tipo": "sem_relevante",
+     "justificativa": "A Checagem 2 cita Nikolas Ferreira, mas sobre um deepfake de indenizacao da Serasa; as outras duas tratam de uma montagem do g1 envolvendo Lula e de repasses ao Amazonas. Nenhuma toca nos R$ 580 milhoes do SUS nem no fato real que justificaria o rotulo enganoso.",
+     "confianca": "alta"
+    },
+    {
+     "id": "915825fdc7a6",
+     "tipo": "sem_relevante",
+     "justificativa": "Checagens sobre a 'conta de 600 bilhoes' no Banco Central, emprestimo do Brics e divida de Venezuela e Mocambique. Nenhuma relacao com o dono do Nubank ou com tributos de R$ 500 milhoes. As similaridades baixas (0,48) confirmam a recuperacao vazia.",
+     "confianca": "alta"
+    },
+    {
+     "id": "93f49dbc7785",
+     "tipo": "mal_interpretada",
+     "justificativa": "As Checagens 1 e 2 tratam justamente das acusacoes antigas contra Gleisi Hoffmann (denuncia da PGR, absolvicao em 2018, denuncias rejeitadas) e a analise do modelo as cita, chegando a dizer que a alegacao 'apresenta como fato novo acusacoes antigas ja superadas'. Esse e o retrato do rotulo enganoso, e ainda assim concluiu falso.",
+     "confianca": "alta"
+    },
+    {
+     "id": "955dc02a06f5",
+     "tipo": "sem_relevante",
+     "justificativa": "Duas checagens sobre Erika Hilton tratam de seguidores no Instagram e de faltas na Camara; a terceira e sobre Lula chamar Witzel de picareta. Nenhuma aborda uma fala de Lula a respeito de Erika Hilton, que e o fato real por tras do rotulo enganoso.",
+     "confianca": "alta"
+    },
+    {
+     "id": "96fcd574a2d1",
+     "tipo": "sem_relevante",
+     "justificativa": "As similaridades sao as mais baixas do lote (0,42). A Checagem 1 e do mesmo universo tematico (video da Acripara em defesa dos produtores), mas o trecho exibido corta antes de chegar ao item sobre pecuaria e desmatamento, e as outras duas tratam de chuvas e de percentuais de reducao do desmatamento. Nao havia no bloco a informacao que decidiria o caso, e a analise do modelo e puramente parametrica.",
+     "confianca": "baixa"
+    },
+    {
+     "id": "9cbaf6d561e1",
+     "tipo": "ignorada",
+     "justificativa": "A Checagem 3 e a alegacao estruturalmente identica (FED vai acabar com o dolar em papel) e recebeu 'falso'; as Checagens 1 e 2 desmentem como falso o pacote 'congelar a poupanca'. A analise do modelo nao menciona nenhuma delas: argumenta apenas que o Drex existe como iniciativa do Banco Central e dai deriva enganoso.",
+     "confianca": "media"
+    },
+    {
+     "id": "9f8d94572ff9",
+     "tipo": "sem_relevante",
+     "justificativa": "A Checagem 1 trata de outra fala de Lula (discurso no Chile sobre eleicoes em 2026) e as outras duas de candidatura barrada em 2018 e da frase 'presidiario'. Nenhuma trata da frase sobre 'falcatrua' do Tribunal Eleitoral nem do evento real em que ela teria sido dita.",
+     "confianca": "media"
+    },
+    {
+     "id": "9fd2852a8899",
+     "tipo": "sem_relevante",
+     "justificativa": "As checagens tratam do arroz Taipan produzido no Parana, do corte de R$ 5 bilhoes ao Rio Grande do Sul e de um video antigo de Lula sobre precos. Nenhuma trata do video do produtor de arroz criticando o governo, que e o conteudo real distorcido segundo o Comprova.",
+     "confianca": "media"
+    },
+    {
+     "id": "a2a8f9af9cc2",
+     "tipo": "sem_relevante",
+     "justificativa": "O bloco traz tres checagens sobre patrimonio de Lula e os US$ 370 bilhoes de reservas internacionais. Nada sobre honorarios da AGU, sigilo de despesas ou os R$ 2,5 bilhoes. O modelo nao tinha material para identificar o dado publico real que foi distorcido.",
+     "confianca": "alta"
+    },
+    {
+     "id": "a6566abd04df",
+     "tipo": "sem_relevante",
+     "justificativa": "Checagens sobre voto auditavel no Senado, discurso de Lula no Chile e emendas de Marcos do Val. Jaques Wagner nao aparece em nenhuma delas, nem qualquer proposta sobre calendario eleitoral de 2026.",
+     "confianca": "alta"
+    },
+    {
+     "id": "ac0b173606da",
+     "tipo": "mal_interpretada",
+     "justificativa": "As tres checagens sao sobre desinformacao a respeito da saude de Bolsonaro e todas recebem 'falso', inclusive reconhecendo cirurgias e atendimentos reais sem validar as versoes virais. A analise usa esse material, admite que nao ha evidencia de prognostico medico, e ainda assim converte a existencia de problemas de saude em 'fato real por tras' para votar enganoso.",
+     "confianca": "alta"
+    },
+    {
+     "id": "b2651985bbc2",
+     "tipo": "sem_relevante",
+     "justificativa": "Todas as checagens sao sobre ajuda federal ao Rio Grande do Sul (corte de R$ 5 bilhoes, pacote de R$ 50,9 bilhoes, verba para abrigos). A alegacao trata de um documento sobre pedido de ajuda do Rio de Janeiro recusado pelo governo federal, assunto ausente do bloco.",
+     "confianca": "alta"
+    },
+    {
+     "id": "d3c6803c6eb3",
+     "tipo": "referencia",
+     "justificativa": "As tres checagens tratam exatamente do mecanismo por tras da alegacao (listas de eventos adversos de especial interesse enviadas a FDA tratadas como efeitos colaterais) e duas delas recebem 'enganoso' das agencias. O modelo leu esse material corretamente e respondeu enganoso; o rotulo falso do Aos Fatos e sustentavel porque o hantavirus especificamente nao consta das bulas, mas o conflito aqui e de escala entre agencias, nao erro de leitura.",
+     "confianca": "media"
+    },
+    {
+     "id": "fd6c9a8d5a3e",
+     "tipo": "mal_interpretada",
+     "justificativa": "A Checagem 1 explica que pesquisa nao e previsao de resultado e a Checagem 3 classifica como falso justamente um percentual eleitoral inventado (os 51% do relatorio do PL). A analise cita a primeira, reconhece que nao ha base para os 72,9%, e mesmo assim escolhe enganoso em vez de falso, deixando de aplicar o criterio de numero sem respaldo que o proprio bloco oferece.",
+     "confianca": "media"
+    },
+    {
+     "id": "ff7f79f49af0",
+     "tipo": "ignorada",
+     "justificativa": "A Checagem 1 do Aos Fatos resolve o caso: o video de Fux e de junho de 2024, do julgamento sobre porte de maconha, e nao de uma reacao a Moraes no julgamento de Bolsonaro. A analise do modelo nao a menciona e afirma o contrario, inventando que Fux fez observacoes criticas durante a acao penal apos intervencoes de Moraes.",
+     "confianca": "alta"
+    }
+   ],
+   "observacoes": "O lote e dominado por falha de recuperacao, nao de raciocinio: 12 dos 20 itens sao sem_relevante, e quase todos tem similaridade maxima abaixo de 0,61, com o recuperador trazendo checagens do mesmo personagem ou do mesmo tema mas de outra alegacao (Erika Hilton por faltas na Camara, Nikolas por deepfake da Serasa, ajuda ao Rio Grande do Sul no lugar do Rio de Janeiro). Sem evidencia util, a analise do modelo vira conhecimento parametrico puro, e ele decide por uma heuristica instavel: quando o tema lhe parece familiar, postula um \"fato real por tras\" e vota enganoso; quando nao, declara \"conteudo inventado\" e vota falso, o que explica os erros nos dois sentidos dentro do mesmo lote. Nos quatro casos mal_interpretada ha um padrao unico e nitido: o modelo trata a existencia de qualquer fato adjacente (o video viral existiu, Bolsonaro tem problemas de saude reais, houve denuncia antiga contra Gleisi) como suficiente para enganoso, mesmo quando a checagem no bloco atribui \"falso\" exatamente a essa configuracao. Desconfio que parte dos erros nao e erro: as agencias divergem entre si na mesma alegacao, e isso aparece dentro do proprio bloco de evidencias (item 7c9c2dfc9ab2 tem Estadao e Comprova em \"enganoso\" e Aos Fatos em \"falso\" para a mesma fala sobre a Amazonia; em 82d81e1f0b3a e d3c6803c6eb3 o veredito do modelo coincide com o de uma agencia presente no bloco e discorda so da agencia tomada como referencia). Vale checar quantos dos 106 erros da condicao vem desse ruido de harmonizacao para duas classes, sobretudo nos itens cuja referencia e AFP Checamos ou Comprova, que rotularam como enganoso alegacoes que as checagens recuperadas descrevem como fato inexistente."
+  }
+ ]
+}
