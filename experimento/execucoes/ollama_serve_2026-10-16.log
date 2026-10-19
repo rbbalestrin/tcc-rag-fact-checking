@@ -72937,3 +72937,1819 @@ time=2026-10-18T16:37:05.546-03:00 level=INFO source=model_recommendations.go:17
 time=2026-10-18T23:17:03.352-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=3h24m36.102883394s consecutive_failures=0
 time=2026-10-19T10:10:56.165-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h26m46.915552536s consecutive_failures=0
 time=2026-10-19T14:39:26.710-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h43m29.371866643s consecutive_failures=0
+[GIN] 2026/10/19 - 16:06:26 | 200 |    19.09625ms |       127.0.0.1 | GET      "/api/tags"
+time=2026-10-19T16:06:26.405-03:00 level=INFO source=server.go:100 msg="using llama-server for model" model=/Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515
+time=2026-10-19T16:06:26.409-03:00 level=INFO source=llama_server.go:434 msg="starting llama-server" cmd="/opt/homebrew/Cellar/ollama/0.34.2/libexec/lib/ollama/llama-server --model /Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515 --port 63460 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --flash-attn auto --embedding -b 2048 -ub 2048 --context-shift --keep 4"
+time=2026-10-19T16:06:26.412-03:00 level=INFO source=sched.go:618 msg="system memory" total="16.0 GiB" free="2.5 GiB" free_swap="0 B"
+time=2026-10-19T16:06:26.412-03:00 level=INFO source=sched.go:625 msg="gpu memory" id=0 library=Metal available="11.3 GiB" free="11.8 GiB" minimum="512.0 MiB" overhead="0 B"
+time=2026-10-19T16:06:26.412-03:00 level=INFO source=llama_server.go:1052 msg="loading model via llama-server" model=/Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515
+time=2026-10-19T16:06:26.412-03:00 level=INFO source=llama_server.go:1305 msg="waiting for llama-server to start responding"
+time=2026-10-19T16:06:26.413-03:00 level=INFO source=llama_server.go:1360 msg="waiting for llama-server to become available" status="llm server not responding"
+cmn  common_param: common_params_print_info: build 10969 (391fac164) with AppleClang 21.0.0.21000334 for Darwin arm64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - MTL0    : Apple M5 (12124 MiB, 12123 MiB free)
+cmn  common_param:   - BLAS    : Accelerate (0 MiB, 0 MiB free)
+cmn  common_param:   - CPU     : Apple M5 (16384 MiB, 16384 MiB free)
+cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | ACCELERATE = 1 | REPACK = 1 | 
+srv          init: using 9 threads for HTTP server
+srv          init: The UI is disabled
+srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv  llama_server: -----------------
+srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+srv  llama_server: this can be a security risk (cross-origin attacks)
+srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+srv  llama_server: -----------------
+srv         start: binding port with default address family
+srv    load_model: loading model '/Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515'
+srv    load_model: local path '/Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515'
+cmn  common_init_: fitting params to device memory ...
+cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-10-19T16:06:26.664-03:00 level=INFO source=llama_server.go:1360 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - MTL0 (Apple M5)    | 12124 = 12123 + ( 641 =   586 +       0 +      55) +        -641 |
+common_memory_breakdown_print: |   - Host               |                   440 =   384 +       0 +      56                |
+common_params_fit_impl: projected to use 641 MiB of device memory vs. 12123 MiB of free device memory
+common_params_fit_impl: will leave 11481 >= 1024 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.15 seconds
+handle_embeddinggemma: detected Ollama-format embeddinggemma; translating to gemma-embedding
+llama_model_loader: loaded meta data with 53 key-value pairs and 316 tensors from /Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                               general.type str              = model
+llama_model_loader: - kv   1:                               general.name str              = Embeddinggemma 300M
+llama_model_loader: - kv   2:                           general.basename str              = embeddinggemma
+llama_model_loader: - kv   3:                         general.size_label str              = 300M
+llama_model_loader: - kv   4:                            general.license str              = gemma
+llama_model_loader: - kv   5:                               general.tags arr[str,5]       = ["sentence-transformers", "sentence-s...
+llama_model_loader: - kv   6:                      gemma3.context_length u32              = 2048
+llama_model_loader: - kv   7:                    gemma3.embedding_length u32              = 768
+llama_model_loader: - kv   8:                         gemma3.block_count u32              = 24
+llama_model_loader: - kv   9:                 gemma3.feed_forward_length u32              = 1152
+llama_model_loader: - kv  10:                gemma3.attention.head_count u32              = 3
+llama_model_loader: - kv  11:    gemma3.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  12:                gemma3.attention.key_length u32              = 256
+llama_model_loader: - kv  13:              gemma3.attention.value_length u32              = 256
+llama_model_loader: - kv  14:                          general.file_type u32              = 32
+llama_model_loader: - kv  15:                      gemma3.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  16:            gemma3.attention.sliding_window u32              = 512
+llama_model_loader: - kv  17:             gemma3.attention.head_count_kv u32              = 1
+llama_model_loader: - kv  18:                    gemma3.attention.causal bool             = false
+llama_model_loader: - kv  19:                        gemma3.pooling_type u32              = 1
+llama_model_loader: - kv  20:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  21:               tokenizer.ggml.add_eos_token bool             = true
+llama_model_loader: - kv  22:    gemma3.attention.sliding_window_pattern arr[bool,24]     = [true, true, true, true, true, false,...
+llama_model_loader: - kv  23:               general.quantization_version u32              = 2
+llama_model_loader: - kv  24:                       tokenizer.ggml.model str              = llama
+llama_model_loader: - kv  25:                         tokenizer.ggml.pre str              = default
+llama_model_loader: - kv  26:                      tokenizer.ggml.tokens arr[str,262144]  = ["<pad>", "<eos>", "<bos>", "<unk>", ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.scores arr[f32,262144]  = [-1000.000000, -1000.000000, -1000.00...
+llama_model_loader: - kv  28:                  tokenizer.ggml.token_type arr[i32,262144]  = [3, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, ...
+llama_model_loader: - kv  29:                tokenizer.ggml.bos_token_id u32              = 2
+llama_model_loader: - kv  30:                tokenizer.ggml.eos_token_id u32              = 1
+llama_model_loader: - kv  31:            tokenizer.ggml.unknown_token_id u32              = 3
+llama_model_loader: - kv  32:            tokenizer.ggml.padding_token_id u32              = 0
+llama_model_loader: - kv  33:               tokenizer.ggml.add_sep_token bool             = false
+llama_model_loader: - kv  34:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  35:                       general.architecture str              = gemma-embedding
+llama_model_loader: - kv  36:             gemma-embedding.context_length u32              = 2048
+llama_model_loader: - kv  37:           gemma-embedding.embedding_length u32              = 768
+llama_model_loader: - kv  38:                gemma-embedding.block_count u32              = 24
+llama_model_loader: - kv  39:        gemma-embedding.feed_forward_length u32              = 1152
+llama_model_loader: - kv  40:       gemma-embedding.attention.head_count u32              = 3
+llama_model_loader: - kv  41: gemma-embedding.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  42:       gemma-embedding.attention.key_length u32              = 256
+llama_model_loader: - kv  43:     gemma-embedding.attention.value_length u32              = 256
+llama_model_loader: - kv  44:             gemma-embedding.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  45:   gemma-embedding.attention.sliding_window u32              = 512
+llama_model_loader: - kv  46:    gemma-embedding.attention.head_count_kv u32              = 1
+llama_model_loader: - kv  47:               gemma-embedding.pooling_type u32              = 1
+llama_model_loader: - kv  48:         gemma-embedding.rope.freq_base_swa f32              = 10000.000000
+llama_model_loader: - kv  49:            gemma-embedding.dense_2_feat_in u32              = 768
+llama_model_loader: - kv  50:           gemma-embedding.dense_2_feat_out u32              = 3072
+llama_model_loader: - kv  51:            gemma-embedding.dense_3_feat_in u32              = 3072
+llama_model_loader: - kv  52:           gemma-embedding.dense_3_feat_out u32              = 768
+llama_model_loader: - type  f32:  145 tensors
+llama_model_loader: - type bf16:  171 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = BF16
+print_info: file size   = 586.83 MiB (16.00 BPW) 
+llama_prepare_model_devices: using device MTL0 (Apple M5) (unknown id) - 12123 MiB free
+load: 6242 unused tokens
+load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 1 ('<eos>')
+load:   - 106 ('<end_of_turn>')
+load:   - 212 ('</s>')
+load: special tokens cache size = 6414
+load: token to piece cache size = 1.9446 MB
+print_info: arch                  = gemma-embedding
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 2048
+print_info: n_embd_inp            = 768
+print_info: n_embd                = 768
+print_info: n_embd_out            = 768
+print_info: n_layer               = 24
+print_info: n_layer_all           = 24
+print_info: n_head                = 3
+print_info: n_head_kv             = 1
+print_info: n_rot                 = 256
+print_info: n_swa                 = 512
+print_info: is_swa_any            = 1
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 256
+print_info: n_embd_head_v         = 256
+print_info: n_gqa                 = 3
+print_info: n_embd_k_gqa          = 256
+print_info: n_embd_v_gqa          = 256
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 6.2e-02
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 1152
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 0
+print_info: pooling type          = 1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 1000000.0
+print_info: freq_scale_train      = 1
+print_info: freq_base_swa         = 10000.0
+print_info: freq_scale_swa        = 1
+print_info: n_embd_head_k_swa     = 256
+print_info: n_embd_head_v_swa     = 256
+print_info: n_rot_swa             = 256
+print_info: n_ctx_orig_yarn       = 2048
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 0.3B
+print_info: model params          = 307.58 M
+print_info: general.name          = Embeddinggemma 300M
+print_info: vocab type            = SPM
+print_info: n_vocab               = 262144
+print_info: n_merges              = 0
+print_info: BOS token             = 2 '<bos>'
+print_info: EOS token             = 1 '<eos>'
+print_info: EOT token             = 106 '<end_of_turn>'
+print_info: UNK token             = 3 '<unk>'
+print_info: PAD token             = 0 '<pad>'
+print_info: LF token              = 248 '<0x0A>'
+print_info: EOG token             = 1 '<eos>'
+print_info: EOG token             = 106 '<end_of_turn>'
+print_info: EOG token             = 212 '</s>'
+print_info: max token length      = 48
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 23 repeating layers to GPU
+load_tensors: offloaded 25/25 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =   384.00 MiB
+load_tensors:  MTL0_Mapped model buffer size =   586.83 MiB
+cmn  common_init_: added <eos> logit bias = -inf
+cmn  common_init_: added <end_of_turn> logit bias = -inf
+cmn  common_init_: added </s> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 2048
+llama_context: n_ctx_seq             = 2048
+llama_context: n_batch               = 2048
+llama_context: n_ubatch              = 2048
+llama_context: causal_attn           = 0
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 1000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 2048
+llama_context: n_outputs_max_per_seq = 1
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M5
+ggml_metal_init: picking default device: Apple M5
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+llama_context:        CPU  output buffer size =     1.00 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:       MTL0 compute buffer size =    55.02 MiB
+sched_reserve:        CPU compute buffer size =    28.03 MiB
+sched_reserve: graph nodes  = 875
+sched_reserve: graph splits = 2
+sched_reserve: reserve took 5.10 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 4
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+srv    load_model: speculative decoding not supported by this context
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 2048
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  llama_server: model loaded
+srv  llama_server: listening on http://127.0.0.1:63460
+srv  update_slots: all slots are idle
+time=2026-10-19T16:06:27.166-03:00 level=INFO source=llama_server.go:1372 msg="llama-server started in 0.75 seconds"
+time=2026-10-19T16:06:27.166-03:00 level=INFO source=images.go:382 msg="template selection" model=registry.ollama.ai/library/embeddinggemma:latest selected=none renderer="" parser="" go_template=null chat_template=null harmony=null renderer_parser=null
+time=2026-10-19T16:06:27.166-03:00 level=INFO source=sched.go:733 msg="loaded runners" count=1
+time=2026-10-19T16:06:27.166-03:00 level=INFO source=llama_server.go:1305 msg="waiting for llama-server to start responding"
+time=2026-10-19T16:06:27.166-03:00 level=INFO source=llama_server.go:1372 msg="llama-server started in 0.76 seconds"
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 19, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:06:27 | 200 |  815.771041ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.421
+slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+slot   operator(): id  0 | task 2 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 2 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 2 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:06:29 | 200 |   25.637291ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.381 (8/21) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.381 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 4 | processing task, is_child = 0
+slot   operator(): id  0 | task 4 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 4 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 4 | stop processing: n_tokens = 21, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:06:30 | 200 |   29.791959ms |       127.0.0.1 | POST     "/api/embed"
+[GIN] 2026/10/19 - 16:06:48 | 200 |    2.242666ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/10/19 - 16:06:52 | 200 |     822.125µs |       127.0.0.1 | GET      "/api/tags"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.421 (8/19) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.421 (> 0.100 thold), f_keep = 0.381
+slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+slot   operator(): id  0 | task 6 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 6 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 6 | stop processing: n_tokens = 19, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:06:52 | 200 |   21.793584ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.421
+slot launch_slot_: id  0 | task 8 | processing task, is_child = 0
+slot   operator(): id  0 | task 8 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 8 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 8 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:06:54 | 200 |   24.437667ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.381 (8/21) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.381 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 10 | processing task, is_child = 0
+slot   operator(): id  0 | task 10 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 10 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 10 | stop processing: n_tokens = 21, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:06:56 | 200 |    21.91825ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.333 (8/24) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.333 (> 0.100 thold), f_keep = 0.381
+slot launch_slot_: id  0 | task 12 | processing task, is_child = 0
+slot   operator(): id  0 | task 12 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 12 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 12 | stop processing: n_tokens = 24, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:06:58 | 200 |   25.104375ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.364 (8/22) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.364 (> 0.100 thold), f_keep = 0.333
+slot launch_slot_: id  0 | task 14 | processing task, is_child = 0
+slot   operator(): id  0 | task 14 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 14 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 14 | stop processing: n_tokens = 22, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:06:59 | 200 |   26.191334ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.205 (8/39) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.205 (> 0.100 thold), f_keep = 0.364
+slot launch_slot_: id  0 | task 16 | processing task, is_child = 0
+slot   operator(): id  0 | task 16 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 39
+slot   operator(): id  0 | task 16 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 16 | stop processing: n_tokens = 39, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:01 | 200 |   31.131167ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.296 (8/27) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.205
+slot launch_slot_: id  0 | task 18 | processing task, is_child = 0
+slot   operator(): id  0 | task 18 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 27
+slot   operator(): id  0 | task 18 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 18 | stop processing: n_tokens = 27, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:03 | 200 |   27.774916ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.348 (8/23) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.348 (> 0.100 thold), f_keep = 0.296
+slot launch_slot_: id  0 | task 20 | processing task, is_child = 0
+slot   operator(): id  0 | task 20 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 20 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 20 | stop processing: n_tokens = 23, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:06 | 200 |   26.043333ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.400 (8/20) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.400 (> 0.100 thold), f_keep = 0.348
+slot launch_slot_: id  0 | task 22 | processing task, is_child = 0
+slot   operator(): id  0 | task 22 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 22 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 22 | stop processing: n_tokens = 20, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:08 | 200 |   25.890417ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.500 (8/16) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.500 (> 0.100 thold), f_keep = 0.400
+slot launch_slot_: id  0 | task 24 | processing task, is_child = 0
+slot   operator(): id  0 | task 24 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 16
+slot   operator(): id  0 | task 24 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 24 | stop processing: n_tokens = 16, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:10 | 200 |     24.0225ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.286 (8/28) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.286 (> 0.100 thold), f_keep = 0.500
+slot launch_slot_: id  0 | task 26 | processing task, is_child = 0
+slot   operator(): id  0 | task 26 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 26 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 26 | stop processing: n_tokens = 28, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:12 | 200 |   25.933125ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.444 (8/18) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.444 (> 0.100 thold), f_keep = 0.286
+slot launch_slot_: id  0 | task 28 | processing task, is_child = 0
+slot   operator(): id  0 | task 28 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 28 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 28 | stop processing: n_tokens = 18, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:13 | 200 |   21.863792ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.276 (8/29) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.276 (> 0.100 thold), f_keep = 0.444
+slot launch_slot_: id  0 | task 30 | processing task, is_child = 0
+slot   operator(): id  0 | task 30 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 30 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 30 | stop processing: n_tokens = 29, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:15 | 200 |   23.493083ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.276 (8/29) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.276 (> 0.100 thold), f_keep = 0.276
+slot launch_slot_: id  0 | task 32 | processing task, is_child = 0
+slot   operator(): id  0 | task 32 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 32 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 32 | stop processing: n_tokens = 29, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:17 | 200 |    28.72275ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.296 (8/27) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.276
+slot launch_slot_: id  0 | task 34 | processing task, is_child = 0
+slot   operator(): id  0 | task 34 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 27
+slot   operator(): id  0 | task 34 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 34 | stop processing: n_tokens = 27, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:19 | 200 |   26.660417ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.296 (8/27) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.296
+slot launch_slot_: id  0 | task 36 | processing task, is_child = 0
+slot   operator(): id  0 | task 36 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 27
+slot   operator(): id  0 | task 36 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 36 | stop processing: n_tokens = 27, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:21 | 200 |   23.808083ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.267 (8/30) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.267 (> 0.100 thold), f_keep = 0.296
+slot launch_slot_: id  0 | task 38 | processing task, is_child = 0
+slot   operator(): id  0 | task 38 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 30
+slot   operator(): id  0 | task 38 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 38 | stop processing: n_tokens = 30, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:23 | 200 |   33.988792ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.094 (8/85) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 458254775385
+slot launch_slot_: id  0 | task 40 | processing task, is_child = 0
+slot   operator(): id  0 | task 40 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 85
+slot   operator(): id  0 | task 40 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 40 | stop processing: n_tokens = 85, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:24 | 200 |   56.984167ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.296 (8/27) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.094
+slot launch_slot_: id  0 | task 42 | processing task, is_child = 0
+slot   operator(): id  0 | task 42 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 27
+slot   operator(): id  0 | task 42 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 42 | stop processing: n_tokens = 27, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:26 | 200 |   23.838583ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.296
+slot launch_slot_: id  0 | task 44 | processing task, is_child = 0
+slot   operator(): id  0 | task 44 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 44 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 44 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:29 | 200 |   19.429917ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.235 (8/34) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.235 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 46 | processing task, is_child = 0
+slot   operator(): id  0 | task 46 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 34
+slot   operator(): id  0 | task 46 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 46 | stop processing: n_tokens = 34, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:31 | 200 |   22.728666ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.229 (8/35) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.229 (> 0.100 thold), f_keep = 0.235
+slot launch_slot_: id  0 | task 48 | processing task, is_child = 0
+slot   operator(): id  0 | task 48 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 35
+slot   operator(): id  0 | task 48 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 48 | stop processing: n_tokens = 35, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:32 | 200 |   21.304542ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.235 (8/34) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.235 (> 0.100 thold), f_keep = 0.229
+slot launch_slot_: id  0 | task 50 | processing task, is_child = 0
+slot   operator(): id  0 | task 50 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 34
+slot   operator(): id  0 | task 50 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 50 | stop processing: n_tokens = 34, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:34 | 200 |   21.960208ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.222 (8/36) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.222 (> 0.100 thold), f_keep = 0.235
+slot launch_slot_: id  0 | task 52 | processing task, is_child = 0
+slot   operator(): id  0 | task 52 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 36
+slot   operator(): id  0 | task 52 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 52 | stop processing: n_tokens = 36, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:36 | 200 |   27.798583ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.195 (8/41) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.195 (> 0.100 thold), f_keep = 0.222
+slot launch_slot_: id  0 | task 54 | processing task, is_child = 0
+slot   operator(): id  0 | task 54 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 41
+slot   operator(): id  0 | task 54 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 54 | stop processing: n_tokens = 41, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:38 | 200 |   21.687583ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.178 (8/45) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.178 (> 0.100 thold), f_keep = 0.195
+slot launch_slot_: id  0 | task 56 | processing task, is_child = 0
+slot   operator(): id  0 | task 56 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 45
+slot   operator(): id  0 | task 56 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 56 | stop processing: n_tokens = 45, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:40 | 200 |   26.816041ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.286 (8/28) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.286 (> 0.100 thold), f_keep = 0.178
+slot launch_slot_: id  0 | task 58 | processing task, is_child = 0
+slot   operator(): id  0 | task 58 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 58 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 58 | stop processing: n_tokens = 28, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:43 | 200 |   29.957208ms |       127.0.0.1 | POST     "/api/embed"
+[GIN] 2026/10/19 - 16:07:43 | 200 |    1.422458ms |       127.0.0.1 | GET      "/api/tags"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.286 (8/28) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.286 (> 0.100 thold), f_keep = 0.286
+slot launch_slot_: id  0 | task 60 | processing task, is_child = 0
+slot   operator(): id  0 | task 60 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 60 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 60 | stop processing: n_tokens = 28, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:44 | 200 |   29.963875ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.706 (12/17) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.706 (> 0.100 thold), f_keep = 0.429
+slot launch_slot_: id  0 | task 62 | processing task, is_child = 0
+slot   operator(): id  0 | task 62 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 62 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 62 | stop processing: n_tokens = 17, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:46 | 200 |      24.778ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.216 (8/37) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.216 (> 0.100 thold), f_keep = 0.471
+slot launch_slot_: id  0 | task 64 | processing task, is_child = 0
+slot   operator(): id  0 | task 64 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 37
+slot   operator(): id  0 | task 64 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 64 | stop processing: n_tokens = 37, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:48 | 200 |   29.890417ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.174 (8/46) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.174 (> 0.100 thold), f_keep = 0.216
+slot launch_slot_: id  0 | task 66 | processing task, is_child = 0
+slot   operator(): id  0 | task 66 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 46
+slot   operator(): id  0 | task 66 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 66 | stop processing: n_tokens = 46, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:50 | 200 |    19.13275ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.444 (8/18) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.444 (> 0.100 thold), f_keep = 0.174
+slot launch_slot_: id  0 | task 68 | processing task, is_child = 0
+slot   operator(): id  0 | task 68 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 68 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 68 | stop processing: n_tokens = 18, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:52 | 200 |   40.004042ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.444
+slot launch_slot_: id  0 | task 70 | processing task, is_child = 0
+slot   operator(): id  0 | task 70 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 70 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 70 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:54 | 200 |    29.76425ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.364 (8/22) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.364 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 72 | processing task, is_child = 0
+slot   operator(): id  0 | task 72 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 72 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 72 | stop processing: n_tokens = 22, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:56 | 200 |   25.157375ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.267 (8/30) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.267 (> 0.100 thold), f_keep = 0.364
+slot launch_slot_: id  0 | task 74 | processing task, is_child = 0
+slot   operator(): id  0 | task 74 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 30
+slot   operator(): id  0 | task 74 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 74 | stop processing: n_tokens = 30, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:07:58 | 200 |   23.270417ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.333 (8/24) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.333 (> 0.100 thold), f_keep = 0.267
+slot launch_slot_: id  0 | task 76 | processing task, is_child = 0
+slot   operator(): id  0 | task 76 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 76 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 76 | stop processing: n_tokens = 24, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:00 | 200 |   19.734917ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.381 (8/21) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.381 (> 0.100 thold), f_keep = 0.333
+slot launch_slot_: id  0 | task 78 | processing task, is_child = 0
+slot   operator(): id  0 | task 78 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 78 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 78 | stop processing: n_tokens = 21, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:02 | 200 |   22.430167ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.211 (8/38) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.211 (> 0.100 thold), f_keep = 0.381
+slot launch_slot_: id  0 | task 80 | processing task, is_child = 0
+slot   operator(): id  0 | task 80 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 38
+slot   operator(): id  0 | task 80 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 80 | stop processing: n_tokens = 38, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:03 | 200 |   23.038875ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.308 (8/26) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.308 (> 0.100 thold), f_keep = 0.211
+slot launch_slot_: id  0 | task 82 | processing task, is_child = 0
+slot   operator(): id  0 | task 82 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 26
+slot   operator(): id  0 | task 82 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 82 | stop processing: n_tokens = 26, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:06 | 200 |       27.38ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.163 (8/49) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.163 (> 0.100 thold), f_keep = 0.308
+slot launch_slot_: id  0 | task 84 | processing task, is_child = 0
+slot   operator(): id  0 | task 84 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 49
+slot   operator(): id  0 | task 84 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 84 | stop processing: n_tokens = 49, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:07 | 200 |   30.825166ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.250 (8/32) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.250 (> 0.100 thold), f_keep = 0.163
+slot launch_slot_: id  0 | task 86 | processing task, is_child = 0
+slot   operator(): id  0 | task 86 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 32
+slot   operator(): id  0 | task 86 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 86 | stop processing: n_tokens = 32, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:09 | 200 |      24.802ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.205 (8/39) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.205 (> 0.100 thold), f_keep = 0.250
+slot launch_slot_: id  0 | task 88 | processing task, is_child = 0
+slot   operator(): id  0 | task 88 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 39
+slot   operator(): id  0 | task 88 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 88 | stop processing: n_tokens = 39, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:11 | 200 |   28.039708ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.364 (8/22) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.364 (> 0.100 thold), f_keep = 0.205
+slot launch_slot_: id  0 | task 90 | processing task, is_child = 0
+slot   operator(): id  0 | task 90 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 90 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 90 | stop processing: n_tokens = 22, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:13 | 200 |   24.446625ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.348 (8/23) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.348 (> 0.100 thold), f_keep = 0.364
+slot launch_slot_: id  0 | task 92 | processing task, is_child = 0
+slot   operator(): id  0 | task 92 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 92 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 92 | stop processing: n_tokens = 23, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:15 | 200 |    19.40725ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.205 (8/39) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.205 (> 0.100 thold), f_keep = 0.348
+slot launch_slot_: id  0 | task 94 | processing task, is_child = 0
+slot   operator(): id  0 | task 94 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 39
+slot   operator(): id  0 | task 94 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 94 | stop processing: n_tokens = 39, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:17 | 200 |   24.625792ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.579 (11/19) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.579 (> 0.100 thold), f_keep = 0.282
+slot launch_slot_: id  0 | task 96 | processing task, is_child = 0
+slot   operator(): id  0 | task 96 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 96 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 96 | stop processing: n_tokens = 19, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:18 | 200 |     33.5085ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.400 (8/20) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.400 (> 0.100 thold), f_keep = 0.421
+slot launch_slot_: id  0 | task 98 | processing task, is_child = 0
+slot   operator(): id  0 | task 98 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 98 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 98 | stop processing: n_tokens = 20, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:20 | 200 |   26.535542ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.250 (8/32) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.250 (> 0.100 thold), f_keep = 0.400
+slot launch_slot_: id  0 | task 100 | processing task, is_child = 0
+slot   operator(): id  0 | task 100 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 32
+slot   operator(): id  0 | task 100 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 100 | stop processing: n_tokens = 32, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:23 | 200 |   24.584542ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.276 (8/29) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.276 (> 0.100 thold), f_keep = 0.250
+slot launch_slot_: id  0 | task 102 | processing task, is_child = 0
+slot   operator(): id  0 | task 102 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 102 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 102 | stop processing: n_tokens = 29, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:24 | 200 |   21.379291ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.333 (8/24) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.333 (> 0.100 thold), f_keep = 0.276
+slot launch_slot_: id  0 | task 104 | processing task, is_child = 0
+slot   operator(): id  0 | task 104 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 104 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 104 | stop processing: n_tokens = 24, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:27 | 200 |   24.676625ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.333
+slot launch_slot_: id  0 | task 106 | processing task, is_child = 0
+slot   operator(): id  0 | task 106 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 106 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 106 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:29 | 200 |     39.1795ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.258 (8/31) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.258 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 108 | processing task, is_child = 0
+slot   operator(): id  0 | task 108 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 31
+slot   operator(): id  0 | task 108 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 108 | stop processing: n_tokens = 31, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:31 | 200 |   25.221416ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.216 (8/37) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.216 (> 0.100 thold), f_keep = 0.258
+slot launch_slot_: id  0 | task 110 | processing task, is_child = 0
+slot   operator(): id  0 | task 110 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 37
+slot   operator(): id  0 | task 110 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 110 | stop processing: n_tokens = 37, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:34 | 200 |   25.338291ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.258 (8/31) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.258 (> 0.100 thold), f_keep = 0.216
+slot launch_slot_: id  0 | task 112 | processing task, is_child = 0
+slot   operator(): id  0 | task 112 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 31
+slot   operator(): id  0 | task 112 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 112 | stop processing: n_tokens = 31, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:36 | 200 |   24.374417ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.364 (8/22) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.364 (> 0.100 thold), f_keep = 0.258
+slot launch_slot_: id  0 | task 114 | processing task, is_child = 0
+slot   operator(): id  0 | task 114 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 114 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 114 | stop processing: n_tokens = 22, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:38 | 200 |     24.4815ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.450 (9/20) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.450 (> 0.100 thold), f_keep = 0.409
+slot launch_slot_: id  0 | task 116 | processing task, is_child = 0
+slot   operator(): id  0 | task 116 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 116 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 116 | stop processing: n_tokens = 20, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:40 | 200 |    26.54825ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.200 (8/40) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.200 (> 0.100 thold), f_keep = 0.400
+slot launch_slot_: id  0 | task 118 | processing task, is_child = 0
+slot   operator(): id  0 | task 118 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 40
+slot   operator(): id  0 | task 118 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 118 | stop processing: n_tokens = 40, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:42 | 200 |   27.613708ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.200
+slot launch_slot_: id  0 | task 120 | processing task, is_child = 0
+slot   operator(): id  0 | task 120 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 120 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 120 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:44 | 200 |   29.953041ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 122 | processing task, is_child = 0
+slot   operator(): id  0 | task 122 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 122 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 122 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:46 | 200 |   21.342917ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.296 (8/27) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 124 | processing task, is_child = 0
+slot   operator(): id  0 | task 124 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 27
+slot   operator(): id  0 | task 124 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 124 | stop processing: n_tokens = 27, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:48 | 200 |        21.3ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.276 (8/29) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.276 (> 0.100 thold), f_keep = 0.296
+slot launch_slot_: id  0 | task 126 | processing task, is_child = 0
+slot   operator(): id  0 | task 126 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 126 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 126 | stop processing: n_tokens = 29, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:50 | 200 |   17.410125ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.333 (8/24) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.333 (> 0.100 thold), f_keep = 0.276
+slot launch_slot_: id  0 | task 128 | processing task, is_child = 0
+slot   operator(): id  0 | task 128 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 128 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 128 | stop processing: n_tokens = 24, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:52 | 200 |   24.031292ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.348 (8/23) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.348 (> 0.100 thold), f_keep = 0.333
+slot launch_slot_: id  0 | task 130 | processing task, is_child = 0
+slot   operator(): id  0 | task 130 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 130 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 130 | stop processing: n_tokens = 23, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:53 | 200 |   18.553167ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.381 (8/21) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.381 (> 0.100 thold), f_keep = 0.348
+slot launch_slot_: id  0 | task 132 | processing task, is_child = 0
+slot   operator(): id  0 | task 132 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 132 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 132 | stop processing: n_tokens = 21, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:55 | 200 |   25.413792ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.222 (8/36) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.222 (> 0.100 thold), f_keep = 0.381
+slot launch_slot_: id  0 | task 134 | processing task, is_child = 0
+slot   operator(): id  0 | task 134 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 36
+slot   operator(): id  0 | task 134 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 134 | stop processing: n_tokens = 36, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:57 | 200 |   33.991375ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.400 (8/20) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.400 (> 0.100 thold), f_keep = 0.222
+slot launch_slot_: id  0 | task 136 | processing task, is_child = 0
+slot   operator(): id  0 | task 136 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 136 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 136 | stop processing: n_tokens = 20, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:08:59 | 200 |   28.792541ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.286 (8/28) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.286 (> 0.100 thold), f_keep = 0.400
+slot launch_slot_: id  0 | task 138 | processing task, is_child = 0
+slot   operator(): id  0 | task 138 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 138 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 138 | stop processing: n_tokens = 28, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:01 | 200 |   22.758167ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.308 (8/26) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.308 (> 0.100 thold), f_keep = 0.286
+slot launch_slot_: id  0 | task 140 | processing task, is_child = 0
+slot   operator(): id  0 | task 140 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 26
+slot   operator(): id  0 | task 140 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 140 | stop processing: n_tokens = 26, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:03 | 200 |   24.423875ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.500 (8/16) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.500 (> 0.100 thold), f_keep = 0.308
+slot launch_slot_: id  0 | task 142 | processing task, is_child = 0
+slot   operator(): id  0 | task 142 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 16
+slot   operator(): id  0 | task 142 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 142 | stop processing: n_tokens = 16, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:05 | 200 |    18.13325ms |       127.0.0.1 | POST     "/api/embed"
+[GIN] 2026/10/19 - 16:09:07 | 200 |    4.099959ms |       127.0.0.1 | GET      "/api/tags"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.276 (8/29) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.276 (> 0.100 thold), f_keep = 0.500
+slot launch_slot_: id  0 | task 144 | processing task, is_child = 0
+slot   operator(): id  0 | task 144 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 144 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 144 | stop processing: n_tokens = 29, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:07 | 200 |   19.567958ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.276
+slot launch_slot_: id  0 | task 146 | processing task, is_child = 0
+slot   operator(): id  0 | task 146 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 146 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 146 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:08 | 200 |   26.208958ms |       127.0.0.1 | POST     "/api/embed"
+[GIN] 2026/10/19 - 16:09:09 | 200 |    2.347875ms |       127.0.0.1 | GET      "/api/tags"
+[GIN] 2026/10/19 - 16:09:09 | 200 |    1.304084ms |       127.0.0.1 | GET      "/api/tags"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.200 (8/40) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.200 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 148 | processing task, is_child = 0
+slot   operator(): id  0 | task 148 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 40
+slot   operator(): id  0 | task 148 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 148 | stop processing: n_tokens = 40, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:11 | 200 |   28.443541ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.200
+slot launch_slot_: id  0 | task 150 | processing task, is_child = 0
+slot   operator(): id  0 | task 150 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 150 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 150 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:13 | 200 |   20.495209ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.286 (8/28) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.286 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 152 | processing task, is_child = 0
+slot   operator(): id  0 | task 152 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 152 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 152 | stop processing: n_tokens = 28, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:15 | 200 |   31.445542ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.444 (8/18) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.444 (> 0.100 thold), f_keep = 0.286
+slot launch_slot_: id  0 | task 154 | processing task, is_child = 0
+slot   operator(): id  0 | task 154 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 154 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 154 | stop processing: n_tokens = 18, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:15 | 200 |   16.061209ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.400 (8/20) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.400 (> 0.100 thold), f_keep = 0.444
+slot launch_slot_: id  0 | task 156 | processing task, is_child = 0
+slot   operator(): id  0 | task 156 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 156 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 156 | stop processing: n_tokens = 20, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:17 | 200 |   22.975417ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.308 (8/26) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.308 (> 0.100 thold), f_keep = 0.400
+slot launch_slot_: id  0 | task 158 | processing task, is_child = 0
+slot   operator(): id  0 | task 158 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 26
+slot   operator(): id  0 | task 158 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 158 | stop processing: n_tokens = 26, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:19 | 200 |   25.960375ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.444 (8/18) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.444 (> 0.100 thold), f_keep = 0.308
+slot launch_slot_: id  0 | task 160 | processing task, is_child = 0
+slot   operator(): id  0 | task 160 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 160 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 160 | stop processing: n_tokens = 18, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:21 | 200 |     27.9575ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.205 (8/39) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.205 (> 0.100 thold), f_keep = 0.444
+slot launch_slot_: id  0 | task 162 | processing task, is_child = 0
+slot   operator(): id  0 | task 162 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 39
+slot   operator(): id  0 | task 162 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 162 | stop processing: n_tokens = 39, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:23 | 200 |   32.245333ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.258 (8/31) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.258 (> 0.100 thold), f_keep = 0.205
+slot launch_slot_: id  0 | task 164 | processing task, is_child = 0
+slot   operator(): id  0 | task 164 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 31
+slot   operator(): id  0 | task 164 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 164 | stop processing: n_tokens = 31, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:25 | 200 |   27.990417ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.286 (8/28) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.286 (> 0.100 thold), f_keep = 0.258
+slot launch_slot_: id  0 | task 166 | processing task, is_child = 0
+slot   operator(): id  0 | task 166 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 166 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 166 | stop processing: n_tokens = 28, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:26 | 200 |   24.398625ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.400 (8/20) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.400 (> 0.100 thold), f_keep = 0.286
+slot launch_slot_: id  0 | task 168 | processing task, is_child = 0
+slot   operator(): id  0 | task 168 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 168 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 168 | stop processing: n_tokens = 20, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:29 | 200 |   21.045834ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.381 (8/21) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.381 (> 0.100 thold), f_keep = 0.400
+slot launch_slot_: id  0 | task 170 | processing task, is_child = 0
+slot   operator(): id  0 | task 170 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 21
+slot   operator(): id  0 | task 170 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 170 | stop processing: n_tokens = 21, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:31 | 200 |   22.336209ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.421 (8/19) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.421 (> 0.100 thold), f_keep = 0.381
+slot launch_slot_: id  0 | task 172 | processing task, is_child = 0
+slot   operator(): id  0 | task 172 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 19
+slot   operator(): id  0 | task 172 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 172 | stop processing: n_tokens = 19, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:33 | 200 |   18.248541ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.308 (8/26) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.308 (> 0.100 thold), f_keep = 0.421
+slot launch_slot_: id  0 | task 174 | processing task, is_child = 0
+slot   operator(): id  0 | task 174 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 26
+slot   operator(): id  0 | task 174 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 174 | stop processing: n_tokens = 26, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:34 | 200 |   24.804834ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.348 (8/23) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.348 (> 0.100 thold), f_keep = 0.308
+slot launch_slot_: id  0 | task 176 | processing task, is_child = 0
+slot   operator(): id  0 | task 176 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 176 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 176 | stop processing: n_tokens = 23, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:37 | 200 |   23.710083ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.444 (8/18) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.444 (> 0.100 thold), f_keep = 0.348
+slot launch_slot_: id  0 | task 178 | processing task, is_child = 0
+slot   operator(): id  0 | task 178 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 18
+slot   operator(): id  0 | task 178 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 178 | stop processing: n_tokens = 18, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:38 | 200 |   31.392458ms |       127.0.0.1 | POST     "/api/embed"
+time=2026-10-19T16:09:38.836-03:00 level=INFO source=sched.go:1341 msg="updated VRAM based on existing loaded models" gpu=0 library=Metal total="11.8 GiB" available="11.2 GiB"
+time=2026-10-19T16:09:38.864-03:00 level=INFO source=sched.go:556 msg="llama-server model predicted to exceed available memory, evicting" predicted="6.4 GiB" predicted_num_ctx=8192 num_batch=512 available="2.3 GiB" gpu_free="11.2 GiB" system_free="2.3 GiB" system_limited=true
+time=2026-10-19T16:09:38.897-03:00 level=INFO source=sched.go:1152 msg="disabling mmap for llama-server load by default" model=/Users/renanbez/.ollama/models/blobs/sha256-dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c reason=metal_partial_offload
+time=2026-10-19T16:09:38.897-03:00 level=INFO source=server.go:100 msg="using llama-server for model" model=/Users/renanbez/.ollama/models/blobs/sha256-dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c
+time=2026-10-19T16:09:38.898-03:00 level=INFO source=llama_server.go:434 msg="starting llama-server" cmd="/opt/homebrew/Cellar/ollama/0.34.2/libexec/lib/ollama/llama-server --model /Users/renanbez/.ollama/models/blobs/sha256-dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c --port 64184 --host 127.0.0.1 --no-webui --offline -c 8192 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --mmproj /Users/renanbez/.ollama/models/blobs/sha256-dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4"
+time=2026-10-19T16:09:38.900-03:00 level=INFO source=sched.go:618 msg="system memory" total="16.0 GiB" free="2.6 GiB" free_swap="0 B"
+time=2026-10-19T16:09:38.900-03:00 level=INFO source=sched.go:625 msg="gpu memory" id=0 library=Metal available="11.3 GiB" free="11.8 GiB" minimum="512.0 MiB" overhead="0 B"
+time=2026-10-19T16:09:38.900-03:00 level=INFO source=llama_server.go:1052 msg="loading model via llama-server" model=/Users/renanbez/.ollama/models/blobs/sha256-dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c
+time=2026-10-19T16:09:38.900-03:00 level=INFO source=llama_server.go:1305 msg="waiting for llama-server to start responding"
+time=2026-10-19T16:09:38.901-03:00 level=INFO source=llama_server.go:1360 msg="waiting for llama-server to become available" status="llm server not responding"
+cmn  common_param: common_params_print_info: build 10969 (391fac164) with AppleClang 21.0.0.21000334 for Darwin arm64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - MTL0    : Apple M5 (12124 MiB, 12123 MiB free)
+cmn  common_param:   - BLAS    : Accelerate (0 MiB, 0 MiB free)
+cmn  common_param:   - CPU     : Apple M5 (16384 MiB, 16384 MiB free)
+cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | ACCELERATE = 1 | REPACK = 1 | 
+srv          init: using 9 threads for HTTP server
+srv          init: The UI is disabled
+srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv  llama_server: -----------------
+srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+srv  llama_server: this can be a security risk (cross-origin attacks)
+srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+srv  llama_server: -----------------
+srv         start: binding port with default address family
+srv    load_model: loading model '/Users/renanbez/.ollama/models/blobs/sha256-dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c'
+srv    load_model: local path '/Users/renanbez/.ollama/models/blobs/sha256-dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c'
+handle_qwen35_like_clip: detected Ollama-format qwen35 GGUF used as mmproj; translating
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M5
+ggml_metal_init: picking default device: Apple M5
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+time=2026-10-19T16:09:39.152-03:00 level=INFO source=llama_server.go:1360 msg="waiting for llama-server to become available" status="llm server loading model"
+ggml_metal_free: deallocating
+srv    load_model: [mtmd] estimated worst-case memory usage of mmproj is 1286.40 MiB (took 231.31 ms)
+cmn  common_init_: fitting params to device memory ...
+cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - MTL0 (Apple M5)    | 12124 = 12073 + (5127 =  4717 +     306 +     104) +       -5076 |
+common_memory_breakdown_print: |   - Host               |                   593 =   545 +       0 +      48                |
+common_params_fit_impl: projected to use 5127 MiB of device memory vs. 12073 MiB of free device memory
+common_params_fit_impl: will leave 6945 >= 3156 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.30 seconds
+handle_qwen35: detected Ollama-format qwen35 GGUF; applying compatibility fixes
+compat patch disabled mmap for transformed text tensors
+llama_model_loader: loaded meta data with 53 key-value pairs and 442 tensors from /Users/renanbez/.ollama/models/blobs/sha256-dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen35
+llama_model_loader: - kv   1:                          general.file_type u32              = 15
+llama_model_loader: - kv   2:                    general.parameter_count u64              = 9653104368
+llama_model_loader: - kv   3:               general.quantization_version u32              = 2
+llama_model_loader: - kv   4:                qwen35.attention.head_count u32              = 16
+llama_model_loader: - kv   5:                qwen35.attention.key_length u32              = 256
+llama_model_loader: - kv   6:    qwen35.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv   7:              qwen35.attention.value_length u32              = 256
+llama_model_loader: - kv   8:                      qwen35.context_length u32              = 262144
+llama_model_loader: - kv   9:                    qwen35.embedding_length u32              = 4096
+llama_model_loader: - kv  10:                 qwen35.feed_forward_length u32              = 12288
+llama_model_loader: - kv  11:             qwen35.full_attention_interval u32              = 4
+llama_model_loader: - kv  12:                      qwen35.image_token_id u32              = 248056
+llama_model_loader: - kv  13:                      qwen35.mrope_sections arr[i32,3]       = [11, 11, 10]
+llama_model_loader: - kv  14:                qwen35.rope.dimension_count u32              = 64
+llama_model_loader: - kv  15:                      qwen35.rope.freq_base f32              = 10000000.000000
+llama_model_loader: - kv  16:              qwen35.rope.mrope_interleaved bool             = true
+llama_model_loader: - kv  17:                  qwen35.rope.mrope_section arr[i32,3]       = [11, 11, 10]
+llama_model_loader: - kv  18:                     qwen35.ssm.conv_kernel u32              = 4
+llama_model_loader: - kv  19:                     qwen35.ssm.group_count u32              = 16
+llama_model_loader: - kv  20:                      qwen35.ssm.inner_size u32              = 4096
+llama_model_loader: - kv  21:                      qwen35.ssm.state_size u32              = 128
+llama_model_loader: - kv  22:                  qwen35.ssm.time_step_rank u32              = 32
+llama_model_loader: - kv  23:                qwen35.ssm.v_head_reordered bool             = true
+llama_model_loader: - kv  24:         qwen35.vision.attention.head_count u32              = 16
+llama_model_loader: - kv  25:                  qwen35.vision.block_count u32              = 27
+llama_model_loader: - kv  26:     qwen35.vision.deepstack_visual_indexes arr[i32,0]       = []
+llama_model_loader: - kv  27:             qwen35.vision.embedding_length u32              = 1152
+llama_model_loader: - kv  28:                   qwen35.vision.image_mean arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+llama_model_loader: - kv  29:                    qwen35.vision.image_std arr[f32,3]       = [0.500000, 0.500000, 0.500000]
+llama_model_loader: - kv  30:                 qwen35.vision.longest_edge u32              = 16777216
+llama_model_loader: - kv  31:                 qwen35.vision.num_channels u32              = 3
+llama_model_loader: - kv  32:                   qwen35.vision.patch_size u32              = 16
+llama_model_loader: - kv  33:                qwen35.vision.shortest_edge u32              = 65536
+llama_model_loader: - kv  34:           qwen35.vision.spatial_merge_size u32              = 2
+llama_model_loader: - kv  35:          qwen35.vision.temporal_patch_size u32              = 2
+llama_model_loader: - kv  36:                 qwen35.vision_end_token_id u32              = 248054
+llama_model_loader: - kv  37:               qwen35.vision_start_token_id u32              = 248053
+llama_model_loader: - kv  38:                    tokenizer.chat_template str              = {%- set image_count = namespace(value...
+llama_model_loader: - kv  39:               tokenizer.ggml.add_eos_token bool             = false
+llama_model_loader: - kv  40:           tokenizer.ggml.add_padding_token bool             = false
+llama_model_loader: - kv  41:                tokenizer.ggml.eos_token_id u32              = 248046
+llama_model_loader: - kv  42:                      tokenizer.ggml.merges arr[str,247587]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  43:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  44:            tokenizer.ggml.padding_token_id u32              = 248044
+llama_model_loader: - kv  45:                         tokenizer.ggml.pre str              = qwen35
+llama_model_loader: - kv  46:                      tokenizer.ggml.scores arr[f32,248320]  = [0.000000, 1.000000, 2.000000, 3.0000...
+llama_model_loader: - kv  47:                  tokenizer.ggml.token_type arr[i32,248320]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  48:                      tokenizer.ggml.tokens arr[str,248320]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  49:             qwen35.attention.head_count_kv u32              = 4
+llama_model_loader: - kv  50:             qwen35.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+llama_model_loader: - kv  51:                qwen35.nextn_predict_layers u32              = 1
+llama_model_loader: - kv  52:                         qwen35.block_count u32              = 33
+llama_model_loader: - type  f32:  184 tensors
+llama_model_loader: - type q4_K:  231 tensors
+llama_model_loader: - type q6_K:   27 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_K - Medium
+print_info: file size   = 5.28 GiB (4.93 BPW) 
+llama_prepare_model_devices: using device MTL0 (Apple M5) (unknown id) - 12123 MiB free
+load: control-looking token: 248064 '<|repo_name|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 248063 '<|fim_pad|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 248062 '<|fim_suffix|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 248061 '<|fim_middle|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 248060 '<|fim_prefix|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 248065 '<|file_sep|>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: 0 unused tokens
+load: printing all EOG tokens:
+load:   - 248044 ('<|endoftext|>')
+load:   - 248046 ('<|im_end|>')
+load:   - 248063 ('<|fim_pad|>')
+load:   - 248064 ('<|repo_name|>')
+load:   - 248065 ('<|file_sep|>')
+load: special tokens cache size = 276
+load: token to piece cache size = 1.7598 MB
+print_info: arch                  = qwen35
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 262144
+print_info: n_embd_inp            = 4096
+print_info: n_embd                = 4096
+print_info: n_embd_out            = 4096
+print_info: n_layer               = 32
+print_info: n_layer_all           = 33
+print_info: n_head                = 16
+print_info: n_head_kv             = 4
+print_info: n_rot                 = 64
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 256
+print_info: n_embd_head_v         = 256
+print_info: n_gqa                 = 4
+print_info: n_embd_k_gqa          = 1024
+print_info: n_embd_v_gqa          = 1024
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 12288
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 40
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 10000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 262144
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: mrope sections        = [11, 11, 10, 0]
+print_info: ssm_d_conv            = 4
+print_info: ssm_d_inner           = 4096
+print_info: ssm_d_state           = 128
+print_info: ssm_dt_rank           = 32
+print_info: ssm_n_group           = 16
+print_info: ssm_dt_b_c_rms        = 0
+print_info: model type            = 9B
+print_info: model params          = 9.20 B
+print_info: general.name          = n/a
+print_info: vocab type            = BPE
+print_info: n_vocab               = 248320
+print_info: n_merges              = 247587
+print_info: BOS token             = 11 ','
+print_info: EOS token             = 248046 '<|im_end|>'
+print_info: EOT token             = 248046 '<|im_end|>'
+print_info: PAD token             = 248044 '<|endoftext|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 248060 '<|fim_prefix|>'
+print_info: FIM SUF token         = 248062 '<|fim_suffix|>'
+print_info: FIM MID token         = 248061 '<|fim_middle|>'
+print_info: FIM PAD token         = 248063 '<|fim_pad|>'
+print_info: FIM REP token         = 248064 '<|repo_name|>'
+print_info: FIM SEP token         = 248065 '<|file_sep|>'
+print_info: EOG token             = 248044 '<|endoftext|>'
+print_info: EOG token             = 248046 '<|im_end|>'
+print_info: EOG token             = 248063 '<|fim_pad|>'
+print_info: EOG token             = 248064 '<|repo_name|>'
+print_info: EOG token             = 248065 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+model has unused tensor blk.32.attn_norm.weight (size = 16384 bytes) -- ignoring
+model has unused tensor blk.32.post_attention_norm.weight (size = 16384 bytes) -- ignoring
+model has unused tensor blk.32.attn_q.weight (size = 18874368 bytes) -- ignoring
+model has unused tensor blk.32.attn_k.weight (size = 2359296 bytes) -- ignoring
+model has unused tensor blk.32.attn_v.weight (size = 3440640 bytes) -- ignoring
+model has unused tensor blk.32.attn_output.weight (size = 9437184 bytes) -- ignoring
+model has unused tensor blk.32.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+model has unused tensor blk.32.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+model has unused tensor blk.32.ffn_gate.weight (size = 28311552 bytes) -- ignoring
+model has unused tensor blk.32.ffn_down.weight (size = 41287680 bytes) -- ignoring
+model has unused tensor blk.32.ffn_up.weight (size = 28311552 bytes) -- ignoring
+model has unused tensor blk.32.nextn.eh_proj.weight (size = 18874368 bytes) -- ignoring
+model has unused tensor blk.32.nextn.enorm.weight (size = 16384 bytes) -- ignoring
+model has unused tensor blk.32.nextn.hnorm.weight (size = 16384 bytes) -- ignoring
+model has unused tensor blk.32.nextn.shared_head_norm.weight (size = 16384 bytes) -- ignoring
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 32 repeating layers to GPU
+load_tensors: offloaded 34/34 layers to GPU
+load_tensors:          CPU model buffer size =   545.62 MiB
+load_tensors:         MTL0 model buffer size =  4717.38 MiB
+cmn  common_init_: added <|endoftext|> logit bias = -inf
+cmn  common_init_: added <|im_end|> logit bias = -inf
+cmn  common_init_: added <|fim_pad|> logit bias = -inf
+cmn  common_init_: added <|repo_name|> logit bias = -inf
+cmn  common_init_: added <|file_sep|> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 8192
+llama_context: n_ctx_seq             = 8192
+llama_context: n_batch               = 512
+llama_context: n_ubatch              = 512
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 10000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 1
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (8192) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M5
+ggml_metal_init: picking default device: Apple M5
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+llama_context:        CPU  output buffer size =     0.95 MiB
+llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB
+llama_kv_cache: size =  256.00 MiB (  8192 cells,   8 layers,  1/1 seqs), K (f16):  128.00 MiB, V (f16):  128.00 MiB
+llama_kv_cache: attn_rot_k = 0, n_embd_head_k_all = 256
+llama_kv_cache: attn_rot_v = 0, n_embd_head_k_all = 256
+llama_memory_recurrent:       MTL0 RS buffer size =    50.25 MiB
+llama_memory_recurrent: size =   50.25 MiB (     1 cells,  32 layers,  1 seqs  0 rs_seq), R (f32):    2.25 MiB, S (f32):   48.00 MiB, P (f32):    0.00 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:       MTL0 compute buffer size =   104.11 MiB
+sched_reserve:        CPU compute buffer size =    24.02 MiB
+sched_reserve: graph nodes  = 1879
+sched_reserve: graph splits = 2
+sched_reserve: reserve took 16.84 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 4
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+handle_qwen35_like_clip: detected Ollama-format qwen35 GGUF used as mmproj; translating
+clip_model_loader: model name:   
+clip_model_loader: description:  
+clip_model_loader: GGUF version: 3
+clip_model_loader: alignment:    32
+clip_model_loader: n_tensors:    883
+clip_model_loader: n_kv:         68
+
+clip_model_loader: has vision encoder
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M5
+ggml_metal_init: picking default device: Apple M5
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+clip_ctx: CLIP using MTL0 backend
+load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+load_hparams: projector:          qwen3vl_merger
+load_hparams: n_embd:             1152
+load_hparams: n_head:             16
+load_hparams: n_ff:               4304
+load_hparams: n_layer:            27
+load_hparams: ffn_op:             gelu
+load_hparams: projection_dim:     4096
+
+--- vision hparams ---
+load_hparams: image_size:         768
+load_hparams: patch_size:         16
+load_hparams: has_llava_proj:     0
+load_hparams: minicpmv_version:   0
+load_hparams: n_merge:            2
+load_hparams: n_wa_pattern: 0
+load_hparams: image_min_pixels:   8192
+load_hparams: image_max_pixels:   4194304
+
+load_hparams: model size:         6420.37 MiB
+load_hparams: metadata size:      0.31 MiB
+compat tensor transform: op=patch_embed slice 0 (permute+F16->F32) tensor=v.patch_embd.weight bytes=3538944 duration_ms=2.710 total_ops=1 total_bytes=3538944 total_ms=2.710
+compat tensor transform: op=patch_embed slice 1 (permute+F16->F32) tensor=v.patch_embd.weight.1 bytes=3538944 duration_ms=1.587 total_ops=2 total_bytes=7077888 total_ms=4.297
+compat tensor transform: op=F16->F32 promote tensor=v.position_embd.weight bytes=10616832 duration_ms=4.740 total_ops=3 total_bytes=17694720 total_ms=9.037
+compat tensor transform: op=concat sources tensor=v.blk.0.attn_qkv.weight bytes=7962624 duration_ms=1.899 total_ops=4 total_bytes=25657344 total_ms=10.936
+compat tensor transform: op=concat sources tensor=v.blk.0.attn_qkv.bias bytes=13824 duration_ms=0.037 total_ops=5 total_bytes=25671168 total_ms=10.973
+compat tensor transform: op=concat sources tensor=v.blk.1.attn_qkv.weight bytes=7962624 duration_ms=1.589 total_ops=6 total_bytes=33633792 total_ms=12.562
+compat tensor transform: op=concat sources tensor=v.blk.1.attn_qkv.bias bytes=13824 duration_ms=0.038 total_ops=7 total_bytes=33647616 total_ms=12.599
+compat tensor transform: op=concat sources tensor=v.blk.2.attn_qkv.weight bytes=7962624 duration_ms=4.291 total_ops=8 total_bytes=41610240 total_ms=16.890
+compat tensor transform: op=concat sources tensor=v.blk.2.attn_qkv.bias bytes=13824 duration_ms=0.041 total_ops=9 total_bytes=41624064 total_ms=16.931
+compat tensor transform: op=concat sources tensor=v.blk.3.attn_qkv.weight bytes=7962624 duration_ms=1.799 total_ops=10 total_bytes=49586688 total_ms=18.730
+compat tensor transform: op=concat sources tensor=v.blk.3.attn_qkv.bias bytes=13824 duration_ms=0.034 total_ops=11 total_bytes=49600512 total_ms=18.764
+compat tensor transform: op=concat sources tensor=v.blk.4.attn_qkv.weight bytes=7962624 duration_ms=2.240 total_ops=12 total_bytes=57563136 total_ms=21.005
+compat tensor transform: op=concat sources tensor=v.blk.4.attn_qkv.bias bytes=13824 duration_ms=0.032 total_ops=13 total_bytes=57576960 total_ms=21.037
+compat tensor transform: op=concat sources tensor=v.blk.5.attn_qkv.weight bytes=7962624 duration_ms=1.507 total_ops=14 total_bytes=65539584 total_ms=22.544
+compat tensor transform: op=concat sources tensor=v.blk.5.attn_qkv.bias bytes=13824 duration_ms=0.032 total_ops=15 total_bytes=65553408 total_ms=22.576
+compat tensor transform: op=concat sources tensor=v.blk.6.attn_qkv.weight bytes=7962624 duration_ms=2.179 total_ops=16 total_bytes=73516032 total_ms=24.755
+compat tensor transform: op=concat sources tensor=v.blk.6.attn_qkv.bias bytes=13824 duration_ms=0.036 total_ops=17 total_bytes=73529856 total_ms=24.791
+compat tensor transform: op=concat sources tensor=v.blk.7.attn_qkv.weight bytes=7962624 duration_ms=2.368 total_ops=18 total_bytes=81492480 total_ms=27.159
+compat tensor transform: op=concat sources tensor=v.blk.7.attn_qkv.bias bytes=13824 duration_ms=0.036 total_ops=19 total_bytes=81506304 total_ms=27.195
+compat tensor transform: op=concat sources tensor=v.blk.8.attn_qkv.weight bytes=7962624 duration_ms=3.379 total_ops=20 total_bytes=89468928 total_ms=30.574
+compat tensor transform: op=concat sources tensor=v.blk.8.attn_qkv.bias bytes=13824 duration_ms=0.032 total_ops=21 total_bytes=89482752 total_ms=30.607
+compat tensor transform: op=concat sources tensor=v.blk.9.attn_qkv.weight bytes=7962624 duration_ms=1.575 total_ops=22 total_bytes=97445376 total_ms=32.182
+compat tensor transform: op=concat sources tensor=v.blk.9.attn_qkv.bias bytes=13824 duration_ms=0.031 total_ops=23 total_bytes=97459200 total_ms=32.213
+compat tensor transform: op=concat sources tensor=v.blk.10.attn_qkv.weight bytes=7962624 duration_ms=1.794 total_ops=24 total_bytes=105421824 total_ms=34.007
+compat tensor transform: op=concat sources tensor=v.blk.10.attn_qkv.bias bytes=13824 duration_ms=0.035 total_ops=25 total_bytes=105435648 total_ms=34.042
+compat tensor transform: op=concat sources tensor=v.blk.11.attn_qkv.weight bytes=7962624 duration_ms=1.572 total_ops=26 total_bytes=113398272 total_ms=35.614
+compat tensor transform: op=concat sources tensor=v.blk.11.attn_qkv.bias bytes=13824 duration_ms=0.035 total_ops=27 total_bytes=113412096 total_ms=35.650
+compat tensor transform: op=concat sources tensor=v.blk.12.attn_qkv.weight bytes=7962624 duration_ms=1.724 total_ops=28 total_bytes=121374720 total_ms=37.374
+compat tensor transform: op=concat sources tensor=v.blk.12.attn_qkv.bias bytes=13824 duration_ms=0.035 total_ops=29 total_bytes=121388544 total_ms=37.409
+compat tensor transform: op=concat sources tensor=v.blk.13.attn_qkv.weight bytes=7962624 duration_ms=2.117 total_ops=30 total_bytes=129351168 total_ms=39.526
+compat tensor transform: op=concat sources tensor=v.blk.13.attn_qkv.bias bytes=13824 duration_ms=0.036 total_ops=31 total_bytes=129364992 total_ms=39.562
+compat tensor transform: op=concat sources tensor=v.blk.14.attn_qkv.weight bytes=7962624 duration_ms=2.210 total_ops=32 total_bytes=137327616 total_ms=41.772
+compat tensor transform: op=concat sources tensor=v.blk.14.attn_qkv.bias bytes=13824 duration_ms=0.037 total_ops=33 total_bytes=137341440 total_ms=41.809
+compat tensor transform: op=concat sources tensor=v.blk.15.attn_qkv.weight bytes=7962624 duration_ms=1.634 total_ops=34 total_bytes=145304064 total_ms=43.443
+compat tensor transform: op=concat sources tensor=v.blk.15.attn_qkv.bias bytes=13824 duration_ms=0.033 total_ops=35 total_bytes=145317888 total_ms=43.477
+compat tensor transform: op=concat sources tensor=v.blk.16.attn_qkv.weight bytes=7962624 duration_ms=1.927 total_ops=36 total_bytes=153280512 total_ms=45.403
+compat tensor transform: op=concat sources tensor=v.blk.16.attn_qkv.bias bytes=13824 duration_ms=0.037 total_ops=37 total_bytes=153294336 total_ms=45.441
+compat tensor transform: op=concat sources tensor=v.blk.17.attn_qkv.weight bytes=7962624 duration_ms=1.945 total_ops=38 total_bytes=161256960 total_ms=47.385
+compat tensor transform: op=concat sources tensor=v.blk.17.attn_qkv.bias bytes=13824 duration_ms=0.037 total_ops=39 total_bytes=161270784 total_ms=47.422
+compat tensor transform: op=concat sources tensor=v.blk.18.attn_qkv.weight bytes=7962624 duration_ms=2.353 total_ops=40 total_bytes=169233408 total_ms=49.776
+compat tensor transform: op=concat sources tensor=v.blk.18.attn_qkv.bias bytes=13824 duration_ms=0.034 total_ops=41 total_bytes=169247232 total_ms=49.810
+compat tensor transform: op=concat sources tensor=v.blk.19.attn_qkv.weight bytes=7962624 duration_ms=1.924 total_ops=42 total_bytes=177209856 total_ms=51.734
+compat tensor transform: op=concat sources tensor=v.blk.19.attn_qkv.bias bytes=13824 duration_ms=0.036 total_ops=43 total_bytes=177223680 total_ms=51.770
+compat tensor transform: op=concat sources tensor=v.blk.20.attn_qkv.weight bytes=7962624 duration_ms=2.034 total_ops=44 total_bytes=185186304 total_ms=53.805
+compat tensor transform: op=concat sources tensor=v.blk.20.attn_qkv.bias bytes=13824 duration_ms=0.034 total_ops=45 total_bytes=185200128 total_ms=53.839
+compat tensor transform: op=concat sources tensor=v.blk.21.attn_qkv.weight bytes=7962624 duration_ms=1.834 total_ops=46 total_bytes=193162752 total_ms=55.673
+compat tensor transform: op=concat sources tensor=v.blk.21.attn_qkv.bias bytes=13824 duration_ms=0.035 total_ops=47 total_bytes=193176576 total_ms=55.708
+compat tensor transform: op=concat sources tensor=v.blk.22.attn_qkv.weight bytes=7962624 duration_ms=1.769 total_ops=48 total_bytes=201139200 total_ms=57.477
+compat tensor transform: op=concat sources tensor=v.blk.22.attn_qkv.bias bytes=13824 duration_ms=0.043 total_ops=49 total_bytes=201153024 total_ms=57.519
+compat tensor transform: op=concat sources tensor=v.blk.23.attn_qkv.weight bytes=7962624 duration_ms=2.207 total_ops=50 total_bytes=209115648 total_ms=59.726
+compat tensor transform: op=concat sources tensor=v.blk.23.attn_qkv.bias bytes=13824 duration_ms=0.038 total_ops=51 total_bytes=209129472 total_ms=59.765
+compat tensor transform: op=concat sources tensor=v.blk.24.attn_qkv.weight bytes=7962624 duration_ms=2.242 total_ops=52 total_bytes=217092096 total_ms=62.007
+compat tensor transform: op=concat sources tensor=v.blk.24.attn_qkv.bias bytes=13824 duration_ms=0.036 total_ops=53 total_bytes=217105920 total_ms=62.043
+compat tensor transform: op=concat sources tensor=v.blk.25.attn_qkv.weight bytes=7962624 duration_ms=2.713 total_ops=54 total_bytes=225068544 total_ms=64.756
+compat tensor transform: op=concat sources tensor=v.blk.25.attn_qkv.bias bytes=13824 duration_ms=0.036 total_ops=55 total_bytes=225082368 total_ms=64.792
+compat tensor transform: op=concat sources tensor=v.blk.26.attn_qkv.weight bytes=7962624 duration_ms=1.709 total_ops=56 total_bytes=233044992 total_ms=66.500
+compat tensor transform: op=concat sources tensor=v.blk.26.attn_qkv.bias bytes=13824 duration_ms=0.042 total_ops=57 total_bytes=233058816 total_ms=66.542
+get_dummy_batch: warmup with image size = 1472 x 1472
+get_dummy_batch: warmup with image size = 1472 x 1472
+reserve_compute_meta:       MTL0 compute buffer size =   248.10 MiB
+reserve_compute_meta:        CPU compute buffer size =    24.93 MiB
+reserve_compute_meta: graph splits = 1, nodes = 823
+warmup: flash attention is enabled
+srv    load_model: loaded multimodal model, '/Users/renanbez/.ollama/models/blobs/sha256-dec52a44569a2a25341c4e4d3fee25846eed4f6f0b936278e3a3c900bb99d37c'
+cmn  common_conte: the context does not support partial sequence removal
+srv    load_model: speculative decoding will use checkpoints
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+spec common_specu: no implementations specified for speculative decoding
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 8192
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  llama_server: model loaded
+srv  llama_server: listening on http://127.0.0.1:64184
+srv  update_slots: all slots are idle
+time=2026-10-19T16:09:43.707-03:00 level=INFO source=llama_server.go:1372 msg="llama-server started in 4.80 seconds"
+time=2026-10-19T16:09:43.716-03:00 level=INFO source=images.go:382 msg="template selection" model=registry.ollama.ai/library/qwen3.5:9b-q4_K_M selected=renderer_parser renderer=qwen3.5 parser=qwen3.5 go_template=null chat_template="[tools thinking completion vision]" harmony=null renderer_parser="[completion vision tools thinking]"
+time=2026-10-19T16:09:43.718-03:00 level=INFO source=sched.go:733 msg="loaded runners" count=1
+time=2026-10-19T16:09:43.721-03:00 level=INFO source=llama_server.go:1305 msg="waiting for llama-server to start responding"
+time=2026-10-19T16:09:43.722-03:00 level=INFO source=llama_server.go:1372 msg="llama-server started in 4.82 seconds"
+time=2026-10-19T16:09:43.722-03:00 level=INFO source=sched.go:1341 msg="updated VRAM based on existing loaded models" gpu=0 library=Metal total="11.8 GiB" available="6.6 GiB"
+srv  server_strea: conv_id= (empty=1)
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+srv  get_availabl: updating prompt cache
+srv          load:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 8192 tokens, 8589934592 est)
+srv  get_availabl: prompt cache update took 0.00 ms
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 1.500
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 20, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 8192, n_keep = 4, task.n_tokens = 1722
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+time=2026-10-19T16:09:43.746-03:00 level=INFO source=sched.go:567 msg="llama-server model fits alongside existing models" predicted="641.1 MiB" predicted_num_ctx=2048 num_batch=2048 available="1.8 GiB" gpu_free="6.6 GiB" system_free="1.8 GiB" system_limited=true
+time=2026-10-19T16:09:43.746-03:00 level=INFO source=server.go:100 msg="using llama-server for model" model=/Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515
+time=2026-10-19T16:09:43.749-03:00 level=INFO source=llama_server.go:434 msg="starting llama-server" cmd="/opt/homebrew/Cellar/ollama/0.34.2/libexec/lib/ollama/llama-server --model /Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515 --port 64212 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --flash-attn auto --embedding -b 2048 -ub 2048 --context-shift --keep 4"
+slot   operator(): id  0 | task 0 | cached n_tokens = 512, memory_seq_rm [512, end)
+time=2026-10-19T16:09:43.758-03:00 level=INFO source=sched.go:618 msg="system memory" total="16.0 GiB" free="1.8 GiB" free_swap="0 B"
+time=2026-10-19T16:09:43.758-03:00 level=INFO source=sched.go:625 msg="gpu memory" id=0 library=Metal available="6.1 GiB" free="6.6 GiB" minimum="512.0 MiB" overhead="0 B"
+time=2026-10-19T16:09:43.758-03:00 level=INFO source=llama_server.go:1052 msg="loading model via llama-server" model=/Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515
+time=2026-10-19T16:09:43.759-03:00 level=INFO source=llama_server.go:1305 msg="waiting for llama-server to start responding"
+time=2026-10-19T16:09:43.759-03:00 level=INFO source=llama_server.go:1360 msg="waiting for llama-server to become available" status="llm server not responding"
+cmn  common_param: common_params_print_info: build 10969 (391fac164) with AppleClang 21.0.0.21000334 for Darwin arm64
+cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+cmn  common_param: device_info:
+cmn  common_param:   - MTL0    : Apple M5 (12124 MiB, 12123 MiB free)
+cmn  common_param:   - BLAS    : Accelerate (0 MiB, 0 MiB free)
+cmn  common_param:   - CPU     : Apple M5 (16384 MiB, 16384 MiB free)
+cmn  common_param: system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | ACCELERATE = 1 | REPACK = 1 | 
+srv          init: using 9 threads for HTTP server
+srv          init: The UI is disabled
+srv          init: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+srv  llama_server: -----------------
+srv  llama_server: CORS is set to allow all origins ('*') and no API key is set
+srv  llama_server: this can be a security risk (cross-origin attacks)
+srv  llama_server: more info: https://github.com/ggml-org/llama.cpp/pull/25655
+srv  llama_server: -----------------
+srv         start: binding port with default address family
+srv    load_model: loading model '/Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515'
+srv    load_model: local path '/Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515'
+cmn  common_init_: fitting params to device memory ...
+cmn  common_init_: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+common_params_fit_impl: getting device memory data for initial parameters:
+time=2026-10-19T16:09:44.261-03:00 level=INFO source=llama_server.go:1360 msg="waiting for llama-server to become available" status="llm server loading model"
+common_memory_breakdown_print: | memory breakdown [MiB] | total    free    self   model   context   compute    unaccounted |
+common_memory_breakdown_print: |   - MTL0 (Apple M5)    | 12124 = 12123 + ( 641 =   586 +       0 +      55) +        -641 |
+common_memory_breakdown_print: |   - Host               |                   440 =   384 +       0 +      56                |
+common_params_fit_impl: projected to use 641 MiB of device memory vs. 12123 MiB of free device memory
+common_params_fit_impl: will leave 11481 >= 1024 MiB of free device memory, no changes needed
+common_fit_params: successfully fit params to free device memory
+common_fit_params: fitting params to free memory took 0.17 seconds
+handle_embeddinggemma: detected Ollama-format embeddinggemma; translating to gemma-embedding
+llama_model_loader: loaded meta data with 53 key-value pairs and 316 tensors from /Users/renanbez/.ollama/models/blobs/sha256-0800cbac9c2064dde519420e75e512a83cb360de3ad5df176185dc69652fc515 (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                               general.type str              = model
+llama_model_loader: - kv   1:                               general.name str              = Embeddinggemma 300M
+llama_model_loader: - kv   2:                           general.basename str              = embeddinggemma
+llama_model_loader: - kv   3:                         general.size_label str              = 300M
+llama_model_loader: - kv   4:                            general.license str              = gemma
+llama_model_loader: - kv   5:                               general.tags arr[str,5]       = ["sentence-transformers", "sentence-s...
+llama_model_loader: - kv   6:                      gemma3.context_length u32              = 2048
+llama_model_loader: - kv   7:                    gemma3.embedding_length u32              = 768
+llama_model_loader: - kv   8:                         gemma3.block_count u32              = 24
+llama_model_loader: - kv   9:                 gemma3.feed_forward_length u32              = 1152
+llama_model_loader: - kv  10:                gemma3.attention.head_count u32              = 3
+llama_model_loader: - kv  11:    gemma3.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  12:                gemma3.attention.key_length u32              = 256
+llama_model_loader: - kv  13:              gemma3.attention.value_length u32              = 256
+llama_model_loader: - kv  14:                          general.file_type u32              = 32
+llama_model_loader: - kv  15:                      gemma3.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  16:            gemma3.attention.sliding_window u32              = 512
+llama_model_loader: - kv  17:             gemma3.attention.head_count_kv u32              = 1
+llama_model_loader: - kv  18:                    gemma3.attention.causal bool             = false
+llama_model_loader: - kv  19:                        gemma3.pooling_type u32              = 1
+llama_model_loader: - kv  20:               tokenizer.ggml.add_bos_token bool             = true
+llama_model_loader: - kv  21:               tokenizer.ggml.add_eos_token bool             = true
+llama_model_loader: - kv  22:    gemma3.attention.sliding_window_pattern arr[bool,24]     = [true, true, true, true, true, false,...
+llama_model_loader: - kv  23:               general.quantization_version u32              = 2
+llama_model_loader: - kv  24:                       tokenizer.ggml.model str              = llama
+llama_model_loader: - kv  25:                         tokenizer.ggml.pre str              = default
+llama_model_loader: - kv  26:                      tokenizer.ggml.tokens arr[str,262144]  = ["<pad>", "<eos>", "<bos>", "<unk>", ...
+llama_model_loader: - kv  27:                      tokenizer.ggml.scores arr[f32,262144]  = [-1000.000000, -1000.000000, -1000.00...
+llama_model_loader: - kv  28:                  tokenizer.ggml.token_type arr[i32,262144]  = [3, 3, 3, 3, 3, 4, 3, 3, 3, 3, 3, 3, ...
+llama_model_loader: - kv  29:                tokenizer.ggml.bos_token_id u32              = 2
+llama_model_loader: - kv  30:                tokenizer.ggml.eos_token_id u32              = 1
+llama_model_loader: - kv  31:            tokenizer.ggml.unknown_token_id u32              = 3
+llama_model_loader: - kv  32:            tokenizer.ggml.padding_token_id u32              = 0
+llama_model_loader: - kv  33:               tokenizer.ggml.add_sep_token bool             = false
+llama_model_loader: - kv  34:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  35:                       general.architecture str              = gemma-embedding
+llama_model_loader: - kv  36:             gemma-embedding.context_length u32              = 2048
+llama_model_loader: - kv  37:           gemma-embedding.embedding_length u32              = 768
+llama_model_loader: - kv  38:                gemma-embedding.block_count u32              = 24
+llama_model_loader: - kv  39:        gemma-embedding.feed_forward_length u32              = 1152
+llama_model_loader: - kv  40:       gemma-embedding.attention.head_count u32              = 3
+llama_model_loader: - kv  41: gemma-embedding.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  42:       gemma-embedding.attention.key_length u32              = 256
+llama_model_loader: - kv  43:     gemma-embedding.attention.value_length u32              = 256
+llama_model_loader: - kv  44:             gemma-embedding.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  45:   gemma-embedding.attention.sliding_window u32              = 512
+llama_model_loader: - kv  46:    gemma-embedding.attention.head_count_kv u32              = 1
+llama_model_loader: - kv  47:               gemma-embedding.pooling_type u32              = 1
+llama_model_loader: - kv  48:         gemma-embedding.rope.freq_base_swa f32              = 10000.000000
+llama_model_loader: - kv  49:            gemma-embedding.dense_2_feat_in u32              = 768
+llama_model_loader: - kv  50:           gemma-embedding.dense_2_feat_out u32              = 3072
+llama_model_loader: - kv  51:            gemma-embedding.dense_3_feat_in u32              = 3072
+llama_model_loader: - kv  52:           gemma-embedding.dense_3_feat_out u32              = 768
+llama_model_loader: - type  f32:  145 tensors
+llama_model_loader: - type bf16:  171 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = BF16
+print_info: file size   = 586.83 MiB (16.00 BPW) 
+llama_prepare_model_devices: using device MTL0 (Apple M5) (unknown id) - 12123 MiB free
+load: 6242 unused tokens
+load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 1 ('<eos>')
+load:   - 106 ('<end_of_turn>')
+load:   - 212 ('</s>')
+load: special tokens cache size = 6414
+load: token to piece cache size = 1.9446 MB
+print_info: arch                  = gemma-embedding
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 2048
+print_info: n_embd_inp            = 768
+print_info: n_embd                = 768
+print_info: n_embd_out            = 768
+print_info: n_layer               = 24
+print_info: n_layer_all           = 24
+print_info: n_head                = 3
+print_info: n_head_kv             = 1
+print_info: n_rot                 = 256
+print_info: n_swa                 = 512
+print_info: is_swa_any            = 1
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 256
+print_info: n_embd_head_v         = 256
+print_info: n_gqa                 = 3
+print_info: n_embd_k_gqa          = 256
+print_info: n_embd_v_gqa          = 256
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 6.2e-02
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 1152
+print_info: n_expert              = 0
+print_info: n_expert_used         = 0
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 0
+print_info: pooling type          = 1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 1000000.0
+print_info: freq_scale_train      = 1
+print_info: freq_base_swa         = 10000.0
+print_info: freq_scale_swa        = 1
+print_info: n_embd_head_k_swa     = 256
+print_info: n_embd_head_v_swa     = 256
+print_info: n_rot_swa             = 256
+print_info: n_ctx_orig_yarn       = 2048
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 0.3B
+print_info: model params          = 307.58 M
+print_info: general.name          = Embeddinggemma 300M
+print_info: vocab type            = SPM
+print_info: n_vocab               = 262144
+print_info: n_merges              = 0
+print_info: BOS token             = 2 '<bos>'
+print_info: EOS token             = 1 '<eos>'
+print_info: EOT token             = 106 '<end_of_turn>'
+print_info: UNK token             = 3 '<unk>'
+print_info: PAD token             = 0 '<pad>'
+print_info: LF token              = 248 '<0x0A>'
+print_info: EOG token             = 1 '<eos>'
+print_info: EOG token             = 106 '<end_of_turn>'
+print_info: EOG token             = 212 '</s>'
+print_info: max token length      = 48
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+slot   operator(): id  0 | task 0 | cached n_tokens = 1024, memory_seq_rm [1024, end)
+load_tensors: offloading output layer to GPU
+load_tensors: offloading 23 repeating layers to GPU
+load_tensors: offloaded 25/25 layers to GPU
+load_tensors:   CPU_Mapped model buffer size =   384.00 MiB
+load_tensors:  MTL0_Mapped model buffer size =   586.83 MiB
+cmn  common_init_: added <eos> logit bias = -inf
+cmn  common_init_: added <end_of_turn> logit bias = -inf
+cmn  common_init_: added </s> logit bias = -inf
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 2048
+llama_context: n_ctx_seq             = 2048
+llama_context: n_batch               = 2048
+llama_context: n_ubatch              = 2048
+llama_context: causal_attn           = 0
+llama_context: flash_attn            = auto
+llama_context: kv_unified            = false
+llama_context: freq_base             = 1000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: n_outputs_max         = 2048
+llama_context: n_outputs_max_per_seq = 1
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M5
+ggml_metal_init: picking default device: Apple M5
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+llama_context:        CPU  output buffer size =     1.00 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: Flash Attention enabled
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:       MTL0 compute buffer size =    55.02 MiB
+sched_reserve:        CPU compute buffer size =    28.03 MiB
+sched_reserve: graph nodes  = 875
+sched_reserve: graph splits = 2
+sched_reserve: reserve took 7.79 ms, sched copies = 1
+cmn          init: llama threadpool init, n_threads = 4
+cmn  common_init_: KV cache shifting is not supported for this context, disabling KV cache shifting
+cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+srv    load_model: speculative decoding not supported by this context
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+slot   load_model: id  0 | task -1 | new slot, n_ctx = 2048
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+srv    load_model: use `--cache-ram 0` to disable the prompt cache
+srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+srv          init: idle slots will be saved to prompt cache upon starting a new task
+srv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+srv          init: init: chat template, thinking = 0
+srv          init: preserve_reasoning kwarg: not supported by template
+srv  llama_server: model loaded
+srv  llama_server: listening on http://127.0.0.1:64212
+srv  update_slots: all slots are idle
+time=2026-10-19T16:09:45.016-03:00 level=INFO source=llama_server.go:1372 msg="llama-server started in 1.26 seconds"
+time=2026-10-19T16:09:45.017-03:00 level=INFO source=images.go:382 msg="template selection" model=registry.ollama.ai/library/embeddinggemma:latest selected=none renderer="" parser="" go_template=null chat_template=null harmony=null renderer_parser=null
+time=2026-10-19T16:09:45.017-03:00 level=INFO source=sched.go:733 msg="loaded runners" count=2
+time=2026-10-19T16:09:45.017-03:00 level=INFO source=llama_server.go:1305 msg="waiting for llama-server to start responding"
+time=2026-10-19T16:09:45.017-03:00 level=INFO source=llama_server.go:1372 msg="llama-server started in 1.26 seconds"
+slot get_availabl: id  0 | task -1 |  - skipping, slot is empty
+slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = -1
+slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 30
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 0 | stop processing: n_tokens = 30, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:45 | 200 |  5.797664708s |       127.0.0.1 | POST     "/api/embed"
+slot   operator(): id  0 | task 0 | cached n_tokens = 1210, memory_seq_rm [1210, end)
+slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 1209, pos_max = 1209, n_tokens = 1210, size = 50.251 MiB)
+slot   operator(): id  0 | task 0 | cached n_tokens = 1718, memory_seq_rm [1718, end)
+slot init_sampler: id  0 | task 0 | init sampler, took 0.33 ms, tokens: text = 1722, total = 1722
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.348 (8/23) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.348 (> 0.100 thold), f_keep = 0.267
+slot launch_slot_: id  0 | task 2 | processing task, is_child = 0
+slot   operator(): id  0 | task 2 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 2 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 2 | stop processing: n_tokens = 23, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:46 | 200 |   61.943042ms |       127.0.0.1 | POST     "/api/embed"
+slot create_check: id  0 | task 0 | created context checkpoint 2 of 32 (pos_min = 1717, pos_max = 1717, n_tokens = 1718, size = 50.251 MiB)
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.296 (8/27) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.348
+slot launch_slot_: id  0 | task 4 | processing task, is_child = 0
+slot   operator(): id  0 | task 4 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 27
+slot   operator(): id  0 | task 4 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 4 | stop processing: n_tokens = 27, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:48 | 200 |   28.423125ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.286 (8/28) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.286 (> 0.100 thold), f_keep = 0.296
+slot launch_slot_: id  0 | task 6 | processing task, is_child = 0
+slot   operator(): id  0 | task 6 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 28
+slot   operator(): id  0 | task 6 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 6 | stop processing: n_tokens = 28, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:50 | 200 |   37.224334ms |       127.0.0.1 | POST     "/api/embed"
+slot print_timing: id  0 | task 0 | n_gen =    100, tg =  20.08 t/s, tg_3s =  20.28 t/s
+slot print_timing: id  0 | task 0 | prompt eval time =    3796.03 ms /  1722 tokens (    2.20 ms per token,   453.63 tokens per second)
+slot print_timing: id  0 | task 0 |        eval time =    5303.14 ms /   108 tokens (   49.56 ms per token,    20.18 tokens per second)
+slot print_timing: id  0 | task 0 |       total time =    9099.17 ms /  1830 tokens
+slot print_timing: id  0 | task 0 |    graphs reused =        106
+slot      release: id  0 | task 0 | stop processing: n_tokens = 1829, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:52 | 200 | 14.020222917s |       127.0.0.1 | POST     "/api/generate"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.400 (8/20) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.400 (> 0.100 thold), f_keep = 0.286
+slot launch_slot_: id  0 | task 8 | processing task, is_child = 0
+slot   operator(): id  0 | task 8 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 20
+slot   operator(): id  0 | task 8 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 8 | stop processing: n_tokens = 20, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:53 | 200 |   27.066792ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.333 (8/24) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.333 (> 0.100 thold), f_keep = 0.400
+slot launch_slot_: id  0 | task 10 | processing task, is_child = 0
+slot   operator(): id  0 | task 10 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 10 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 10 | stop processing: n_tokens = 24, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:56 | 200 |   33.812916ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.471 (8/17) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.471 (> 0.100 thold), f_keep = 0.333
+slot launch_slot_: id  0 | task 12 | processing task, is_child = 0
+slot   operator(): id  0 | task 12 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 17
+slot   operator(): id  0 | task 12 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 12 | stop processing: n_tokens = 17, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:09:58 | 200 |   27.008917ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.364 (8/22) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.364 (> 0.100 thold), f_keep = 0.471
+slot launch_slot_: id  0 | task 14 | processing task, is_child = 0
+slot   operator(): id  0 | task 14 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 22
+slot   operator(): id  0 | task 14 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 14 | stop processing: n_tokens = 22, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:03 | 200 |   29.905041ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.276 (8/29) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.276 (> 0.100 thold), f_keep = 0.364
+slot launch_slot_: id  0 | task 16 | processing task, is_child = 0
+slot   operator(): id  0 | task 16 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 29
+slot   operator(): id  0 | task 16 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 16 | stop processing: n_tokens = 29, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:05 | 200 |       26.86ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.320 (8/25) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.320 (> 0.100 thold), f_keep = 0.276
+slot launch_slot_: id  0 | task 18 | processing task, is_child = 0
+slot   operator(): id  0 | task 18 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 25
+slot   operator(): id  0 | task 18 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 18 | stop processing: n_tokens = 25, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:07 | 200 |      43.335ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.229 (8/35) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.229 (> 0.100 thold), f_keep = 0.320
+slot launch_slot_: id  0 | task 20 | processing task, is_child = 0
+slot   operator(): id  0 | task 20 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 35
+slot   operator(): id  0 | task 20 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 20 | stop processing: n_tokens = 35, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:10 | 200 |   39.047208ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.082 (8/97) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LRU, t_last = 458421848332
+slot launch_slot_: id  0 | task 22 | processing task, is_child = 0
+slot   operator(): id  0 | task 22 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 97
+slot   operator(): id  0 | task 22 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 22 | stop processing: n_tokens = 97, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:11 | 200 |   60.342333ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.308 (8/26) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.308 (> 0.100 thold), f_keep = 0.082
+slot launch_slot_: id  0 | task 24 | processing task, is_child = 0
+slot   operator(): id  0 | task 24 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 26
+slot   operator(): id  0 | task 24 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 24 | stop processing: n_tokens = 26, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:14 | 200 |     29.5625ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.222 (8/36) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.222 (> 0.100 thold), f_keep = 0.308
+slot launch_slot_: id  0 | task 26 | processing task, is_child = 0
+slot   operator(): id  0 | task 26 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 36
+slot   operator(): id  0 | task 26 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 26 | stop processing: n_tokens = 36, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:15 | 200 |   47.765167ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.222 (8/36) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.222 (> 0.100 thold), f_keep = 0.222
+slot launch_slot_: id  0 | task 28 | processing task, is_child = 0
+slot   operator(): id  0 | task 28 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 36
+slot   operator(): id  0 | task 28 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 28 | stop processing: n_tokens = 36, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:17 | 200 |   50.031209ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.267 (8/30) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.267 (> 0.100 thold), f_keep = 0.222
+slot launch_slot_: id  0 | task 30 | processing task, is_child = 0
+slot   operator(): id  0 | task 30 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 30
+slot   operator(): id  0 | task 30 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 30 | stop processing: n_tokens = 30, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:20 | 200 |   35.321541ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.348 (8/23) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.348 (> 0.100 thold), f_keep = 0.267
+slot launch_slot_: id  0 | task 32 | processing task, is_child = 0
+slot   operator(): id  0 | task 32 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 23
+slot   operator(): id  0 | task 32 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 32 | stop processing: n_tokens = 23, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:21 | 200 |   30.033958ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.195 (8/41) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.195 (> 0.100 thold), f_keep = 0.348
+slot launch_slot_: id  0 | task 34 | processing task, is_child = 0
+slot   operator(): id  0 | task 34 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 41
+slot   operator(): id  0 | task 34 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 34 | stop processing: n_tokens = 41, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:24 | 200 |   31.887375ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.333 (8/24) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.333 (> 0.100 thold), f_keep = 0.195
+slot launch_slot_: id  0 | task 36 | processing task, is_child = 0
+slot   operator(): id  0 | task 36 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 36 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 36 | stop processing: n_tokens = 24, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:26 | 200 |      37.855ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.308 (8/26) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.308 (> 0.100 thold), f_keep = 0.333
+slot launch_slot_: id  0 | task 38 | processing task, is_child = 0
+slot   operator(): id  0 | task 38 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 26
+slot   operator(): id  0 | task 38 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 38 | stop processing: n_tokens = 26, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:27 | 200 |   28.897542ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.333 (8/24) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.333 (> 0.100 thold), f_keep = 0.308
+slot launch_slot_: id  0 | task 40 | processing task, is_child = 0
+slot   operator(): id  0 | task 40 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 24
+slot   operator(): id  0 | task 40 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 40 | stop processing: n_tokens = 24, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:29 | 200 |   32.718792ms |       127.0.0.1 | POST     "/api/embed"
+slot get_availabl: id  0 | task -1 |  - checking sim = 0.296 (8/27) > 0.100
+slot get_availabl: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.296 (> 0.100 thold), f_keep = 0.333
+slot launch_slot_: id  0 | task 42 | processing task, is_child = 0
+slot   operator(): id  0 | task 42 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 27
+slot   operator(): id  0 | task 42 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot      release: id  0 | task 42 | stop processing: n_tokens = 27, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/10/19 - 16:10:37 | 200 |      42.016ms |       127.0.0.1 | POST     "/api/embed"

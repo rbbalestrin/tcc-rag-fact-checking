@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checagem de fatos com RAG</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+:root{--bg:#f6f7f8;--surface:#fff;--line:#dde1e5;--fg:#1b2227;--muted:#5c6a74;--accent:#0f5f63;
+--accent-soft:#e2efef;--falso:#9c2f2f;--falso-soft:#f7e7e7;--enganoso:#8a5a10;--enganoso-soft:#fbf1e0;
+--serif:"Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#14191d;--surface:#1c2328;--line:#2e383f;--fg:#e6ecf0;--muted:#94a3ad;
+--accent:#5fc6c9;--accent-soft:#1d3436;--falso:#e89090;--falso-soft:#30201f;--enganoso:#e0a759;--enganoso-soft:#302517;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:52rem;margin:0 auto;padding:1.5rem 16px 4rem}
+header{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.5rem}
+h1{font-family:var(--serif);font-size:1.5rem;font-weight:600;margin:0 0 .3rem;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.88rem;margin:0}
+.aviso{background:var(--enganoso-soft);color:var(--enganoso);border-radius:5px;padding:.7rem .9rem;font-size:.84rem;margin:1rem 0 0}
+.tabs{display:flex;gap:.4rem;margin-bottom:1.2rem}
+.tabs button{font:inherit;font-size:.9rem;padding:.5rem 1rem;border:1px solid var(--line);border-radius:5px;
+background:var(--surface);color:var(--fg);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+label{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 .3rem}
+textarea,input,select{width:100%;font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:5px;
+background:var(--surface);color:var(--fg)}
+textarea{min-height:5rem;resize:vertical;font-family:var(--serif);font-size:1.02rem}
+.row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.9rem}
+.row>div{flex:1;min-width:11rem}
+.acoes{display:flex;gap:.6rem;align-items:center;margin-top:1.1rem;flex-wrap:wrap}
+button.go{font:inherit;font-weight:500;padding:.6rem 1.3rem;border:1px solid var(--accent);border-radius:5px;
+background:var(--accent);color:#fff;cursor:pointer}
+button.go:disabled{opacity:.5;cursor:default}
+.status{font-size:.84rem;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.2rem;margin-top:1.2rem}
+.claim{font-family:var(--serif);font-size:1.1rem;line-height:1.45;margin:0 0 .8rem}
+.vd{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;font-size:.82rem;text-transform:uppercase;
+letter-spacing:.06em;padding:.28rem .7rem;border-radius:999px}
+.vd.falso{background:var(--falso-soft);color:var(--falso)}
+.vd.enganoso{background:var(--enganoso-soft);color:var(--enganoso)}
+.vd.INVALIDO{background:var(--line);color:var(--muted)}
+.analise{margin:.8rem 0 0;font-size:.95rem}
+h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:1.3rem 0 .5rem;font-weight:500}
+.ev{border-left:2px solid var(--accent);padding:.1rem 0 .1rem .8rem;margin-bottom:.9rem}
+.ev .top{display:flex;gap:.5rem;flex-wrap:wrap;align-items:baseline;font-size:.78rem;color:var(--muted)}
+.ev .sim{font-family:var(--mono);color:var(--accent)}
+.ev .tit{font-weight:500;font-size:.92rem;margin:.15rem 0}
+.ev .tr{font-size:.86rem;color:var(--muted)}
+.ev a{color:var(--accent);font-size:.78rem}
+details{margin-top:1rem;border-top:1px solid var(--line);padding-top:.7rem}
+summary{cursor:pointer;font-size:.82rem;color:var(--muted)}
+pre{font-family:var(--mono);font-size:.76rem;line-height:1.5;white-space:pre-wrap;word-break:break-word;
+background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:.8rem;overflow-x:auto;margin:.6rem 0 0}
+.erro{background:var(--falso-soft);color:var(--falso);border-radius:5px;padding:.7rem .9rem;font-size:.86rem;margin-top:1rem}
+.meta{font-size:.76rem;color:var(--muted);margin-top:.9rem;font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Checagem de fatos com recuperação de evidências</h1>
+  <p class="sub">Protótipo do TCC. Recupera checagens publicadas por Aos Fatos, Estadão Verifica e Comprova e pede um veredito ao modelo.</p>
+  <p class="aviso" id="aviso">Carregando o estado do servidor.</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button id="tAleg" role="tab" aria-selected="true">Alegação direta</button>
+  <button id="tTexto" role="tab" aria-selected="false">Texto livre</button>
+</div>
+
+<section id="pAleg">
+  <label for="aleg">Alegação a verificar</label>
+  <textarea id="aleg" placeholder="Cole aqui uma alegação, como ela circulou."></textarea>
+  <div class="row">
+    <div><label for="autor">Quem afirmou</label><input id="autor" placeholder="opcional"></div>
+    <div><label for="data">Data em que circulou</label><input id="data" placeholder="opcional, AAAA-MM-DD"></div>
+    <div><label for="modelo">Modelo</label><select id="modelo"></select></div>
+  </div>
+  <div class="acoes">
+    <button class="go" id="bVer">Verificar</button>
+    <label style="display:flex;align-items:center;gap:.4rem;text-transform:none;letter-spacing:0;font-size:.86rem;margin:0">
+      <input type="checkbox" id="semRag" style="width:auto"> sem recuperação, só o modelo
+    </label>
+    <span class="status" id="sVer"></span>
+  </div>
+</section>
+
+<section id="pTexto" hidden>
+  <label for="texto">Texto que circulou</label>
+  <textarea id="texto" style="min-height:8rem" placeholder="Cole um post, uma mensagem ou uma notícia inteira."></textarea>
+  <div class="row"><div><label for="modelo2">Modelo</label><select id="modelo2"></select></div></div>
+  <div class="acoes"><button class="go" id="bExt">Extrair e verificar</button><span class="status" id="sExt"></span></div>
+  <p class="aviso">A extração de alegações não foi avaliada pelo experimento. Ela existe aqui para mostrar o fluxo completo, e seus erros não entram em nenhum número do trabalho.</p>
+</section>
+
+<div id="saida"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let MODELOS = [];
+
+async function estado() {
+  try {
+    const r = await fetch("/api/estado");
+    const e = await r.json();
+    MODELOS = [["local", e.modelo_local + " (local)"]];
+    if (e.tem_chave) MODELOS.push(["api", e.modelo_api + " (API)"]);
+    for (const sel of [$("modelo"), $("modelo2")]) {
+      sel.innerHTML = MODELOS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+    }
+    const partes = [`${e.checagens.toLocaleString("pt-BR")} checagens na base`];
+    if (!e.ollama) partes.push("Ollama não responde, o modelo local não vai funcionar");
+    if (!e.tem_chave) partes.push("sem chave de API, só o modelo local está disponível");
+    partes.push("a recuperação aqui não aplica corte temporal, ao contrário do experimento");
+    $("aviso").textContent = partes.join(". ") + ".";
+  } catch (err) { $("aviso").textContent = "Não consegui falar com o servidor."; }
+}
+
+function aba(qual) {
+  const a = qual === "aleg";
+  $("tAleg").setAttribute("aria-selected", String(a));
+  $("tTexto").setAttribute("aria-selected", String(!a));
+  $("pAleg").hidden = !a; $("pTexto").hidden = a;
+  $("saida").innerHTML = "";
+}
+$("tAleg").onclick = () => aba("aleg");
+$("tTexto").onclick = () => aba("texto");
+
+const esc = t => { const d = document.createElement("div"); d.textContent = t == null ? "" : t; return d.innerHTML; };
+
+function cartao(r) {
+  const ev = (r.evidencias || []).map(e => `
+    <div class="ev">
+      <div class="top"><span>${esc(e.agencia)}</span><span>${esc(e.data)}</span>
+        <span>veredito da agência: ${esc(e.veredito_agencia)}</span>
+        <span class="sim">similaridade ${esc(e.similaridade)}</span></div>
+      <div class="tit">${esc(e.titulo)}</div>
+      <div class="tr">${esc(e.trecho)}…</div>
+      <a href="${esc(e.url)}" target="_blank" rel="noopener">abrir a checagem</a>
+    </div>`).join("");
+  return `<div class="card">
+    <p class="claim">${esc(r.alegacao)}</p>
+    <span class="vd ${esc(r.veredito)}">${esc(r.veredito)}</span>
+    <p class="analise">${esc(r.analise)}</p>
+    ${ev ? `<h3>Checagens recuperadas</h3>${ev}` : `<h3>Sem recuperação</h3><p class="tr">O modelo respondeu só com o conhecimento interno.</p>`}
+    <details><summary>Ver o prompt exato enviado ao modelo</summary><pre>${esc(r.prompt)}</pre></details>
+    <div class="meta">custo desta chamada: US$ ${esc(r.custo_usd)}</div>
+  </div>`;
+}
+
+async function pedir(rota, corpo) {
+  const r = await fetch(rota, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(corpo)});
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.erro || "falha no servidor");
+  return d;
+}
+
+$("bVer").onclick = async () => {
+  const alegacao = $("aleg").value.trim();
+  if (!alegacao) return;
+  $("bVer").disabled = true; $("sVer").textContent = "consultando o modelo…"; $("saida").innerHTML = "";
+  try {
+    const r = await pedir("/api/verificar", {alegacao, autor: $("autor").value.trim(),
+      data: $("data").value.trim(), modelo: $("modelo").value, com_rag: !$("semRag").checked});
+    $("saida").innerHTML = cartao(r); $("sVer").textContent = "";
+  } catch (e) {
+    $("saida").innerHTML = `<div class="erro">${esc(e.message)}</div>`; $("sVer").textContent = "";
+  }
+  $("bVer").disabled = false;
+};
+
+$("bExt").onclick = async () => {
+  const texto = $("texto").value.trim();
+  if (!texto) return;
+  const modelo = $("modelo2").value;
+  $("bExt").disabled = true; $("saida").innerHTML = ""; $("sExt").textContent = "extraindo alegações…";
+  try {
+    const {alegacoes} = await pedir("/api/extrair", {texto, modelo});
+    if (!alegacoes.length) {
+      $("saida").innerHTML = `<div class="erro">Nenhuma alegação verificável foi extraída deste texto.</div>`;
+    } else {
+      $("saida").innerHTML = `<h3>${alegacoes.length} alegação(ões) extraída(s)</h3>`;
+      for (let i = 0; i < alegacoes.length; i++) {
+        $("sExt").textContent = `verificando ${i + 1} de ${alegacoes.length}…`;
+        const r = await pedir("/api/verificar", {alegacao: alegacoes[i], modelo, com_rag: true});
+        $("saida").insertAdjacentHTML("beforeend", cartao(r));
+      }
+    }
+    $("sExt").textContent = "";
+  } catch (e) {
+    $("saida").insertAdjacentHTML("beforeend", `<div class="erro">${esc(e.message)}</div>`);
+    $("sExt").textContent = "";
+  }
+  $("bExt").disabled = false;
+};
+
+estado();
+</script>
+</body>
+</html>

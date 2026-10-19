@@ -455,7 +455,11 @@ O código-fonte, o \textit{dataset} de avaliação, os metadados da base e os re
 
 \subsection{Demonstração}
 
-A demonstração reutiliza os mesmos módulos do experimento e aceita dois modos de entrada. No modo de alegação direta, o usuário fornece uma alegação e vê as checagens recuperadas com suas similaridades, o \textit{prompt} montado e o veredito com a análise. Esse modo reproduz o experimento item a item e deixa visível onde cada decisão foi tomada. No modo de texto livre, o usuário fornece um texto qualquer, o mesmo modelo extrai as alegações verificáveis e cada uma segue o fluxo anterior. A interface informa que a extração não foi avaliada pelo experimento, porque exibir sem essa ressalva sugeriria uma garantia que o trabalho não mediu.
+A demonstração é um servidor HTTP escrito só com a biblioteca padrão do Python, sem dependência nova e sem \textit{framework}. Ela repete a lógica de recuperação e montagem de \textit{prompt} do experimento em vez de importá-la, porque o executor está congelado por soma de verificação e não deve ser tocado. Roda inteira no modelo local, sem internet, que é a condição a esperar numa sala de defesa.
+
+São dois modos de entrada. No modo de alegação direta, o usuário fornece uma alegação e vê as checagens recuperadas com suas similaridades, o \textit{prompt} exato montado e o veredito com a análise. Esse modo reproduz o experimento item a item, e uma caixa de seleção roda a condição sem recuperação sobre a mesma alegação, o que torna a comparação visível ao vivo. No modo de texto livre, o usuário fornece um texto qualquer, o mesmo modelo extrai as alegações verificáveis e cada uma segue o fluxo anterior. A interface informa que a extração não foi avaliada pelo experimento, porque exibir sem essa ressalva sugeriria uma garantia que o trabalho não mediu.
+
+A demonstração difere do experimento num ponto, declarado na própria tela. Ela não aplica corte temporal. O corte existia para impedir que um item de avaliação recuperasse a própria checagem de referência, que é um problema de medição; numa alegação digitada por quem usa não há checagem de referência, e esconder as checagens recentes tornaria o sistema pior sem proteger nada. A consequência é que uma alegação já checada por uma das três agências será recuperada e classificada com facilidade. Isso demonstra o funcionamento, não o desempenho, e os números de desempenho continuam sendo os da Seção~\ref{sec:resultados}, medidos sob corte.
 
 \section{Resultados e Discussão}
 \label{sec:resultados}

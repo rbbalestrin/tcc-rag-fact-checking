@@ -1,0 +1,6 @@
+execução oraculo_cego_openai_gpt-5.6-luna_v1_k3: 200 itens, 0 já feitos
+20/200 custo acumulado US$ 0.009
+40/200 custo acumulado US$ 0.019
+60/200 custo acumulado US$ 0.029
+80/200 custo acumulado US$ 0.039
+100/200 custo acumulado US$ 0.049

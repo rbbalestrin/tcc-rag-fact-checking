@@ -1,0 +1,19 @@
+{
+ "id": "oraculo_cego_openai_gpt-5.6-luna_v1_k3",
+ "inicio": "2026-10-19T16:06:52",
+ "modelo": "openai/gpt-5.6-luna",
+ "variante": "oraculo_cego",
+ "particao": "teste",
+ "k": 3,
+ "maxch": 1500,
+ "prompt": "v1",
+ "prompt_sha256": "dd6c28d50391d025c4446c90f26f5eb96e2ce009550d46855d813c01c851c496",
+ "digest_modelo": null,
+ "digest_embedding": "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+ "n_itens": 200,
+ "n_base": 2105,
+ "commit": "53aae5e",
+ "runner": "oraculo.py",
+ "runner_sha256": "940b60692fb3c27b3dcb18ab0814048f322e7caa2d406289216a164925d30a42",
+ "nota": "condicao de teto, fora do protocolo congelado; vazamento deliberado"
+}
