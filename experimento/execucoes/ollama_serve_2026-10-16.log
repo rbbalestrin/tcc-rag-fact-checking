@@ -72926,3 +72926,14 @@ slot print_timing: id  0 | task 89062 |    graphs reused =      84408
 slot      release: id  0 | task 89062 | stop processing: n_tokens = 1706, truncated = 0
 srv  update_slots: all slots are idle
 [GIN] 2026/10/17 - 01:45:26 | 200 | 15.432779667s |       127.0.0.1 | POST     "/api/generate"
+time=2026-10-17T02:14:47.175-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h40m41.752370546s consecutive_failures=0
+time=2026-10-17T08:04:09.444-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h13m2.107947044s consecutive_failures=0
+time=2026-10-17T13:05:44.370-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=3h45m25.97489821s consecutive_failures=0
+time=2026-10-17T17:33:20.891-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h36m43.809756919s consecutive_failures=0
+time=2026-10-17T23:04:33.223-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h10m48.446154578s consecutive_failures=0
+time=2026-10-18T03:54:50.527-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h6m17.843613235s consecutive_failures=0
+time=2026-10-18T10:18:33.753-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h41m30.026393185s consecutive_failures=0
+time=2026-10-18T16:37:05.546-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h8m50.23436103s consecutive_failures=0
+time=2026-10-18T23:17:03.352-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=3h24m36.102883394s consecutive_failures=0
+time=2026-10-19T10:10:56.165-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h26m46.915552536s consecutive_failures=0
+time=2026-10-19T14:39:26.710-03:00 level=INFO source=model_recommendations.go:177 msg="model recommendations cache sleep scheduled" wait=4h43m29.371866643s consecutive_failures=0

@@ -118,14 +118,19 @@ def tabela_confusao(por_modelo):
 
 def tabela_custo(por_modelo):
     L = ["\\begin{table}[ht]", "\\centering",
-         "\\caption{Custo e latência por execução completa do conjunto de teste.}",
-         "\\label{tab:custo}", "\\small", "\\begin{tabular}{lrrr}", "\\toprule",
-         "Modelo & Respostas & Latência média & Custo \\\\", "\\midrule"]
+         "\\caption{Custo, consumo de \\textit{tokens} e latência de uma execução completa do conjunto de teste, "
+         "com as três condições sobre os 250 itens. Medido na primeira repetição.}",
+         "\\label{tab:custo}", "\\small", "\\begin{tabular}{lrrrrr}", "\\toprule",
+         "Modelo & Respostas & Entrada & Saída & Latência & Custo por item \\\\",
+         " & & (\\textit{tokens}) & (\\textit{tokens}) & (s) & (US\\$) \\\\", "\\midrule"]
     for modelo, conds in por_modelo.items():
         rs = [r for (c, rep), v in conds.items() if rep == 1 for r in v]
         custo = sum(r["custo_usd"] or 0 for r in rs)
-        custo_txt = "local" if custo == 0 else f"US\\$ {custo:.2f}"
-        L.append(f"{NOME_MOD.get(modelo, modelo)} & {len(rs)} & {np.mean([r['latencia_s'] for r in rs]):.1f} s & {custo_txt} \\\\")
+        ent = np.mean([r["prompt_tokens"] for r in rs if r["prompt_tokens"]])
+        sai = np.mean([r["out_tokens"] for r in rs if r["out_tokens"]])
+        custo_txt = "sem custo por chamada" if custo == 0 else f"{custo/250:.5f}"
+        L.append(f"{NOME_MOD.get(modelo, modelo)} & {len(rs)} & {ent:.0f} & {sai:.0f} & "
+                 f"{np.mean([r['latencia_s'] for r in rs]):.1f} & {custo_txt} \\\\")
     L += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
     return "\n".join(L)
 

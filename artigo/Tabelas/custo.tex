@@ -1,14 +1,15 @@
 \begin{table}[ht]
 \centering
-\caption{Custo e latência por execução completa do conjunto de teste.}
+\caption{Custo, consumo de \textit{tokens} e latência de uma execução completa do conjunto de teste, com as três condições sobre os 250 itens. Medido na primeira repetição.}
 \label{tab:custo}
 \small
-\begin{tabular}{lrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-Modelo & Respostas & Latência média & Custo \\
+Modelo & Respostas & Entrada & Saída & Latência & Custo por item \\
+ & & (\textit{tokens}) & (\textit{tokens}) & (s) & (US\$) \\
 \midrule
-Qwen3.5 9B & 750 & 16.7 s & local \\
-GPT-5.6 Luna & 750 & 1.7 s & US\$ 0.29 \\
+Qwen3.5 9B & 750 & 1237 & 115 & 16.7 & sem custo por chamada \\
+GPT-5.6 Luna & 750 & 1170 & 87 & 1.7 & 0.00117 \\
 \bottomrule
 \end{tabular}
 \end{table}
